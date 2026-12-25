@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hệ Thống Ôn Tập Cuối Học Kì 1 – Lớp 3 (Kết Nối Tri Thức)</title>
+<style>
+  :root {
+    --bg: #001d2e;
+    --bg-grad: radial-gradient(circle at top right, #063550 0%, #001d2e 55%);
+    --card: #062a3f;
+    --card-hover: #0a3a57;
+    --text: #eceff4;
+    --muted: #9bb4c7;
+    --accent: #00cece;
+    --gold: #d4af37;
+    --emerald: #22c55e;
+    --border: #124361;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --bg-grad: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 40%);
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --gold: #b45309;
+    --emerald: #16a34a;
+    --border: #cbd5e1;
+    --shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.2s, color 0.2s;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 28px;
+    background: rgba(0, 0, 0, 0.22);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(6px);
+  }
+  body.light header { background: rgba(255, 255, 255, 0.92); }
+  .brand {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.3px;
+  }
+  .brand span { color: var(--accent); }
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  button:hover {
+    background: var(--card-hover);
+    border-color: var(--accent);
+  }
+  .container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+    flex: 1;
+  }
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .hero h1 {
+    font-size: 1.65rem;
+    color: var(--gold);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .hero-badge {
+    background: rgba(0, 206, 206, 0.12);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .pill {
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+  }
+  .pill.active {
+    background: var(--gold);
+    color: #001d2e;
+    border-color: var(--gold);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: var(--shadow);
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    background: var(--card-hover);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    background: rgba(0, 206, 206, 0.12);
+    border: 1px solid rgba(0, 206, 206, 0.3);
+  }
+  .subject-tag {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: rgba(212, 175, 55, 0.16);
+    color: var(--gold);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+  }
+  .card-title {
+    font-size: 1.22rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  .card-desc {
+    font-size: 0.94rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .file-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: rgba(0, 0, 0, 0.18);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  body.light .file-pill { background: #e2e8f0; }
+  .start-link {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .card:hover .start-link {
+    color: var(--gold);
+  }
+  .hidden { display: none !important; }
+  footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.15);
+  }
+  body.light footer { background: #ffffff; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">📚 KHO ÔN TẬP LỚP 3 <span>• CUỐI HỌC KÌ 1</span></div>
+  <div class="header-actions">
+    <button id="btnTheme" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
+    <button onclick="toggleFullScreen()">⛶ Toàn màn hình (F)</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <h1>Hệ Thống Web Ôn Tập Trắc Nghiệm Cuối Học Kì 1 – Lớp 3</h1>
+      <p>Bám sát chương trình SGK Kết nối tri thức với cuộc sống • Chuẩn ma trận Thông tư 27 (30% Mức 1 – 60% Mức 2 – 10% Mức 3) • Hỗ trợ Chiếu Tivi dạy học và Học sinh tự luyện trực tuyến.</p>
+    </div>
+    <div class="hero-badge">7 Môn học • 84 Đề • 840 Câu</div>
+  </section>
+
+  <div class="filter-bar">
+    <span style="font-weight:700;color:var(--muted)">Chọn môn học:</span>
+    <button class="pill active" onclick="filterSubject('ALL', this)">Tất cả môn học (840 câu)</button>
+    <button class="pill" onclick="filterSubject('Toán', this)">Toán</button>
+    <button class="pill" onclick="filterSubject('Tiếng Việt', this)">Tiếng Việt</button>
+    <button class="pill" onclick="filterSubject('Tự nhiên & Xã hội', this)">Tự nhiên & Xã hội</button>
+    <button class="pill" onclick="filterSubject('Công nghệ', this)">Công nghệ</button>
+    <button class="pill" onclick="filterSubject('Tin học', this)">Tin học</button>
+    <button class="pill" onclick="filterSubject('Tiếng Anh', this)">Tiếng Anh</button>
+    <button class="pill" onclick="filterSubject('Đạo đức', this)">Đạo đức</button>
+  </div>
+
+  <div class="grid" id="subjectGrid">
+    <a class="card" href="Toan.html" data-subject="Toán">
+      <div>
+        <div class="card-top">
+          <div class="icon-box">🔢</div>
+          <span class="subject-tag">12 đề • 120 câu</span>
+        </div>
+        <div style="margin-top:14px">
+          <div class="card-title">Toán</div>
+          <div class="card-desc">Số học, Đại lượng & đo lường, Hình học trực quan (có hình vẽ minh họa), Giải toán có lời văn & Vận dụng cao.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="file-pill">Toan.html</span>
+        <span class="start-link">Vào ôn tập →</span>
+      </div>
+    </a>
+    <a class="card" href="Doc_Hieu.html" data-subject="Tiếng Việt">
+      <div>
+        <div class="card-top">
+          <div class="icon-box">📖</div>
+          <span class="subject-tag">12 bài đọc • 60 câu</span>
+        </div>
+        <div style="margin-top:14px">
+          <div class="card-title">Tiếng Việt – Đọc hiểu</div>
+          <div class="card-desc">12 đoạn văn bản chọn lọc kèm 60 câu hỏi trắc nghiệm khai thác nội dung, chi tiết và ý nghĩa bài đọc.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="file-pill">Doc_Hieu.html</span>
+        <span class="start-link">Vào ôn tập →</span>
+      </div>
+    </a>
+    <a class="card" href="Luyen_Tu_Va_Cau.html" data-subject="Tiếng Việt">
+      <div>
+        <div class="card-top">
+          <div class="icon-box">✍️</div>
+          <span class="subject-tag">12 đề • 60 câu</span>
+        </div>
+        <div style="margin-top:14px">
+          <div class="card-title">Tiếng Việt – Luyện từ và câu</div>
+          <div class="card-desc">Từ chỉ sự vật, hoạt động, đặc điểm; các kiểu câu kể, câu hỏi, câu khiến, câu cảm; từ trái nghĩa & so sánh.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="file-pill">Luyen_Tu_Va_Cau.html</span>
+        <span class="start-link">Vào ôn tập →</span>
+      </div>
+    </a>
+    <a class="card" href="Tu_Nhien_Xa_Hoi.html" data-subject="Tự nhiên & Xã hội">
+      <div>
+        <div class="card-top">
+          <div class="icon-box">🌿</div>
+          <span class="subject-tag">12 đề • 120 câu</span>
+        </div>
+        <div style="margin-top:14px">
+          <div class="card-title">Tự nhiên và Xã hội</div>
+          <div class="card-desc">Chủ đề Gia đình, Trường học, Cộng đồng địa phương, Thực vật và Động vật theo SGK Kết nối tri thức.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="file-pill">Tu_Nhien_Xa_Hoi.html</span>
+        <span class="start-link">Vào ôn tập →</span>
+      </div>
+    </a>
+    <a class="card" href="Cong_Nghe.html" data-subject="Công nghệ">
+      <div>
+        <div class="card-top">
+          <div class="icon-box">💡</div>
+          <span class="subject-tag">12 đề • 120 câu</span>
+        </div>
+        <div style="margin-top:14px">
+          <div class="card-title">Công nghệ</div>
+          <div class="card-desc">Tự nhiên và công nghệ; sử dụng đèn học, quạt điện, máy thu thanh, máy thu hình và an toàn điện – nhiệt.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="file-pill">Cong_Nghe.html</span>
+        <span class="start-link">Vào ôn tập →</span>
+      </div>
+    </a>
+    <a class="card" href="Tin_Hoc.html" data-subject="Tin học">
+      <div>
+        <div class="card-top">
+          <div class="icon-box">💻</div>
+          <span class="subject-tag">12 đề • 120 câu</span>
+        </div>
+        <div style="margin-top:14px">
+          <div class="card-title">Tin học</div>
+          <div class="card-desc">Thông tin và xử lí thông tin, bộ phận máy tính, gõ bàn phím 10 ngón, Internet và tổ chức cây thư mục.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="file-pill">Tin_Hoc.html</span>
+        <span class="start-link">Vào ôn tập →</span>
+      </div>
+    </a>
+    <a class="card" href="Tieng_Anh.html" data-subject="Tiếng Anh">
+      <div>
+        <div class="card-top">
+          <div class="icon-box">🇬🇧</div>
+          <span class="subject-tag">12 đề • 120 câu</span>
+        </div>
+        <div style="margin-top:14px">
+          <div class="card-title">Tiếng Anh (Global Success)</div>
+          <div class="card-desc">Phonics & Vocabulary, Grammar & Sentence Patterns, Dialogue & 6 bài Reading Comprehension (Units 1–10).</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="file-pill">Tieng_Anh.html</span>
+        <span class="start-link">Vào ôn tập →</span>
+      </div>
+    </a>
+    <a class="card" href="Dao_Duc.html" data-subject="Đạo đức">
+      <div>
+        <div class="card-top">
+          <div class="icon-box">🌟</div>
+          <span class="subject-tag">12 đề • 120 câu</span>
+        </div>
+        <div style="margin-top:14px">
+          <div class="card-title">Đạo đức</div>
+          <div class="card-desc">Chào cờ và hát Quốc ca, Khám phá bản thân, Ham học hỏi, Giữ lời hứa, Hoàn thành nhiệm vụ, Quan tâm hàng xóm.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="file-pill">Dao_Duc.html</span>
+        <span class="start-link">Vào ôn tập →</span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  Bộ sách Kết nối tri thức với cuộc sống (Năm học 2025–2026) • Chạy trực tiếp trên trình duyệt hoặc đẩy thẳng lên GitHub Pages.
+</footer>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('btnTheme').textContent =
+    document.body.classList.contains('light') ? '🌙 Giao diện Tối' : '☀️ Giao diện Sáng';
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+}
+
+function filterSubject(subj, btn) {
+  document.querySelectorAll('.filter-bar .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('#subjectGrid .card').forEach(card => {
+    const match = subj === 'ALL' || card.getAttribute('data-subject') === subj;
+    card.classList.toggle('hidden', !match);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key.toLowerCase() === 'f') toggleFullScreen();
+});
+</script>
+</body>
+</html>

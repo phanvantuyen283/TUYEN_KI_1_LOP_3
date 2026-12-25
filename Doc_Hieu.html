@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Cuối HK1 Lớp 3 – Tiếng Việt – Đọc hiểu</title>
+<style>
+  :root {
+    --bg: #001d2e;
+    --card: #062a3f;
+    --card-hover: #0a3854;
+    --text: #eceff4;
+    --muted: #9bb4c7;
+    --accent: #00cece;
+    --gold: #d4af37;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: #124361;
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --gold: #b45309;
+    --green: #16a34a;
+    --red: #dc2626;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 24px;
+    background: rgba(0,0,0,0.22); border-bottom: 1px solid var(--border);
+  }
+  body.light header { background: #ffffff; }
+  .brand { font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+  .brand span { color: var(--accent); }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.95rem;
+    font-weight: 600; transition: all 0.15s;
+  }
+  button:hover { background: var(--card-hover); border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #001d2e; border-color: var(--accent); }
+  button.gold { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+
+  .mode-bar {
+    display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap;
+    background: var(--card); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .mode-btn { flex: 1; min-width: 220px; padding: 12px 16px; text-align: left; }
+  .mode-btn.active { border: 2px solid var(--accent); background: rgba(0,206,206,0.12); }
+  .mode-btn .m-title { font-size: 1.05rem; color: var(--accent); margin-bottom: 4px; }
+  .mode-btn .m-desc { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 7px 14px; border-radius: 20px; font-size: 0.9rem; }
+  .pill.active { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .topic-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .topic-title { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+  .topic-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--muted); }
+  .badge { padding: 3px 9px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+  .b-m1 { background: rgba(34,197,94,0.18); color: var(--green); }
+  .b-m2 { background: rgba(212,175,55,0.2); color: var(--gold); }
+  .b-m3 { background: rgba(239,68,68,0.2); color: var(--red); }
+
+  .hidden { display: none !important; }
+  .quiz-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .progress-wrap { width: 100%; height: 8px; background: var(--card); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+  .passage-box {
+    background: rgba(0,206,206,0.08); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 18px; max-height: 300px; overflow-y: auto;
+    line-height: 1.65; font-size: 1.05rem; white-space: pre-line;
+  }
+  .passage-box h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2rem; }
+
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .q-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+  .q-stem { font-size: 1.45rem; line-height: 1.5; font-weight: 600; margin-bottom: 20px; white-space: pre-line; }
+  body.tv-mode .q-stem { font-size: 1.9rem; }
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 750px) { .options-grid { grid-template-columns: 1fr; } .q-stem { font-size: 1.2rem; } }
+  .opt-btn {
+    text-align: left; padding: 15px 18px; border-radius: 12px; font-size: 1.12rem;
+    display: flex; align-items: center; gap: 14px; border: 2px solid var(--border);
+    background: rgba(255,255,255,0.03); line-height: 1.4;
+  }
+  body.tv-mode .opt-btn { font-size: 1.42rem; padding: 18px 22px; }
+  .opt-letter {
+    min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 800; background: var(--border); color: var(--text);
+  }
+  .opt-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.18); }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.18); }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+  .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .kbd-hint { font-size: 0.85rem; color: var(--muted); }
+  .result-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; }
+  .score-big { font-size: 3.5rem; font-weight: 800; color: var(--gold); margin: 12px 0; }
+  .review-list { text-align: left; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .review-item { padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.15); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Ôn tập Lớp 3 – Tiếng Việt – Đọc hiểu <span>| Cuối Học kì 1 (KNTT)</span></div>
+  <div class="header-actions">
+    <a href="index.html" style="text-decoration:none"><button type="button">🏠 Trang chủ</button></a>
+    <button id="btnTheme" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
+    <button onclick="toggleFullScreen()">⛶ Toàn màn hình (F)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="homeView">
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeTV" onclick="setMode('tv')">
+        <div class="m-title">📺 Chế độ Chiếu Tivi (Giáo viên)</div>
+        <div class="m-desc">Chữ lớn, bấm Space hiện đáp án, bấm P mở/đóng bài đọc, mũi tên ← → chuyển câu.</div>
+      </button>
+      <button class="mode-btn" id="modeStudent" onclick="setMode('student')">
+        <div class="m-title">🎓 Chế độ Tự luyện (Học sinh)</div>
+        <div class="m-desc">100% câu tự luận đã chuyển thành trắc nghiệm A/B/C/D, chấm điểm & xem lại câu sai.</div>
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <span style="font-weight:700;color:var(--muted)">Lọc mức độ:</span>
+      <button class="pill active" onclick="setLevelFilter('ALL', this)">Tất cả (60 câu)</button>
+      <button class="pill" onclick="setLevelFilter('Mức 1', this)">Mức 1 - Nhận biết</button>
+      <button class="pill" onclick="setLevelFilter('Mức 2', this)">Mức 2 - Kết nối</button>
+      <button class="pill" onclick="setLevelFilter('Mức 3', this)">Mức 3 - Vận dụng</button>
+      <button class="pill gold" onclick="startRandomQuiz(15)">🎲 Đề ngẫu nhiên (15 câu)</button>
+    </div>
+
+    <div class="topic-grid" id="topicGrid"></div>
+  </div>
+
+  <div id="quizView" class="hidden">
+    <div class="quiz-topbar">
+      <button onclick="goHome()">← Chọn chủ đề khác</button>
+      <div id="quizTitle" style="font-weight:700;color:var(--gold)"></div>
+      <div id="quizCounter" style="font-weight:700;color:var(--accent)"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="passageBox" class="passage-box hidden"></div>
+
+    <div class="q-card">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-stem" id="qStem"></div>
+      <img id="qImg" style="display:none;max-width:100%;max-height:260px;margin:0 auto 20px;background:#fff;padding:10px;border-radius:10px" alt="Hình minh họa">
+      <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevQ()">← Câu trước</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btnPassage" class="hidden" onclick="togglePassage()">📖 Xem / Ẩn bài đọc (P)</button>
+        <button class="gold" id="btnReveal" onclick="revealAnswer()">👁️ Hiện đáp án (Space)</button>
+        <button class="primary" id="btnNext" onclick="nextQ()">Câu tiếp theo →</button>
+      </div>
+    </div>
+    <div class="kbd-hint" style="margin-top:12px;text-align:center">
+      Phím tắt chiếu Tivi: <b>← / →</b> chuyển câu • <b>Space</b> hiện đáp án • <b>P</b> mở bài đọc • <b>F</b> toàn màn hình
+    </div>
+  </div>
+
+  <div id="resultView" class="hidden">
+    <div class="result-box">
+      <h2>🎉 Hoàn thành bài ôn tập!</h2>
+      <div class="score-big" id="scoreBig">0 / 0</div>
+      <p id="scoreMsg" style="color:var(--muted);margin-bottom:20px"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="primary" onclick="restartCurrent()">🔄 Làm lại bộ này</button>
+        <button onclick="goHome()">🏠 Về trang chủ</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {"P1": {"title": "Bài 1: Buổi sáng trên quê hương", "content": "Mặt trời từ từ nhô lên sau dãy núi phía đông, tỏa những tia nắng ấm áp xuống cánh đồng lúa chín vàng. Trên các ngọn tre đầu làng, đàn chim chào mào hót líu lo đón chào ngày mới. Các bác nông dân đã ra đồng từ sớm, tiếng nói cười rộn rã làm bừng tỉnh cả một vùng quê yên bình."}, "P2": {"title": "Bài 2: Chiếc cặp sách mới của Lan", "content": "Đầu năm học lớp 3, bố mua cho Lan một chiếc cặp sách màu xanh da trời rất đẹp. Trên nắp cặp có in hình chú mèo máy đang mỉm cười thân thiện. Bên trong cặp có ba ngăn rộng rãi để Lan xếp gọn gàng sách giáo khoa, vở viết và hộp bút. Lan tự hứa sẽ giữ gìn chiếc cặp luôn sạch đẹp."}, "P3": {"title": "Bài 3: Bàn tay của bà", "content": "Đôi bàn tay của bà đã gầy guộc và nổi nhiều gân xanh theo năm tháng, nhưng lúc nào cũng ấm áp lạ thường. Mùa đông giá rét, bà thường nắm lấy đôi bàn tay nhỏ bé của Nam để sưởi ấm. Đôi bàn tay ấy đã chăm sóc vườn rau, nấu những bữa cơm ngon và dìu dắt Nam từ những bước đi chập chững đầu đời."}, "P4": {"title": "Bài 4: Cây bàng sân trường", "content": "Giữa sân trường em có một cây bàng cổ thụ tỏa bóng mát rượi. Mùa xuân, cây đâm chồi nảy lộc xanh non mơn mởn. Mùa hè, tán lá bàng xòe rộng như chiếc ô khổng lồ che nắng cho chúng em vui chơi. Đến mùa thu, lá bàng chuyển sang màu đỏ thẫm rồi nhẹ nhàng rơi xuống sân trường như những cánh bướm."}, "P5": {"title": "Bài 5: Người thợ gốm làng Bát Tràng", "content": "Ở làng gốm Bát Tràng, từ sáng sớm tiếng bàn xoay đã quay đều rì rầm. Đôi bàn tay khéo léo của người nghệ nhân nhẹ nhàng vuốt từng khối đất sét mềm mịn thành những chiếc bình hoa, bát đĩa duyên dáng. Sau khi phơi khô và vẽ hoa văn tinh xảo, sản phẩm được đưa vào lò nung ở nhiệt độ cao để tạo nên độ bền đẹp."}, "P6": {"title": "Bài 6: Chú chim sẻ dũng cảm", "content": "Một buổi chiều gió lớn, một chú chim sẻ non bị rơi khỏi tổ xuống bãi cỏ dưới gốc cây xoài. Thấy một con mèo mướp đang rón rén tiến lại gần, chim sẻ mẹ liền lao vụt xuống, xù lông và kêu lên thật to để đánh lạc hướng con mèo. Nhờ sự dũng cảm của mẹ, chim non đã kịp nhảy vào bụi rậm an toàn."}, "P7": {"title": "Bài 7: Giờ ra chơi vui vẻ", "content": "Tiếng trống báo hiệu giờ ra chơi vang lên tùng, tùng, tùng. Từ các lớp học, học sinh ùa ra sân trường như đàn chim vỡ tổ. Nhóm thì nhảy dây nhịp nhàng, nhóm thì đá cầu khéo léo, còn các bạn nữ lớp 3A lại quây quần dưới gốc phượng đọc truyện tranh. Tiếng cười nói giòn tan vang khắp sân trường."}, "P8": {"title": "Bài 8: Chuyến thăm vườn bách thảo", "content": "Chủ nhật tuần trước, lớp 3B được cô giáo dẫn đi tham quan vườn bách thảo của thành phố. Tại đây, các bạn được tận mắt ngắm nhìn hàng trăm loài cây quý hiếm cùng những khóm hoa rực rỡ sắc màu. Cô hướng dẫn viên giới thiệu cho cả lớp cách chăm sóc cây xanh và ý nghĩa của việc bảo vệ rừng đối với cuộc sống."}, "P9": {"title": "Bài 9: Món quà sinh nhật ý nghĩa", "content": "Sắp đến sinh nhật mẹ, Minh dành toàn bộ số tiền tiết kiệm từ việc nuôi heo đất để mua tặng mẹ một chiếc khăn lụa màu tím nhạt. Khi nhận món quà cùng tấm thiệp viết tay nắn nót của con trai, mẹ xúc động ôm Minh vào lòng. Minh cảm thấy niềm vui lớn nhất chính là làm cho mẹ hạnh phúc."}, "P10": {"title": "Bài 10: Dòng sông quê em", "content": "Con sông nhỏ uốn lượn quanh làng em như một dải lụa mềm mại. Buổi sáng, mặt sông phẳng lặng như tấm gương khổng lồ soi bóng mây trời và hàng tre xanh ngắt. Buổi chiều, bọn trẻ trong làng thường rủ nhau ra bãi cỏ ven sông thả diều và ngắm những chiếc thuyền nan nhẹ nhàng lướt trên mặt nước."}, "P11": {"title": "Bài 11: Thư viện xanh của trường em", "content": "Dưới rặng cây xanh mát bên góc sân trường là khu thư viện ngoài trời xinh xắn. Những kệ sách nhiều màu sắc được đặt ngay ngắn trên thảm cỏ nhân tạo êm ái. Mỗi giờ nghỉ trưa, chúng em lại tìm đến đây để đọc những cuốn truyện cổ tích, sách khoa học lí thú và cùng nhau chia sẻ điều hay."}, "P12": {"title": "Bài 12: Mùa gặt trên cánh đồng", "content": "Tháng Mười về, cả cánh đồng làng như khoác lên mình tấm áo vàng óng ả. Những bông lúa trĩu hạt uốn cong như lưỡi liềm. Máy gặt đập liên hợp chạy rộn ràng trên ruộng, chẳng mấy chốc những bao thóc vàng ươm đã được xếp đầy trên bờ. Ai nấy đều phấn khởi vì một mùa màng bội thu."}};
+const QUESTIONS = [{"id": "DH_001", "source": "Bài đọc 01 - Câu 1", "topic": "01. Buổi sáng trên quê hương", "level": "Mức 1", "passage_id": "P1", "image": "", "stem": "Mặt trời nhô lên từ phía nào trong bài đọc?", "options": ["Phía đông", "Phía tây", "Phía nam", "Phía bắc"], "answer": 0}, {"id": "DH_002", "source": "Bài đọc 01 - Câu 2", "topic": "01. Buổi sáng trên quê hương", "level": "Mức 2", "passage_id": "P1", "image": "", "stem": "Âm thanh nào đã làm bừng tỉnh cả một vùng quê yên bình?", "options": ["Tiếng nói cười rộn rã của các bác nông dân", "Tiếng còi xe ô tô", "Tiếng trống trường", "Tiếng mưa rơi trên mái nhà"], "answer": 0}, {"id": "DH_003", "source": "Bài đọc 01 - Câu 3", "topic": "01. Buổi sáng trên quê hương", "level": "Mức 2", "passage_id": "P1", "image": "", "stem": "Trên các ngọn tre đầu làng, đàn chim chào mào làm gì?", "options": ["Hót líu lo đón chào ngày mới", "Xây tổ trên cành cao", "Bay đi kiếm mồi xa", "Ngủ say trong lá"], "answer": 0}, {"id": "DH_004", "source": "Bài đọc 01 - Câu 4", "topic": "01. Buổi sáng trên quê hương", "level": "Mức 2", "passage_id": "P1", "image": "", "stem": "Cánh đồng lúa trong buổi sáng được miêu tả có màu gì?", "options": ["Chín vàng", "Xanh mướt", "Trắng xóa", "Nâu sẫm"], "answer": 0}, {"id": "DH_005", "source": "Bài đọc 01 - Câu 5", "topic": "01. Buổi sáng trên quê hương", "level": "Mức 3", "passage_id": "P1", "image": "", "stem": "Bài đọc thể hiện tình cảm gì của tác giả đối với quê hương?", "options": ["Yêu mến vẻ đẹp yên bình, tràn đầy sức sống của quê hương", "Lo lắng vì thời tiết nắng nóng", "Buồn bã khi phải rời xa làng quê", "Ngạc nhiên trước sự thay đổi của thành phố"], "answer": 0}, {"id": "DH_006", "source": "Bài đọc 02 - Câu 1", "topic": "02. Chiếc cặp sách mới của Lan", "level": "Mức 1", "passage_id": "P2", "image": "", "stem": "Ai đã mua chiếc cặp sách mới cho Lan?", "options": ["Bố của Lan", "Mẹ của Lan", "Ông nội của Lan", "Cô giáo của Lan"], "answer": 0}, {"id": "DH_007", "source": "Bài đọc 02 - Câu 2", "topic": "02. Chiếc cặp sách mới của Lan", "level": "Mức 1", "passage_id": "P2", "image": "", "stem": "Chiếc cặp sách mới của Lan có màu gì?", "options": ["Màu xanh da trời", "Màu hồng phấn", "Màu vàng tươi", "Màu đỏ thẫm"], "answer": 0}, {"id": "DH_008", "source": "Bài đọc 02 - Câu 3", "topic": "02. Chiếc cặp sách mới của Lan", "level": "Mức 2", "passage_id": "P2", "image": "", "stem": "Trên nắp chiếc cặp sách có in hình gì?", "options": ["Chú mèo máy đang mỉm cười thân thiện", "Bông hoa hướng dương", "Chú gấu bông màu nâu", "Ngôi sao năm cánh"], "answer": 0}, {"id": "DH_009", "source": "Bài đọc 02 - Câu 4", "topic": "02. Chiếc cặp sách mới của Lan", "level": "Mức 2", "passage_id": "P2", "image": "", "stem": "Ba ngăn rộng rãi bên trong cặp được Lan dùng để làm gì?", "options": ["Xếp gọn gàng sách giáo khoa, vở viết và hộp bút", "Đựng quần áo đi du lịch", "Đựng đồ chơi và bánh kẹo", "Đựng bình nước và ô che mưa"], "answer": 0}, {"id": "DH_010", "source": "Bài đọc 02 - Câu 5", "topic": "02. Chiếc cặp sách mới của Lan", "level": "Mức 2", "passage_id": "P2", "image": "", "stem": "Qua lời tự hứa của Lan, em thấy Lan là cô bé như thế nào?", "options": ["Biết trân trọng và giữ gìn đồ dùng học tập", "Hay quên đồ dùng ở nhà", "Thích khoe khoang đồ mới với bạn", "Chưa biết tự sắp xếp sách vở"], "answer": 0}, {"id": "DH_011", "source": "Bài đọc 03 - Câu 1", "topic": "03. Bàn tay của bà", "level": "Mức 1", "passage_id": "P3", "image": "", "stem": "Đôi bàn tay của bà được miêu tả như thế nào?", "options": ["Gầy guộc, nổi nhiều gân xanh nhưng luôn ấm áp", "Trắng trẻo và mũm mĩm", "Lạnh ngắt vào mùa đông", "Nhỏ nhắn như bàn tay em bé"], "answer": 0}, {"id": "DH_012", "source": "Bài đọc 03 - Câu 2", "topic": "03. Bàn tay của bà", "level": "Mức 2", "passage_id": "P3", "image": "", "stem": "Vào mùa đông giá rét, bà thường làm gì cho Nam?", "options": ["Nắm lấy đôi bàn tay nhỏ bé của Nam để sưởi ấm", "May cho Nam chiếc áo len mới", "Đưa Nam đi chơi công viên", "Kể chuyện cổ tích cho Nam nghe"], "answer": 0}, {"id": "DH_013", "source": "Bài đọc 03 - Câu 3", "topic": "03. Bàn tay của bà", "level": "Mức 2", "passage_id": "P3", "image": "", "stem": "Đôi bàn tay của bà đã làm những công việc gì chăm sóc gia đình?", "options": ["Chăm sóc vườn rau, nấu bữa cơm ngon và dìu dắt Nam", "Sửa chữa đồ điện trong nhà", "Vẽ tranh và làm đồ gốm", "May quần áo và đan rổ tre"], "answer": 0}, {"id": "DH_014", "source": "Bài đọc 03 - Câu 4", "topic": "03. Bàn tay của bà", "level": "Mức 2", "passage_id": "P3", "image": "", "stem": "Từ ngữ nào chỉ đặc điểm của đôi bàn tay bà trong bài?", "options": ["Gầy guộc, ấm áp", "Nhỏ bé, non nớt", "Mềm mại, trắng hồng", "Rắn chắc, khỏe khoắn"], "answer": 0}, {"id": "DH_015", "source": "Bài đọc 03 - Câu 5", "topic": "03. Bàn tay của bà", "level": "Mức 3", "passage_id": "P3", "image": "", "stem": "Nội dung chính của đoạn văn trên nói lên điều gì?", "options": ["Tình yêu thương ấm áp và sự chăm sóc tận tụy của bà dành cho cháu", "Cách giữ ấm cơ thể vào mùa đông", "Công việc làm vườn vất vả của bà", "Kỉ niệm ngày đầu tiên Nam đi học"], "answer": 0}, {"id": "DH_016", "source": "Bài đọc 04 - Câu 1", "topic": "04. Cây bàng sân trường", "level": "Mức 1", "passage_id": "P4", "image": "", "stem": "Cây bàng cổ thụ được trồng ở đâu?", "options": ["Giữa sân trường", "Ngoài cổng làng", "Bên bờ sông", "Trong vườn nhà em"], "answer": 0}, {"id": "DH_017", "source": "Bài đọc 04 - Câu 2", "topic": "04. Cây bàng sân trường", "level": "Mức 1", "passage_id": "P4", "image": "", "stem": "Vào mùa xuân, cây bàng thay đổi như thế nào?", "options": ["Đâm chồi nảy lộc xanh non mơn mởn", "Lá chuyển sang màu đỏ thẫm", "Rụng hết lá trơ cành", "Nở đầy hoa màu tím"], "answer": 0}, {"id": "DH_018", "source": "Bài đọc 04 - Câu 3", "topic": "04. Cây bàng sân trường", "level": "Mức 2", "passage_id": "P4", "image": "", "stem": "Tác giả so sánh tán lá bàng mùa hè với hình ảnh nào?", "options": ["Chiếc ô khổng lồ che nắng", "Những cánh bướm rực rỡ", "Đám mây trắng bồng bềnh", "Tấm thảm nhung xanh"], "answer": 0}, {"id": "DH_019", "source": "Bài đọc 04 - Câu 4", "topic": "04. Cây bàng sân trường", "level": "Mức 2", "passage_id": "P4", "image": "", "stem": "Vào mùa thu, lá bàng có đặc điểm gì nổi bật?", "options": ["Chuyển sang màu đỏ thẫm rồi rơi nhẹ như những cánh bướm", "Xanh tươi và rậm rạp hơn mùa hè", "Quả bàng chín vàng rụng đầy sân", "Chồi non bắt đầu nhú lên"], "answer": 0}, {"id": "DH_020", "source": "Bài đọc 04 - Câu 5", "topic": "04. Cây bàng sân trường", "level": "Mức 2", "passage_id": "P4", "image": "", "stem": "Cây bàng mang lại lợi ích gì cho học sinh trong trường?", "options": ["Tỏa bóng mát rượi cho học sinh vui chơi", "Cung cấp gỗ đóng bàn ghế", "Làm hàng rào quanh trường", "Cho nhiều loại quả ngọt"], "answer": 0}, {"id": "DH_021", "source": "Bài đọc 05 - Câu 1", "topic": "05. Người thợ gốm làng Bát Tràng", "level": "Mức 1", "passage_id": "P5", "image": "", "stem": "Bài đọc nhắc đến làng nghề truyền thống nào?", "options": ["Làng gốm Bát Tràng", "Làng lụa Vạn Phúc", "Làng tranh Đông Hồ", "Làng nón Chuông"], "answer": 0}, {"id": "DH_022", "source": "Bài đọc 05 - Câu 2", "topic": "05. Người thợ gốm làng Bát Tràng", "level": "Mức 2", "passage_id": "P5", "image": "", "stem": "Người nghệ nhân dùng nguyên liệu gì để tạo nên những chiếc bình hoa, bát đĩa?", "options": ["Đất sét mềm mịn", "Gỗ mít và tre nứa", "Sợi tơ tằm óng ả", "Đá xanh nguyên khối"], "answer": 0}, {"id": "DH_023", "source": "Bài đọc 05 - Câu 3", "topic": "05. Người thợ gốm làng Bát Tràng", "level": "Mức 2", "passage_id": "P5", "image": "", "stem": "Sau khi phơi khô và vẽ hoa văn, sản phẩm gốm được đưa vào đâu?", "options": ["Lò nung ở nhiệt độ cao", "Bể nước để rửa sạch", "Kho chứa hàng xuất khẩu", "Phòng trưng bày sản phẩm"], "answer": 0}, {"id": "DH_024", "source": "Bài đọc 05 - Câu 4", "topic": "05. Người thợ gốm làng Bát Tràng", "level": "Mức 2", "passage_id": "P5", "image": "", "stem": "Việc nung sản phẩm ở nhiệt độ cao có tác dụng gì?", "options": ["Tạo nên độ bền đẹp cho sản phẩm gốm", "Làm đất sét mềm ra dễ nặn hơn", "Giúp màu vẽ không bị khô", "Tạo ra tiếng bàn xoay rì rầm"], "answer": 0}, {"id": "DH_025", "source": "Bài đọc 05 - Câu 5", "topic": "05. Người thợ gốm làng Bát Tràng", "level": "Mức 3", "passage_id": "P5", "image": "", "stem": "Qua bài đọc, em cảm nhận được phẩm chất gì của người thợ gốm Bát Tràng?", "options": ["Sự khéo léo, cần cù và tâm huyết với nghề truyền thống", "Sự vội vàng để làm ra nhiều sản phẩm", "Sự hài hước, vui tính trong công việc", "Sự thích khám phá các vùng đất mới"], "answer": 0}, {"id": "DH_026", "source": "Bài đọc 06 - Câu 1", "topic": "06. Chú chim sẻ dũng cảm", "level": "Mức 1", "passage_id": "P6", "image": "", "stem": "Chú chim sẻ non gặp nạn gì trong buổi chiều gió lớn?", "options": ["Bị rơi khỏi tổ xuống bãi cỏ dưới gốc cây xoài", "Bị lạc đường trong rừng sâu", "Bị mắc kẹt trên cành tre cao", "Bị thương ở cánh không bay được"], "answer": 0}, {"id": "DH_027", "source": "Bài đọc 06 - Câu 2", "topic": "06. Chú chim sẻ dũng cảm", "level": "Mức 1", "passage_id": "P6", "image": "", "stem": "Con vật nào đang rón rén tiến lại gần chim sẻ non?", "options": ["Một con mèo mướp", "Một chú chó đốm", "Một con rắn hổ mang", "Một con quạ đen"], "answer": 0}, {"id": "DH_028", "source": "Bài đọc 06 - Câu 3", "topic": "06. Chú chim sẻ dũng cảm", "level": "Mức 2", "passage_id": "P6", "image": "", "stem": "Chim sẻ mẹ đã làm gì để cứu con?", "options": ["Lao vụt xuống, xù lông và kêu to để đánh lạc hướng con mèo", "Bay đi gọi đàn chim tới giúp", "Tha chim non bay thẳng lên ngọn cây", "Đứng trên cành cao kêu khóc"], "answer": 0}, {"id": "DH_029", "source": "Bài đọc 06 - Câu 4", "topic": "06. Chú chim sẻ dũng cảm", "level": "Mức 2", "passage_id": "P6", "image": "", "stem": "Nhờ hành động của chim mẹ, chim sẻ non đã thoát nạn như thế nào?", "options": ["Kịp nhảy vào bụi rậm an toàn", "Bay vút lên bầu trời cao", "Trèo ngược lên thân cây xoài", "Được bác nông dân bế lên"], "answer": 0}, {"id": "DH_030", "source": "Bài đọc 06 - Câu 5", "topic": "06. Chú chim sẻ dũng cảm", "level": "Mức 2", "passage_id": "P6", "image": "", "stem": "Câu chuyện ca ngợi điều gì ở chim sẻ mẹ?", "options": ["Tình mẫu tử thiêng liêng và lòng dũng cảm bảo vệ con", "Khả năng bay lượn nhanh nhẹn", "Giọng hót hay của loài chim sẻ", "Sự khéo léo khi làm tổ trên cây"], "answer": 0}, {"id": "DH_031", "source": "Bài đọc 07 - Câu 1", "topic": "07. Giờ ra chơi vui vẻ", "level": "Mức 1", "passage_id": "P7", "image": "", "stem": "Tiếng trống báo hiệu giờ ra chơi vang lên như thế nào?", "options": ["Tùng, tùng, tùng", "Tích tắc, tích tắc", "Reng, reng, reng", "Tùng, cắc, tùng"], "answer": 0}, {"id": "DH_032", "source": "Bài đọc 07 - Câu 2", "topic": "07. Giờ ra chơi vui vẻ", "level": "Mức 2", "passage_id": "P7", "image": "", "stem": "Các bạn nữ lớp 3A làm gì trong giờ ra chơi?", "options": ["Quây quần dưới gốc phượng đọc truyện tranh", "Nhảy dây ở giữa sân trường", "Đá cầu cùng các bạn nam", "Tưới nước cho bồn hoa"], "answer": 0}, {"id": "DH_033", "source": "Bài đọc 07 - Câu 3", "topic": "07. Giờ ra chơi vui vẻ", "level": "Mức 2", "passage_id": "P7", "image": "", "stem": "Hình ảnh học sinh ùa ra sân trường được so sánh với hình ảnh nào?", "options": ["Như đàn chim vỡ tổ", "Như những cánh hoa bay", "Như dòng suối chảy xiết", "Như đàn ong đi kiếm mật"], "answer": 0}, {"id": "DH_034", "source": "Bài đọc 07 - Câu 4", "topic": "07. Giờ ra chơi vui vẻ", "level": "Mức 2", "passage_id": "P7", "image": "", "stem": "Ngoài đọc truyện tranh, các nhóm học sinh khác chơi những trò chơi gì?", "options": ["Nhảy dây và đá cầu", "Kéo co và bịt mắt bắt dê", "Đá bóng và nhảy lò cò", "Chơi ô ăn quan và thả diều"], "answer": 0}, {"id": "DH_035", "source": "Bài đọc 07 - Câu 5", "topic": "07. Giờ ra chơi vui vẻ", "level": "Mức 3", "passage_id": "P7", "image": "", "stem": "Không khí giờ ra chơi ở sân trường được miêu tả như thế nào?", "options": ["Rất sôi nổi, vui tươi và gắn kết", "Yên tĩnh, trang nghiêm", "Ồn ào, lộn xộn và mất trật tự", "Vắng vẻ vì trời nắng gắt"], "answer": 0}, {"id": "DH_036", "source": "Bài đọc 08 - Câu 1", "topic": "08. Chuyến thăm vườn bách thảo", "level": "Mức 1", "passage_id": "P8", "image": "", "stem": "Lớp 3B đi tham quan vườn bách thảo vào thời gian nào?", "options": ["Chủ nhật tuần trước", "Sáng thứ Hai đầu tuần", "Chiều thứ Bảy tuần này", "Ngày Tết Trung thu"], "answer": 0}, {"id": "DH_037", "source": "Bài đọc 08 - Câu 2", "topic": "08. Chuyến thăm vườn bách thảo", "level": "Mức 1", "passage_id": "P8", "image": "", "stem": "Ai đã dẫn lớp 3B đi tham quan vườn bách thảo?", "options": ["Cô giáo", "Bác bảo vệ", "Các bậc phụ huynh", "Thầy hiệu trưởng"], "answer": 0}, {"id": "DH_038", "source": "Bài đọc 08 - Câu 3", "topic": "08. Chuyến thăm vườn bách thảo", "level": "Mức 2", "passage_id": "P8", "image": "", "stem": "Tại vườn bách thảo, các bạn học sinh được ngắm nhìn những gì?", "options": ["Hàng trăm loài cây quý hiếm và những khóm hoa rực rỡ sắc màu", "Các loài thú hoang dã trong chuồng", "Những bức tượng đá cổ xưa", "Các bức tranh phong cảnh nổi tiếng"], "answer": 0}, {"id": "DH_039", "source": "Bài đọc 08 - Câu 4", "topic": "08. Chuyến thăm vườn bách thảo", "level": "Mức 2", "passage_id": "P8", "image": "", "stem": "Cô hướng dẫn viên đã giới thiệu điều gì cho cả lớp?", "options": ["Cách chăm sóc cây xanh và ý nghĩa của việc bảo vệ rừng", "Lịch sử hình thành thành phố", "Cách trồng lúa nước trên ruộng bậc thang", "Tên gọi của các loài chim di cư"], "answer": 0}, {"id": "DH_040", "source": "Bài đọc 08 - Câu 5", "topic": "08. Chuyến thăm vườn bách thảo", "level": "Mức 2", "passage_id": "P8", "image": "", "stem": "Chuyến tham quan giúp học sinh nâng cao ý thức gì?", "options": ["Yêu thiên nhiên và có ý thức bảo vệ cây xanh, bảo vệ rừng", "Giữ gìn vệ sinh trong lớp học", "Tiết kiệm điện và nước sinh hoạt", "Tuân thủ luật lệ an toàn giao thông"], "answer": 0}, {"id": "DH_041", "source": "Bài đọc 09 - Câu 1", "topic": "09. Món quà sinh nhật ý nghĩa", "level": "Mức 1", "passage_id": "P9", "image": "", "stem": "Minh đã dùng tiền ở đâu để mua quà sinh nhật tặng mẹ?", "options": ["Tiền tiết kiệm từ việc nuôi heo đất", "Tiền bố cho đi ăn sáng", "Tiền thưởng học sinh giỏi", "Tiền mừng tuổi đầu năm"], "answer": 0}, {"id": "DH_042", "source": "Bài đọc 09 - Câu 2", "topic": "09. Món quà sinh nhật ý nghĩa", "level": "Mức 2", "passage_id": "P9", "image": "", "stem": "Minh đã mua món quà gì để tặng mẹ?", "options": ["Một chiếc khăn lụa màu tím nhạt", "Một bó hoa hồng đỏ thắm", "Một chiếc túi xách màu đen", "Một quyển sổ tay xinh xắn"], "answer": 0}, {"id": "DH_043", "source": "Bài đọc 09 - Câu 3", "topic": "09. Món quà sinh nhật ý nghĩa", "level": "Mức 2", "passage_id": "P9", "image": "", "stem": "Kèm theo món quà, Minh còn tặng mẹ vật gì?", "options": ["Tấm thiệp viết tay nắn nót", "Một bức tranh tự vẽ", "Một bài thơ tự sáng tác", "Một chiếc vòng tay bằng hạt cườm"], "answer": 0}, {"id": "DH_044", "source": "Bài đọc 09 - Câu 4", "topic": "09. Món quà sinh nhật ý nghĩa", "level": "Mức 2", "passage_id": "P9", "image": "", "stem": "Mẹ đã phản ứng như thế nào khi nhận được quà của Minh?", "options": ["Xúc động ôm Minh vào lòng", "Ngạc nhiên vì món quà quá đắt tiền", "Cười vui và khen Minh viết chữ đẹp", "Nhắc Minh nên giữ tiền để mua sách"], "answer": 0}, {"id": "DH_045", "source": "Bài đọc 09 - Câu 5", "topic": "09. Món quà sinh nhật ý nghĩa", "level": "Mức 3", "passage_id": "P9", "image": "", "stem": "Theo Minh, niềm vui lớn nhất của bạn ấy là gì?", "options": ["Làm cho mẹ hạnh phúc", "Được mẹ mua cho đồ chơi mới", "Nuôi được con heo đất thật đầy", "Được mọi người khen ngợi"], "answer": 0}, {"id": "DH_046", "source": "Bài đọc 10 - Câu 1", "topic": "10. Dòng sông quê em", "level": "Mức 1", "passage_id": "P10", "image": "", "stem": "Con sông nhỏ uốn lượn quanh làng được so sánh với hình ảnh nào?", "options": ["Một dải lụa mềm mại", "Một con rồng khổng lồ", "Một sợi chỉ mảnh mai", "Một con đường trải nhựa"], "answer": 0}, {"id": "DH_047", "source": "Bài đọc 10 - Câu 2", "topic": "10. Dòng sông quê em", "level": "Mức 1", "passage_id": "P10", "image": "", "stem": "Vào buổi sáng, mặt sông phẳng lặng như vật gì?", "options": ["Như tấm gương khổng lồ", "Như mặt trống căng tròn", "Như tờ giấy trắng tinh", "Như chiếc bàn học vuông vức"], "answer": 0}, {"id": "DH_048", "source": "Bài đọc 10 - Câu 3", "topic": "10. Dòng sông quê em", "level": "Mức 2", "passage_id": "P10", "image": "", "stem": "Mặt sông buổi sáng soi bóng những sự vật nào?", "options": ["Mây trời và hàng tre xanh ngắt", "Những ngôi nhà cao tầng", "Đàn trâu đang gặm cỏ", "Những cánh diều nhiều màu sắc"], "answer": 0}, {"id": "DH_049", "source": "Bài đọc 10 - Câu 4", "topic": "10. Dòng sông quê em", "level": "Mức 2", "passage_id": "P10", "image": "", "stem": "Buổi chiều, bọn trẻ trong làng thường ra bãi cỏ ven sông làm gì?", "options": ["Thả diều và ngắm những chiếc thuyền nan", "Tập bơi dưới lòng sông sâu", "Câu cá và bắt cua đồng", "Đá bóng trên bãi cát"], "answer": 0}, {"id": "DH_050", "source": "Bài đọc 10 - Câu 5", "topic": "10. Dòng sông quê em", "level": "Mức 2", "passage_id": "P10", "image": "", "stem": "Khung cảnh dòng sông quê em hiện lên với vẻ đẹp như thế nào?", "options": ["Thơ mộng, hiền hòa và gắn bó với tuổi thơ", "Dữ dội, cuồn cuộn sóng lớn", "Đông đúc tàu thuyền qua lại", "Khô cạn vào mùa nắng"], "answer": 0}, {"id": "DH_051", "source": "Bài đọc 11 - Câu 1", "topic": "11. Thư viện xanh của trường em", "level": "Mức 1", "passage_id": "P11", "image": "", "stem": "Khu thư viện ngoài trời của trường được đặt ở đâu?", "options": ["Dưới rặng cây xanh mát bên góc sân trường", "Trên tầng hai của khu hiệu bộ", "Ngay trước cổng chính của trường", "Bên cạnh nhà bếp bán trú"], "answer": 0}, {"id": "DH_052", "source": "Bài đọc 11 - Câu 2", "topic": "11. Thư viện xanh của trường em", "level": "Mức 2", "passage_id": "P11", "image": "", "stem": "Những kệ sách ở thư viện xanh được đặt ở trên bề mặt nào?", "options": ["Thảm cỏ nhân tạo êm ái", "Nền gạch hoa sáng bóng", "Sân bê tông rộng lớn", "Bãi cát mịn dưới gốc cây"], "answer": 0}, {"id": "DH_053", "source": "Bài đọc 11 - Câu 3", "topic": "11. Thư viện xanh của trường em", "level": "Mức 2", "passage_id": "P11", "image": "", "stem": "Học sinh thường đến thư viện xanh vào thời gian nào?", "options": ["Mỗi giờ nghỉ trưa", "Trong giờ học Thể dục", "Sau khi tan học buổi chiều", "Trước giờ truy bài buổi sáng"], "answer": 0}, {"id": "DH_054", "source": "Bài đọc 11 - Câu 4", "topic": "11. Thư viện xanh của trường em", "level": "Mức 2", "passage_id": "P11", "image": "", "stem": "Các bạn học sinh thường đọc những loại sách nào tại thư viện xanh?", "options": ["Truyện cổ tích và sách khoa học lí thú", "Sách nấu ăn và báo thể thao", "Từ điển tiếng Anh dày cộp", "Sách hướng dẫn sửa chữa điện"], "answer": 0}, {"id": "DH_055", "source": "Bài đọc 11 - Câu 5", "topic": "11. Thư viện xanh của trường em", "level": "Mức 3", "passage_id": "P11", "image": "", "stem": "Thư viện xanh mang lại lợi ích gì cho học sinh?", "options": ["Tạo không gian đọc sách thoáng mát, nuôi dưỡng niềm yêu thích đọc sách và chia sẻ", "Giúp học sinh có chỗ ngủ trưa mát mẻ", "Thay thế hoàn toàn các tiết học trên lớp", "Giúp sân trường có thêm nhiều cây cổ thụ"], "answer": 0}, {"id": "DH_056", "source": "Bài đọc 12 - Câu 1", "topic": "12. Mùa gặt trên cánh đồng", "level": "Mức 1", "passage_id": "P12", "image": "", "stem": "Mùa gặt trên cánh đồng diễn ra vào tháng mấy?", "options": ["Tháng Mười", "Tháng Giêng", "Tháng Năm", "Tháng Bảy"], "answer": 0}, {"id": "DH_057", "source": "Bài đọc 12 - Câu 2", "topic": "12. Mùa gặt trên cánh đồng", "level": "Mức 1", "passage_id": "P12", "image": "", "stem": "Những bông lúa trĩu hạt được so sánh với hình ảnh nào?", "options": ["Uốn cong như lưỡi liềm", "Thẳng đứng như mũi tên", "Tròn xoe như hạt ngọc", "Xòe rộng như chiếc quạt"], "answer": 0}, {"id": "DH_058", "source": "Bài đọc 12 - Câu 3", "topic": "12. Mùa gặt trên cánh đồng", "level": "Mức 2", "passage_id": "P12", "image": "", "stem": "Phương tiện nào được dùng để thu hoạch lúa trên cánh đồng?", "options": ["Máy gặt đập liên hợp", "Máy cày bừa", "Xe công nông chở lúa", "Liềm cắt lúa thủ công"], "answer": 0}, {"id": "DH_059", "source": "Bài đọc 12 - Câu 4", "topic": "12. Mùa gặt trên cánh đồng", "level": "Mức 2", "passage_id": "P12", "image": "", "stem": "Hình ảnh 'tấm áo vàng óng ả' trong bài dùng để chỉ cảnh vật gì?", "options": ["Cả cánh đồng lúa chín vàng", "Áo lao động của các bác nông dân", "Ánh nắng mặt trời buổi trưa", "Những đống rơm khô trên sân"], "answer": 0}, {"id": "DH_060", "source": "Bài đọc 12 - Câu 5", "topic": "12. Mùa gặt trên cánh đồng", "level": "Mức 2", "passage_id": "P12", "image": "", "stem": "Vì sao mọi người trên cánh đồng ai nấy đều phấn khởi?", "options": ["Vì có một mùa màng bội thu", "Vì trời sắp đổ mưa rào", "Vì được nghỉ ngơi sau buổi làm", "Vì có đoàn khách về thăm làng"], "answer": 0}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let appMode = 'tv';
+let levelFilter = 'ALL';
+let currentList = [];
+let currentTitle = '';
+let idx = 0;
+let userAnswers = {};
+let revealed = {};
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('btnTheme').textContent =
+    document.body.classList.contains('light') ? '🌙 Giao diện Tối' : '☀️ Giao diện Sáng';
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function setMode(m) {
+  appMode = m;
+  document.getElementById('modeTV').classList.toggle('active', m === 'tv');
+  document.getElementById('modeStudent').classList.toggle('active', m === 'student');
+  document.body.classList.toggle('tv-mode', m === 'tv');
+}
+
+function setLevelFilter(lv, btn) {
+  levelFilter = lv;
+  document.querySelectorAll('.filter-bar .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTopics();
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  const topics = [...new Set(QUESTIONS.map(q => q.topic))].sort();
+  grid.innerHTML = '';
+  topics.forEach(t => {
+    const items = QUESTIONS.filter(q => q.topic === t && (levelFilter === 'ALL' || q.level === levelFilter));
+    if (items.length === 0) return;
+    const m1 = items.filter(q => q.level === 'Mức 1').length;
+    const m2 = items.filter(q => q.level === 'Mức 2').length;
+    const m3 = items.filter(q => q.level === 'Mức 3').length;
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.onclick = () => startQuiz(t, items);
+    card.innerHTML = `
+      <div class="topic-title">${t}</div>
+      <div class="topic-meta">
+        <span><b>${items.length}</b> câu trắc nghiệm</span>
+        <div style="display:flex;gap:5px">
+          ${m1 ? `<span class="badge b-m1">M1: ${m1}</span>` : ''}
+          ${m2 ? `<span class="badge b-m2">M2: ${m2}</span>` : ''}
+          ${m3 ? `<span class="badge b-m3">M3: ${m3}</span>` : ''}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function startRandomQuiz(n) {
+  let pool = QUESTIONS.filter(q => levelFilter === 'ALL' || q.level === levelFilter);
+  pool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(n, pool.length));
+  startQuiz(`Đề ôn tập ngẫu nhiên (${pool.length} câu)`, pool);
+}
+
+function startQuiz(title, list) {
+  currentTitle = title;
+  currentList = list;
+  idx = 0;
+  userAnswers = {};
+  revealed = {};
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('quizView').classList.remove('hidden');
+  document.body.classList.toggle('tv-mode', appMode === 'tv');
+  renderQuestion();
+}
+
+function restartCurrent() { startQuiz(currentTitle, currentList); }
+
+function goHome() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+}
+
+function togglePassage() {
+  const box = document.getElementById('passageBox');
+  if (!currentList[idx] || !currentList[idx].passage_id) return;
+  box.classList.toggle('hidden');
+}
+
+function renderQuestion() {
+  const q = currentList[idx];
+  document.getElementById('quizTitle').textContent = currentTitle;
+  document.getElementById('quizCounter').textContent = `Câu ${idx + 1} / ${currentList.length}`;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / currentList.length) * 100}%`;
+
+  const lvClass = q.level === 'Mức 1' ? 'b-m1' : (q.level === 'Mức 2' ? 'b-m2' : 'b-m3');
+  document.getElementById('qMeta').innerHTML = `
+    <span class="badge ${lvClass}">${q.level}</span>
+    <span>Nguồn: <b>${q.source}</b></span>
+  `;
+  document.getElementById('qStem').textContent = q.stem;
+  const imgEl = document.getElementById('qImg');
+  if (q.image) { imgEl.src = q.image; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
+
+  const pBox = document.getElementById('passageBox');
+  const pBtn = document.getElementById('btnPassage');
+  if (q.passage_id && PASSAGES[q.passage_id]) {
+    const p = PASSAGES[q.passage_id];
+    pBox.innerHTML = `<h3>📖 ${p.title}</h3>${p.content}`;
+    pBox.classList.remove('hidden');
+    pBtn.classList.remove('hidden');
+  } else {
+    pBox.classList.add('hidden');
+    pBtn.classList.add('hidden');
+  }
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const isRevealed = !!revealed[idx];
+  const chosen = userAnswers[idx];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (isRevealed) {
+      if (i === q.answer) btn.classList.add('correct');
+      else if (chosen === i) btn.classList.add('wrong');
+    }
+    btn.onclick = () => selectOption(i);
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('btnReveal').classList.toggle('hidden', appMode === 'student' && isRevealed);
+  document.getElementById('btnNext').textContent =
+    idx === currentList.length - 1 ? (appMode === 'student' ? 'Nộp bài & Xem điểm ✓' : 'Kết thúc ✓') : 'Câu tiếp theo →';
+}
+
+function selectOption(i) {
+  if (appMode === 'student' && revealed[idx]) return;
+  userAnswers[idx] = i;
+  revealed[idx] = true;
+  renderQuestion();
+}
+
+function revealAnswer() {
+  revealed[idx] = !revealed[idx];
+  renderQuestion();
+}
+
+function prevQ() { if (idx > 0) { idx--; renderQuestion(); } }
+function nextQ() {
+  if (idx < currentList.length - 1) { idx++; renderQuestion(); }
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+  let correct = 0;
+  const wrongItems = [];
+  currentList.forEach((q, i) => {
+    if (userAnswers[i] === q.answer) correct++;
+    else if (appMode === 'student') wrongItems.push({ q, chosen: userAnswers[i], num: i + 1 });
+  });
+  document.getElementById('scoreBig').textContent =
+    appMode === 'student' ? `${correct} / ${currentList.length}` : `Đã chiếu ${currentList.length} câu`;
+  document.getElementById('scoreMsg').textContent =
+    appMode === 'student'
+      ? `Tỉ lệ chính xác: ${Math.round((correct / currentList.length) * 100)}%`
+      : `Hoàn thành phần chữa bài chủ đề: ${currentTitle}`;
+
+  const rev = document.getElementById('reviewList');
+  if (wrongItems.length === 0) {
+    rev.innerHTML = appMode === 'student' ? '<p style="text-align:center;color:var(--green);font-weight:700">Xuất sắc! Không có câu nào sai.</p>' : '';
+  } else {
+    rev.innerHTML = '<h3 style="color:var(--red)">Các câu cần xem lại:</h3>' + wrongItems.map(w => `
+      <div class="review-item">
+        <div><b>Câu ${w.num} (${w.q.source}):</b> ${w.q.stem}</div>
+        <div style="margin-top:6px;font-size:0.95rem">
+          Bạn chọn: <b style="color:var(--red)">${w.chosen !== undefined ? LETTERS[w.chosen] + '. ' + w.q.options[w.chosen] : 'Chưa chọn'}</b>
+          &nbsp;|&nbsp; Đáp án đúng: <b style="color:var(--green)">${LETTERS[w.q.answer]}. ${w.q.options[w.q.answer]}</b>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') nextQ();
+  else if (e.key === 'ArrowLeft') prevQ();
+  else if (e.key === ' ') { e.preventDefault(); revealAnswer(); }
+  else if (e.key.toLowerCase() === 'p') togglePassage();
+  else if (e.key.toLowerCase() === 'f') toggleFullScreen();
+});
+
+setMode('tv');
+renderTopics();
+</script>
+</body>
+</html>

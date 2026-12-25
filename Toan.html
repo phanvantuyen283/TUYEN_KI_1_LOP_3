@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Cuối HK1 Lớp 3 – Toán</title>
+<style>
+  :root {
+    --bg: #001d2e;
+    --card: #062a3f;
+    --card-hover: #0a3854;
+    --text: #eceff4;
+    --muted: #9bb4c7;
+    --accent: #00cece;
+    --gold: #d4af37;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: #124361;
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --gold: #b45309;
+    --green: #16a34a;
+    --red: #dc2626;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 24px;
+    background: rgba(0,0,0,0.22); border-bottom: 1px solid var(--border);
+  }
+  body.light header { background: #ffffff; }
+  .brand { font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+  .brand span { color: var(--accent); }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.95rem;
+    font-weight: 600; transition: all 0.15s;
+  }
+  button:hover { background: var(--card-hover); border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #001d2e; border-color: var(--accent); }
+  button.gold { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+
+  .mode-bar {
+    display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap;
+    background: var(--card); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .mode-btn { flex: 1; min-width: 220px; padding: 12px 16px; text-align: left; }
+  .mode-btn.active { border: 2px solid var(--accent); background: rgba(0,206,206,0.12); }
+  .mode-btn .m-title { font-size: 1.05rem; color: var(--accent); margin-bottom: 4px; }
+  .mode-btn .m-desc { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 7px 14px; border-radius: 20px; font-size: 0.9rem; }
+  .pill.active { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .topic-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .topic-title { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+  .topic-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--muted); }
+  .badge { padding: 3px 9px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+  .b-m1 { background: rgba(34,197,94,0.18); color: var(--green); }
+  .b-m2 { background: rgba(212,175,55,0.2); color: var(--gold); }
+  .b-m3 { background: rgba(239,68,68,0.2); color: var(--red); }
+
+  .hidden { display: none !important; }
+  .quiz-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .progress-wrap { width: 100%; height: 8px; background: var(--card); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+  .passage-box {
+    background: rgba(0,206,206,0.08); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 18px; max-height: 300px; overflow-y: auto;
+    line-height: 1.65; font-size: 1.05rem; white-space: pre-line;
+  }
+  .passage-box h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2rem; }
+
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .q-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+  .q-stem { font-size: 1.45rem; line-height: 1.5; font-weight: 600; margin-bottom: 20px; white-space: pre-line; }
+  body.tv-mode .q-stem { font-size: 1.9rem; }
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 750px) { .options-grid { grid-template-columns: 1fr; } .q-stem { font-size: 1.2rem; } }
+  .opt-btn {
+    text-align: left; padding: 15px 18px; border-radius: 12px; font-size: 1.12rem;
+    display: flex; align-items: center; gap: 14px; border: 2px solid var(--border);
+    background: rgba(255,255,255,0.03); line-height: 1.4;
+  }
+  body.tv-mode .opt-btn { font-size: 1.42rem; padding: 18px 22px; }
+  .opt-letter {
+    min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 800; background: var(--border); color: var(--text);
+  }
+  .opt-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.18); }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.18); }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+  .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .kbd-hint { font-size: 0.85rem; color: var(--muted); }
+  .result-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; }
+  .score-big { font-size: 3.5rem; font-weight: 800; color: var(--gold); margin: 12px 0; }
+  .review-list { text-align: left; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .review-item { padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.15); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Ôn tập Lớp 3 – Toán <span>| Cuối Học kì 1 (KNTT)</span></div>
+  <div class="header-actions">
+    <a href="index.html" style="text-decoration:none"><button type="button">🏠 Trang chủ</button></a>
+    <button id="btnTheme" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
+    <button onclick="toggleFullScreen()">⛶ Toàn màn hình (F)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="homeView">
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeTV" onclick="setMode('tv')">
+        <div class="m-title">📺 Chế độ Chiếu Tivi (Giáo viên)</div>
+        <div class="m-desc">Chữ lớn, bấm Space hiện đáp án, bấm P mở/đóng bài đọc, mũi tên ← → chuyển câu.</div>
+      </button>
+      <button class="mode-btn" id="modeStudent" onclick="setMode('student')">
+        <div class="m-title">🎓 Chế độ Tự luyện (Học sinh)</div>
+        <div class="m-desc">100% câu tự luận đã chuyển thành trắc nghiệm A/B/C/D, chấm điểm & xem lại câu sai.</div>
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <span style="font-weight:700;color:var(--muted)">Lọc mức độ:</span>
+      <button class="pill active" onclick="setLevelFilter('ALL', this)">Tất cả (120 câu)</button>
+      <button class="pill" onclick="setLevelFilter('Mức 1', this)">Mức 1 - Nhận biết</button>
+      <button class="pill" onclick="setLevelFilter('Mức 2', this)">Mức 2 - Kết nối</button>
+      <button class="pill" onclick="setLevelFilter('Mức 3', this)">Mức 3 - Vận dụng</button>
+      <button class="pill gold" onclick="startRandomQuiz(15)">🎲 Đề ngẫu nhiên (15 câu)</button>
+    </div>
+
+    <div class="topic-grid" id="topicGrid"></div>
+  </div>
+
+  <div id="quizView" class="hidden">
+    <div class="quiz-topbar">
+      <button onclick="goHome()">← Chọn chủ đề khác</button>
+      <div id="quizTitle" style="font-weight:700;color:var(--gold)"></div>
+      <div id="quizCounter" style="font-weight:700;color:var(--accent)"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="passageBox" class="passage-box hidden"></div>
+
+    <div class="q-card">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-stem" id="qStem"></div>
+      <img id="qImg" style="display:none;max-width:100%;max-height:260px;margin:0 auto 20px;background:#fff;padding:10px;border-radius:10px" alt="Hình minh họa">
+      <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevQ()">← Câu trước</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btnPassage" class="hidden" onclick="togglePassage()">📖 Xem / Ẩn bài đọc (P)</button>
+        <button class="gold" id="btnReveal" onclick="revealAnswer()">👁️ Hiện đáp án (Space)</button>
+        <button class="primary" id="btnNext" onclick="nextQ()">Câu tiếp theo →</button>
+      </div>
+    </div>
+    <div class="kbd-hint" style="margin-top:12px;text-align:center">
+      Phím tắt chiếu Tivi: <b>← / →</b> chuyển câu • <b>Space</b> hiện đáp án • <b>P</b> mở bài đọc • <b>F</b> toàn màn hình
+    </div>
+  </div>
+
+  <div id="resultView" class="hidden">
+    <div class="result-box">
+      <h2>🎉 Hoàn thành bài ôn tập!</h2>
+      <div class="score-big" id="scoreBig">0 / 0</div>
+      <p id="scoreMsg" style="color:var(--muted);margin-bottom:20px"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="primary" onclick="restartCurrent()">🔄 Làm lại bộ này</button>
+        <button onclick="goHome()">🏠 Về trang chủ</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {};
+const QUESTIONS = [{"id": "T_001", "source": "Đề 01 - Câu 1", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Số liền sau của số 589 là số nào?", "options": ["590", "588", "600", "591"], "answer": 0}, {"id": "T_002", "source": "Đề 02 - Câu 1", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Số gồm 7 trăm, 0 chục và 5 đơn vị viết là:", "options": ["705", "750", "507", "75"], "answer": 0}, {"id": "T_003", "source": "Đề 03 - Câu 1", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Kết quả của phép nhân 8 x 7 là:", "options": ["56", "54", "64", "48"], "answer": 0}, {"id": "T_004", "source": "Đề 04 - Câu 1", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Kết quả của phép chia 63 : 9 là:", "options": ["7", "8", "6", "9"], "answer": 0}, {"id": "T_005", "source": "Đề 05 - Câu 1", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trong phép chia 42 : 6 = 7, số 6 được gọi là:", "options": ["Số chia", "Số bị chia", "Thương", "Thừa số"], "answer": 0}, {"id": "T_006", "source": "Đề 06 - Câu 1", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Một phần tư của 36 cái kẹo là bao nhiêu cái kẹo?", "options": ["9 cái kẹo", "8 cái kẹo", "6 cái kẹo", "12 cái kẹo"], "answer": 0}, {"id": "T_007", "source": "Đề 07 - Câu 1", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Số 842 được đọc là:", "options": ["Tám trăm bốn mươi hai", "Tám trăm tư hai", "Tám bốn hai", "Tám trăm hai mươi bốn"], "answer": 0}, {"id": "T_008", "source": "Đề 08 - Câu 1", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Kết quả của phép nhân 9 x 6 là:", "options": ["54", "45", "63", "56"], "answer": 0}, {"id": "T_009", "source": "Đề 09 - Câu 1", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Kết quả của phép chia 56 : 8 là:", "options": ["7", "6", "8", "9"], "answer": 0}, {"id": "T_010", "source": "Đề 10 - Câu 1", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Một phần sáu của 48 kg gạo là:", "options": ["8 kg", "6 kg", "7 kg", "9 kg"], "answer": 0}, {"id": "T_011", "source": "Đề 11 - Câu 1", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Số liền trước của số 400 là:", "options": ["399", "401", "390", "300"], "answer": 0}, {"id": "T_012", "source": "Đề 12 - Câu 1", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Gấp 7 lên 8 lần ta được số nào?", "options": ["56", "15", "49", "64"], "answer": 0}, {"id": "T_013", "source": "Đề 01 - Câu 2", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Giảm 54 đi 6 lần ta được số nào?", "options": ["9", "48", "8", "7"], "answer": 0}, {"id": "T_014", "source": "Đề 02 - Câu 2", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Chữ số 6 trong số 638 có giá trị là:", "options": ["600", "60", "6", "630"], "answer": 0}, {"id": "T_015", "source": "Đề 03 - Câu 2", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Kết quả của phép nhân 120 x 3 là:", "options": ["360", "320", "123", "350"], "answer": 0}, {"id": "T_016", "source": "Đề 04 - Câu 2", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Kết quả của phép chia 84 : 4 là:", "options": ["21", "22", "12", "24"], "answer": 0}, {"id": "T_017", "source": "Đề 05 - Câu 2", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Số bé nhất có ba chữ số khác nhau là:", "options": ["102", "100", "123", "101"], "answer": 0}, {"id": "T_018", "source": "Đề 06 - Câu 2", "topic": "1. Số học & Phép tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Phép chia nào dưới đây có số dư bằng 0?", "options": ["45 : 5", "46 : 5", "47 : 5", "48 : 5"], "answer": 0}, {"id": "T_019", "source": "Đề 07 - Câu 2", "topic": "2. Đại lượng & Đo lường", "level": "Mức 1", "passage_id": "", "image": "", "stem": "1 km bằng bao nhiêu mét?", "options": ["1000 m", "100 m", "10 m", "10000 m"], "answer": 0}, {"id": "T_020", "source": "Đề 08 - Câu 2", "topic": "2. Đại lượng & Đo lường", "level": "Mức 1", "passage_id": "", "image": "", "stem": "1 kg bằng bao nhiêu gam?", "options": ["1000 g", "100 g", "10 g", "500 g"], "answer": 0}, {"id": "T_021", "source": "Đề 09 - Câu 2", "topic": "2. Đại lượng & Đo lường", "level": "Mức 1", "passage_id": "", "image": "", "stem": "1 lít bằng bao nhiêu mi-li-lít?", "options": ["1000 ml", "100 ml", "10 ml", "500 ml"], "answer": 0}, {"id": "T_022", "source": "Đề 10 - Câu 2", "topic": "2. Đại lượng & Đo lường", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Đơn vị nào dưới đây dùng để đo nhiệt độ?", "options": ["Độ C (°C)", "Mi-li-mét (mm)", "Mi-li-lít (ml)", "Gam (g)"], "answer": 0}, {"id": "T_023", "source": "Đề 11 - Câu 2", "topic": "2. Đại lượng & Đo lường", "level": "Mức 1", "passage_id": "", "image": "", "stem": "1 dm bằng bao nhiêu mi-li-mét?", "options": ["100 mm", "10 mm", "1000 mm", "1 mm"], "answer": 0}, {"id": "T_024", "source": "Đề 12 - Câu 2", "topic": "2. Đại lượng & Đo lường", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Nhiệt độ cơ thể người bình thường khoảng bao nhiêu độ C?", "options": ["37 °C", "20 °C", "50 °C", "100 °C"], "answer": 0}, {"id": "T_025", "source": "Đề 01 - Câu 3", "topic": "2. Đại lượng & Đo lường", "level": "Mức 1", "passage_id": "", "image": "", "stem": "1 giờ có bao nhiêu phút?", "options": ["60 phút", "30 phút", "24 phút", "100 phút"], "answer": 0}, {"id": "T_026", "source": "Đề 02 - Câu 3", "topic": "2. Đại lượng & Đo lường", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Dụng cụ nào dùng để đo khối lượng của một quả cam?", "options": ["Cái cân", "Nhiệt kế", "Thước kẻ", "Ca đong"], "answer": 0}, {"id": "T_027", "source": "Đề 03 - Câu 3", "topic": "3. Hình học & Hình khối", "level": "Mức 1", "passage_id": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjIwIiB2aWV3Qm94PSIwIDAgMjQwIDIyMCI+CiAgICAgIDxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjIwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjExMCIgcj0iODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAyODRjNyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxsaW5lIHgxPSI0MCIgeTE9IjExMCIgeDI9IjIwMCIgeTI9IjExMCIgc3Ryb2tlPSIjZGMyNjI2IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgICA8bGluZSB4MT0iMTIwIiB5MT0iMTEwIiB4Mj0iMTc2IiB5Mj0iNTQiIHN0cm9rZT0iIzE2YTM0YSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgICAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iMTEwIiByPSI0LjUiIGZpbGw9IiMwZjE3MmEiLz4KICAgICAgPHRleHQgeD0iMTE0IiB5PSIxMzAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiPk88L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjI1IiB5PSIxMTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiPkE8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjIwNSIgeT0iMTE1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIj5CPC90ZXh0PgogICAgICA8dGV4dCB4PSIxODAiIHk9IjUwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIj5NPC90ZXh0PgogICAgPC9zdmc+", "stem": "Quan sát hình tròn bên, đoạn thẳng nào là đường kính của hình tròn?", "options": ["Đoạn thẳng AB", "Đoạn thẳng OM", "Đoạn thẳng OA", "Đoạn thẳng OB"], "answer": 0}, {"id": "T_028", "source": "Đề 04 - Câu 3", "topic": "3. Hình học & Hình khối", "level": "Mức 1", "passage_id": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjIwIiB2aWV3Qm94PSIwIDAgMjQwIDIyMCI+CiAgICAgIDxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjIwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjExMCIgcj0iODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAyODRjNyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxsaW5lIHgxPSI0MCIgeTE9IjExMCIgeDI9IjIwMCIgeTI9IjExMCIgc3Ryb2tlPSIjZGMyNjI2IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgICA8bGluZSB4MT0iMTIwIiB5MT0iMTEwIiB4Mj0iMTc2IiB5Mj0iNTQiIHN0cm9rZT0iIzE2YTM0YSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgICAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iMTEwIiByPSI0LjUiIGZpbGw9IiMwZjE3MmEiLz4KICAgICAgPHRleHQgeD0iMTE0IiB5PSIxMzAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiPk88L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjI1IiB5PSIxMTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiPkE8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjIwNSIgeT0iMTE1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIj5CPC90ZXh0PgogICAgICA8dGV4dCB4PSIxODAiIHk9IjUwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIj5NPC90ZXh0PgogICAgPC9zdmc+", "stem": "Quan sát hình tròn bên, điểm O được gọi là gì?", "options": ["Tâm của hình tròn", "Đường kính", "Bán kính", "Trung điểm"], "answer": 0}, {"id": "T_029", "source": "Đề 05 - Câu 3", "topic": "3. Hình học & Hình khối", "level": "Mức 1", "passage_id": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjEwIiB2aWV3Qm94PSIwIDAgMjQwIDIxMCI+CiAgICAgIDxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjEwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxyZWN0IHg9IjU1IiB5PSI2NSIgd2lkdGg9Ijk1IiBoZWlnaHQ9Ijk1IiBmaWxsPSIjZTBmMmZlIiBzdHJva2U9IiMwMjg0YzciIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iNTUsNjUgOTUsMzUgMTkwLDM1IDE1MCw2NSIgZmlsbD0iI2JhZTZmZCIgc3Ryb2tlPSIjMDI4NGM3IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgICA8cG9seWdvbiBwb2ludHM9IjE1MCw2NSAxOTAsMzUgMTkwLDEzMCAxNTAsMTYwIiBmaWxsPSIjN2RkM2ZjIiBzdHJva2U9IiMwMjg0YzciIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgIDxsaW5lIHgxPSI5NSIgeTE9IjM1IiB4Mj0iOTUiIHkyPSIxMzAiIHN0cm9rZT0iIzAyODRjNyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjUsNCIvPgogICAgICA8bGluZSB4MT0iNTUiIHkxPSIxNjAiIHgyPSI5NSIgeTI9IjEzMCIgc3Ryb2tlPSIjMDI4NGM3IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSw0Ii8+CiAgICAgIDxsaW5lIHgxPSI5NSIgeTE9IjEzMCIgeDI9IjE5MCIgeTI9IjEzMCIgc3Ryb2tlPSIjMDI4NGM3IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSw0Ii8+CiAgICA8L3N2Zz4=", "stem": "Khối lập phương trong hình bên có bao nhiêu mặt?", "options": ["6 mặt", "4 mặt", "8 mặt", "12 mặt"], "answer": 0}, {"id": "T_030", "source": "Đề 06 - Câu 3", "topic": "3. Hình học & Hình khối", "level": "Mức 1", "passage_id": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjEwIiB2aWV3Qm94PSIwIDAgMjQwIDIxMCI+CiAgICAgIDxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjEwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxyZWN0IHg9IjU1IiB5PSI2NSIgd2lkdGg9Ijk1IiBoZWlnaHQ9Ijk1IiBmaWxsPSIjZTBmMmZlIiBzdHJva2U9IiMwMjg0YzciIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iNTUsNjUgOTUsMzUgMTkwLDM1IDE1MCw2NSIgZmlsbD0iI2JhZTZmZCIgc3Ryb2tlPSIjMDI4NGM3IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgICA8cG9seWdvbiBwb2ludHM9IjE1MCw2NSAxOTAsMzUgMTkwLDEzMCAxNTAsMTYwIiBmaWxsPSIjN2RkM2ZjIiBzdHJva2U9IiMwMjg0YzciIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgIDxsaW5lIHgxPSI5NSIgeTE9IjM1IiB4Mj0iOTUiIHkyPSIxMzAiIHN0cm9rZT0iIzAyODRjNyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjUsNCIvPgogICAgICA8bGluZSB4MT0iNTUiIHkxPSIxNjAiIHgyPSI5NSIgeTI9IjEzMCIgc3Ryb2tlPSIjMDI4NGM3IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSw0Ii8+CiAgICAgIDxsaW5lIHgxPSI5NSIgeTE9IjEzMCIgeDI9IjE5MCIgeTI9IjEzMCIgc3Ryb2tlPSIjMDI4NGM3IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSw0Ii8+CiAgICA8L3N2Zz4=", "stem": "Khối lập phương có bao nhiêu đỉnh?", "options": ["8 đỉnh", "6 đỉnh", "12 đỉnh", "4 đỉnh"], "answer": 0}, {"id": "T_031", "source": "Đề 07 - Câu 3", "topic": "3. Hình học & Hình khối", "level": "Mức 1", "passage_id": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjEwIiB2aWV3Qm94PSIwIDAgMjQwIDIxMCI+CiAgICAgIDxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjEwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxyZWN0IHg9IjU1IiB5PSI2NSIgd2lkdGg9Ijk1IiBoZWlnaHQ9Ijk1IiBmaWxsPSIjZTBmMmZlIiBzdHJva2U9IiMwMjg0YzciIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iNTUsNjUgOTUsMzUgMTkwLDM1IDE1MCw2NSIgZmlsbD0iI2JhZTZmZCIgc3Ryb2tlPSIjMDI4NGM3IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgICA8cG9seWdvbiBwb2ludHM9IjE1MCw2NSAxOTAsMzUgMTkwLDEzMCAxNTAsMTYwIiBmaWxsPSIjN2RkM2ZjIiBzdHJva2U9IiMwMjg0YzciIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgIDxsaW5lIHgxPSI5NSIgeTE9IjM1IiB4Mj0iOTUiIHkyPSIxMzAiIHN0cm9rZT0iIzAyODRjNyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjUsNCIvPgogICAgICA8bGluZSB4MT0iNTUiIHkxPSIxNjAiIHgyPSI5NSIgeTI9IjEzMCIgc3Ryb2tlPSIjMDI4NGM3IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSw0Ii8+CiAgICAgIDxsaW5lIHgxPSI5NSIgeTE9IjEzMCIgeDI9IjE5MCIgeTI9IjEzMCIgc3Ryb2tlPSIjMDI4NGM3IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSw0Ii8+CiAgICA8L3N2Zz4=", "stem": "Khối hộp chữ nhật có bao nhiêu cạnh?", "options": ["12 cạnh", "8 cạnh", "6 cạnh", "10 cạnh"], "answer": 0}, {"id": "T_032", "source": "Đề 08 - Câu 3", "topic": "3. Hình học & Hình khối", "level": "Mức 1", "passage_id": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNjAiIGhlaWdodD0iMTcwIiB2aWV3Qm94PSIwIDAgMjYwIDE3MCI+CiAgICAgIDxyZWN0IHdpZHRoPSIyNjAiIGhlaWdodD0iMTcwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxwb2x5bGluZSBwb2ludHM9IjcwLDM1IDcwLDEzNSAyMDAsMTM1IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMjg0YzciIHN0cm9rZS13aWR0aD0iMy41Ii8+CiAgICAgIDxwb2x5bGluZSBwb2ludHM9IjcwLDExNSA5MCwxMTUgOTAsMTM1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgIDx0ZXh0IHg9IjUyIiB5PSIzNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iYm9sZCI+QTwvdGV4dD4KICAgICAgPHRleHQgeD0iNTAiIHk9IjE0NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iYm9sZCI+TzwvdGV4dD4KICAgICAgPHRleHQgeD0iMjA2IiB5PSIxNDIiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiPkI8L3RleHQ+CiAgICA8L3N2Zz4=", "stem": "Góc đỉnh O, cạnh OA, OB trong hình bên là góc gì?", "options": ["Góc vuông", "Góc nhọn", "Góc tù", "Góc bẹt"], "answer": 0}, {"id": "T_033", "source": "Đề 09 - Câu 3", "topic": "3. Hình học & Hình khối", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Hình chữ nhật có mấy góc vuông?", "options": ["4 góc vuông", "2 góc vuông", "3 góc vuông", "1 góc vuông"], "answer": 0}, {"id": "T_034", "source": "Đề 10 - Câu 3", "topic": "3. Hình học & Hình khối", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Các mặt của khối lập phương đều là hình gì?", "options": ["Hình vuông", "Hình chữ nhật", "Hình tam giác", "Hình tròn"], "answer": 0}, {"id": "T_035", "source": "Đề 11 - Câu 3", "topic": "3. Hình học & Hình khối", "level": "Mức 1", "passage_id": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMzYwIDEwMCI+CiAgICAgIDxyZWN0IHdpZHRoPSIzNjAiIGhlaWdodD0iMTAwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxsaW5lIHgxPSI0MCIgeTE9IjU1IiB4Mj0iMzIwIiB5Mj0iNTUiIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxjaXJjbGUgY3g9IjQwIiBjeT0iNTUiIHI9IjUiIGZpbGw9IiMwMjg0YzciLz48dGV4dCB4PSIzNCIgeT0iMzgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPkE8L3RleHQ+CiAgICAgIDxjaXJjbGUgY3g9IjE4MCIgY3k9IjU1IiByPSI1IiBmaWxsPSIjZGMyNjI2Ii8+PHRleHQgeD0iMTczIiB5PSIzOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2RjMjYyNiI+TTwvdGV4dD4KICAgICAgPGNpcmNsZSBjeD0iMzIwIiBjeT0iNTUiIHI9IjUiIGZpbGw9IiMwMjg0YzciLz48dGV4dCB4PSIzMTQiIHk9IjM4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMGYxNzJhIj5CPC90ZXh0PgogICAgICA8dGV4dCB4PSI5NSIgeT0iODAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzNDE1NSI+MTQgY208L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjIzNSIgeT0iODAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzNDE1NSI+MTQgY208L3RleHQ+CiAgICA8L3N2Zz4=", "stem": "Quan sát hình vẽ, điểm M là gì của đoạn thẳng AB?", "options": ["Trung điểm của đoạn thẳng AB", "Đầu mút của đoạn thẳng AB", "Tâm đường tròn", "Đỉnh góc vuông"], "answer": 0}, {"id": "T_036", "source": "Đề 12 - Câu 3", "topic": "3. Hình học & Hình khối", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Hình tứ giác có bao nhiêu cạnh?", "options": ["4 cạnh", "3 cạnh", "5 cạnh", "6 cạnh"], "answer": 0}, {"id": "T_037", "source": "Đề 01 - Câu 4", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Giá trị của biểu thức 45 + 35 x 2 là:", "options": ["115", "160", "82", "110"], "answer": 0}, {"id": "T_038", "source": "Đề 02 - Câu 4", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Giá trị của biểu thức (120 - 40) : 4 là:", "options": ["20", "110", "30", "80"], "answer": 0}, {"id": "T_039", "source": "Đề 03 - Câu 4", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tìm x biết: x : 7 = 108", "options": ["756", "706", "754", "656"], "answer": 0}, {"id": "T_040", "source": "Đề 04 - Câu 4", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tìm x biết: 6 x x = 432", "options": ["72", "74", "62", "82"], "answer": 0}, {"id": "T_041", "source": "Đề 05 - Câu 4", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Kết quả của phép tính 246 x 3 là:", "options": ["738", "638", "728", "748"], "answer": 0}, {"id": "T_042", "source": "Đề 06 - Câu 4", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Kết quả của phép chia 648 : 6 là:", "options": ["108", "18", "180", "106"], "answer": 0}, {"id": "T_043", "source": "Đề 07 - Câu 4", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Phép chia 75 : 4 có thương và số dư là:", "options": ["Thương 18, dư 3", "Thương 18, dư 2", "Thương 19, dư 1", "Thương 17, dư 7"], "answer": 0}, {"id": "T_044", "source": "Đề 08 - Câu 4", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Giá trị của biểu thức 360 : 6 + 140 là:", "options": ["200", "180", "210", "190"], "answer": 0}, {"id": "T_045", "source": "Đề 09 - Câu 4", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Giá trị của biểu thức 900 - 125 x 4 là:", "options": ["400", "3100", "500", "450"], "answer": 0}, {"id": "T_046", "source": "Đề 10 - Câu 4", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tìm số bị chia trong phép chia có số chia là 8, thương là 45 và số dư là 5:", "options": ["365", "360", "355", "370"], "answer": 0}, {"id": "T_047", "source": "Đề 11 - Câu 4", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Kết quả của phép tính 534 + 289 là:", "options": ["823", "813", "723", "833"], "answer": 0}, {"id": "T_048", "source": "Đề 12 - Câu 4", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Kết quả của phép tính 702 - 348 là:", "options": ["354", "364", "454", "344"], "answer": 0}, {"id": "T_049", "source": "Đề 01 - Câu 5", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Số 48 gấp lên 6 lần rồi giảm đi 4 lần được kết quả là:", "options": ["72", "68", "64", "84"], "answer": 0}, {"id": "T_050", "source": "Đề 02 - Câu 5", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tích của số lớn nhất có hai chữ số với 5 là:", "options": ["495", "450", "500", "485"], "answer": 0}, {"id": "T_051", "source": "Đề 03 - Câu 5", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Thương của 840 và 7 là:", "options": ["120", "12", "102", "140"], "answer": 0}, {"id": "T_052", "source": "Đề 04 - Câu 5", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Giá trị của biểu thức 72 : (3 x 3) là:", "options": ["8", "72", "24", "9"], "answer": 0}, {"id": "T_053", "source": "Đề 05 - Câu 5", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Số nào chia cho 9 được thương là 34 và dư 6?", "options": ["312", "306", "310", "318"], "answer": 0}, {"id": "T_054", "source": "Đề 06 - Câu 5", "topic": "1. Số học & Phép tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Kết quả của phép tính 175 x 4 là:", "options": ["700", "680", "720", "600"], "answer": 0}, {"id": "T_055", "source": "Đề 07 - Câu 5", "topic": "2. Đại lượng & Đo lường", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tính: 350 ml + 650 ml = ?", "options": ["1 lít", "900 ml", "100 ml", "2 lít"], "answer": 0}, {"id": "T_056", "source": "Đề 08 - Câu 5", "topic": "2. Đại lượng & Đo lường", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tính: 4 km 50 m = ... m", "options": ["4050 m", "450 m", "4500 m", "4005 m"], "answer": 0}, {"id": "T_057", "source": "Đề 09 - Câu 5", "topic": "2. Đại lượng & Đo lường", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tính: 2 kg 300 g + 700 g = ?", "options": ["3 kg", "2 kg 100 g", "300 g", "4 kg"], "answer": 0}, {"id": "T_058", "source": "Đề 10 - Câu 5", "topic": "2. Đại lượng & Đo lường", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Đồng hồ chỉ 8 giờ 45 phút, hay còn gọi là:", "options": ["9 giờ kém 15 phút", "8 giờ kém 15 phút", "9 giờ 15 phút", "8 giờ 15 phút"], "answer": 0}, {"id": "T_059", "source": "Đề 11 - Câu 5", "topic": "2. Đại lượng & Đo lường", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một chai nước khoáng có dung tích 500 ml. Hai chai như thế có tất cả bao nhiêu lít nước?", "options": ["1 lít", "100 ml", "2 lít", "500 ml"], "answer": 0}, {"id": "T_060", "source": "Đề 12 - Câu 5", "topic": "2. Đại lượng & Đo lường", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Băng giấy dài 1 m, cắt đi 35 cm thì còn lại bao nhiêu xăng-ti-mét?", "options": ["65 cm", "75 cm", "55 cm", "34 cm"], "answer": 0}, {"id": "T_061", "source": "Đề 01 - Câu 6", "topic": "2. Đại lượng & Đo lường", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nhiệt độ buổi sáng ở Sa Pa là 12 °C, buổi trưa tăng thêm 6 °C. Nhiệt độ buổi trưa là:", "options": ["18 °C", "6 °C", "16 °C", "20 °C"], "answer": 0}, {"id": "T_062", "source": "Đề 02 - Câu 6", "topic": "2. Đại lượng & Đo lường", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Quả dưa hấu nặng 2 kg 400 g, quả bưởi nhẹ hơn quả dưa hấu 1 kg 100 g. Quả bưởi nặng:", "options": ["1 kg 300 g", "1 kg 500 g", "3 kg 500 g", "1 kg 200 g"], "answer": 0}, {"id": "T_063", "source": "Đề 03 - Câu 6", "topic": "2. Đại lượng & Đo lường", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Đổi 6 dm 8 mm sang đơn vị mi-li-mét ta được:", "options": ["608 mm", "68 mm", "680 mm", "6008 mm"], "answer": 0}, {"id": "T_064", "source": "Đề 04 - Câu 6", "topic": "2. Đại lượng & Đo lường", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một ca nước chứa 1 lít nước. Rót ra 3 cốc, mỗi cốc 250 ml thì trong ca còn lại:", "options": ["250 ml", "750 ml", "500 ml", "150 ml"], "answer": 0}, {"id": "T_065", "source": "Đề 05 - Câu 6", "topic": "3. Hình học & Hình khối", "level": "Mức 2", "passage_id": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMzYwIDEwMCI+CiAgICAgIDxyZWN0IHdpZHRoPSIzNjAiIGhlaWdodD0iMTAwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxsaW5lIHgxPSI0MCIgeTE9IjU1IiB4Mj0iMzIwIiB5Mj0iNTUiIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxjaXJjbGUgY3g9IjQwIiBjeT0iNTUiIHI9IjUiIGZpbGw9IiMwMjg0YzciLz48dGV4dCB4PSIzNCIgeT0iMzgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPkE8L3RleHQ+CiAgICAgIDxjaXJjbGUgY3g9IjE4MCIgY3k9IjU1IiByPSI1IiBmaWxsPSIjZGMyNjI2Ii8+PHRleHQgeD0iMTczIiB5PSIzOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2RjMjYyNiI+TTwvdGV4dD4KICAgICAgPGNpcmNsZSBjeD0iMzIwIiBjeT0iNTUiIHI9IjUiIGZpbGw9IiMwMjg0YzciLz48dGV4dCB4PSIzMTQiIHk9IjM4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMGYxNzJhIj5CPC90ZXh0PgogICAgICA8dGV4dCB4PSI5NSIgeT0iODAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzNDE1NSI+MTQgY208L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjIzNSIgeT0iODAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzNDE1NSI+MTQgY208L3RleHQ+CiAgICA8L3N2Zz4=", "stem": "Biết M là trung điểm của đoạn thẳng AB và AM = 14 cm. Độ dài đoạn thẳng AB là:", "options": ["28 cm", "7 cm", "14 cm", "21 cm"], "answer": 0}, {"id": "T_066", "source": "Đề 06 - Câu 6", "topic": "3. Hình học & Hình khối", "level": "Mức 2", "passage_id": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjIwIiB2aWV3Qm94PSIwIDAgMjQwIDIyMCI+CiAgICAgIDxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjIwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjExMCIgcj0iODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAyODRjNyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxsaW5lIHgxPSI0MCIgeTE9IjExMCIgeDI9IjIwMCIgeTI9IjExMCIgc3Ryb2tlPSIjZGMyNjI2IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgICA8bGluZSB4MT0iMTIwIiB5MT0iMTEwIiB4Mj0iMTc2IiB5Mj0iNTQiIHN0cm9rZT0iIzE2YTM0YSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgICAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iMTEwIiByPSI0LjUiIGZpbGw9IiMwZjE3MmEiLz4KICAgICAgPHRleHQgeD0iMTE0IiB5PSIxMzAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiPk88L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjI1IiB5PSIxMTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiPkE8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjIwNSIgeT0iMTE1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIj5CPC90ZXh0PgogICAgICA8dGV4dCB4PSIxODAiIHk9IjUwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIj5NPC90ZXh0PgogICAgPC9zdmc+", "stem": "Hình tròn tâm O có đường kính AB = 16 cm. Độ dài bán kính OM là:", "options": ["8 cm", "32 cm", "16 cm", "4 cm"], "answer": 0}, {"id": "T_067", "source": "Đề 07 - Câu 6", "topic": "3. Hình học & Hình khối", "level": "Mức 2", "passage_id": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMTcwIiB2aWV3Qm94PSIwIDAgMzIwIDE3MCI+CiAgICAgIDxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTcwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxyZWN0IHg9IjYwIiB5PSIzNSIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNlMGYyZmUiIHN0cm9rZT0iIzAyODRjNyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxwb2x5bGluZSBwb2ludHM9IjYwLDUwIDc1LDUwIDc1LDM1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgICA8cG9seWxpbmUgcG9pbnRzPSIyNDUsMzUgMjQ1LDUwIDI2MCw1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGMyNjI2IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPHRleHQgeD0iMTM1IiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBmMTcyYSI+MTIgY208L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjI2OCIgeT0iOTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPjUgY208L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjQ1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+QTwvdGV4dD4KICAgICAgPHRleHQgeD0iMjY0IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+QjwvdGV4dD4KICAgICAgPHRleHQgeD0iMjY0IiB5PSIxNDgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkM8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjQ1IiB5PSIxNDgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkQ8L3RleHQ+CiAgICA8L3N2Zz4=", "stem": "Tính chu vi hình chữ nhật ABCD có chiều dài 12 cm, chiều rộng 5 cm:", "options": ["34 cm", "17 cm", "60 cm", "29 cm"], "answer": 0}, {"id": "T_068", "source": "Đề 08 - Câu 6", "topic": "3. Hình học & Hình khối", "level": "Mức 2", "passage_id": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjIwIiB2aWV3Qm94PSIwIDAgMjQwIDIyMCI+CiAgICAgIDxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjIwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxyZWN0IHg9IjU1IiB5PSI0MCIgd2lkdGg9IjEzMCIgaGVpZ2h0PSIxMzAiIGZpbGw9IiNmZWYzYzciIHN0cm9rZT0iI2Q5NzcwNiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDx0ZXh0IHg9IjEwMiIgeT0iMzAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPjkgY208L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjQwIiB5PSIzNiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+TTwvdGV4dD4KICAgICAgPHRleHQgeD0iMTkwIiB5PSIzNiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+TjwvdGV4dD4KICAgICAgPHRleHQgeD0iMTkwIiB5PSIxODIiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPlA8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjQwIiB5PSIxODIiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPlE8L3RleHQ+CiAgICA8L3N2Zz4=", "stem": "Tính chu vi hình vuông MNPQ có độ dài cạnh bằng 9 cm:", "options": ["36 cm", "18 cm", "81 cm", "27 cm"], "answer": 0}, {"id": "T_069", "source": "Đề 09 - Câu 6", "topic": "3. Hình học & Hình khối", "level": "Mức 2", "passage_id": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTkwIiB2aWV3Qm94PSIwIDAgMjgwIDE5MCI+CiAgICAgIDxyZWN0IHdpZHRoPSIyODAiIGhlaWdodD0iMTkwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMTQwLDMwIDUwLDE1NSAyMzAsMTU1IiBmaWxsPSIjZGNmY2U3IiBzdHJva2U9IiMxNmEzNGEiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgICA8dGV4dCB4PSIxMzQiIHk9IjIyIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIj5BPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNCIgeT0iMTYyIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIj5CPC90ZXh0PgogICAgICA8dGV4dCB4PSIyMzYiIHk9IjE2MiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+QzwvdGV4dD4KICAgICAgPHRleHQgeD0iNzIiIHk9IjkyIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIj43IGNtPC90ZXh0PgogICAgICA8dGV4dCB4PSIxODYiIHk9IjkyIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIj44IGNtPC90ZXh0PgogICAgICA8dGV4dCB4PSIxMjQiIHk9IjE3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+MTAgY208L3RleHQ+CiAgICA8L3N2Zz4=", "stem": "Tính chu vi hình tam giác ABC có độ dài ba cạnh lần lượt là 7 cm, 8 cm và 10 cm:", "options": ["25 cm", "15 cm", "18 cm", "24 cm"], "answer": 0}, {"id": "T_070", "source": "Đề 10 - Câu 6", "topic": "3. Hình học & Hình khối", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một hình vuông có chu vi bằng 32 cm. Độ dài mỗi cạnh của hình vuông đó là:", "options": ["8 cm", "16 cm", "4 cm", "6 cm"], "answer": 0}, {"id": "T_071", "source": "Đề 11 - Câu 6", "topic": "3. Hình học & Hình khối", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hình tròn tâm I có bán kính 6 cm. Đường kính của hình tròn đó dài:", "options": ["12 cm", "3 cm", "6 cm", "18 cm"], "answer": 0}, {"id": "T_072", "source": "Đề 12 - Câu 6", "topic": "3. Hình học & Hình khối", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một mảnh đất hình chữ nhật có chiều dài 20 m, chiều rộng kém chiều dài 6 m. Chu vi mảnh đất đó là:", "options": ["68 m", "34 m", "52 m", "46 m"], "answer": 0}, {"id": "T_073", "source": "Đề 01 - Câu 7", "topic": "3. Hình học & Hình khối", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Đoạn thẳng PQ dài 36 cm, K là trung điểm của đoạn thẳng PQ. Độ dài đoạn thẳng PK là:", "options": ["18 cm", "72 cm", "12 cm", "9 cm"], "answer": 0}, {"id": "T_074", "source": "Đề 02 - Câu 7", "topic": "3. Hình học & Hình khối", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một hình tứ giác có độ dài bốn cạnh đều bằng 7 cm. Chu vi hình tứ giác đó là:", "options": ["28 cm", "14 cm", "21 cm", "49 cm"], "answer": 0}, {"id": "T_075", "source": "Đề 03 - Câu 7", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Lớp 3A có 32 học sinh, cô giáo chia đều thành 4 tổ. Hỏi mỗi tổ có bao nhiêu học sinh?", "options": ["8 học sinh", "7 học sinh", "9 học sinh", "6 học sinh"], "answer": 0}, {"id": "T_076", "source": "Đề 04 - Câu 7", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Mẹ hái được 45 quả cam, chị hái được ít hơn mẹ 18 quả cam. Hỏi cả hai mẹ con hái được bao nhiêu quả cam?", "options": ["72 quả cam", "27 quả cam", "63 quả cam", "81 quả cam"], "answer": 0}, {"id": "T_077", "source": "Đề 05 - Câu 7", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một thùng có 125 lít dầu, người ta đã bán đi 1/5 số dầu trong thùng. Hỏi đã bán đi bao nhiêu lít dầu?", "options": ["25 lít", "100 lít", "20 lít", "30 lít"], "answer": 0}, {"id": "T_078", "source": "Đề 06 - Câu 7", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "An có 18 viên bi, số bi của Bình gấp 3 lần số bi của An. Hỏi cả hai bạn có tất cả bao nhiêu viên bi?", "options": ["72 viên bi", "54 viên bi", "36 viên bi", "64 viên bi"], "answer": 0}, {"id": "T_079", "source": "Đề 07 - Câu 7", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Có 58 kg gạo chia vào các túi, mỗi túi đựng 5 kg gạo. Hỏi cần ít nhất bao nhiêu túi để đựng hết số gạo đó?", "options": ["12 túi", "11 túi", "10 túi", "13 túi"], "answer": 0}, {"id": "T_080", "source": "Đề 08 - Câu 7", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bác Năm nuôi 42 con gà và 7 con vịt. Hỏi số gà gấp mấy lần số vịt?", "options": ["6 lần", "7 lần", "35 lần", "5 lần"], "answer": 0}, {"id": "T_081", "source": "Đề 09 - Câu 7", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một quyển truyện dày 168 trang. Lan đã đọc được 1/4 số trang đó. Hỏi Lan còn phải đọc bao nhiêu trang nữa thì hết quyển truyện?", "options": ["126 trang", "42 trang", "136 trang", "124 trang"], "answer": 0}, {"id": "T_082", "source": "Đề 10 - Câu 7", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Mỗi hộp bánh có 8 cái bánh. Hỏi 15 hộp bánh như thế có tất cả bao nhiêu cái bánh?", "options": ["120 cái bánh", "110 cái bánh", "125 cái bánh", "100 cái bánh"], "answer": 0}, {"id": "T_083", "source": "Đề 11 - Câu 7", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Đội văn nghệ có 24 bạn nữ và số bạn nam bằng 1/3 số bạn nữ. Hỏi đội văn nghệ có tất cả bao nhiêu bạn?", "options": ["32 bạn", "8 bạn", "30 bạn", "16 bạn"], "answer": 0}, {"id": "T_084", "source": "Đề 12 - Câu 7", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một cửa hàng buổi sáng bán được 135 kg đường, buổi chiều bán được gấp đôi buổi sáng. Cả ngày cửa hàng bán được:", "options": ["405 kg", "270 kg", "275 kg", "395 kg"], "answer": 0}, {"id": "T_085", "source": "Đề 01 - Câu 8", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Có 64 quyển vở xếp đều vào 8 ngăn tủ. Hỏi 5 ngăn tủ như thế có bao nhiêu quyển vở?", "options": ["40 quyển vở", "32 quyển vở", "48 quyển vở", "35 quyển vở"], "answer": 0}, {"id": "T_086", "source": "Đề 02 - Câu 8", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Năm nay con 8 tuổi, tuổi bố gấp 4 lần tuổi con. Hỏi bố hơn con bao nhiêu tuổi?", "options": ["24 tuổi", "32 tuổi", "40 tuổi", "26 tuổi"], "answer": 0}, {"id": "T_087", "source": "Đề 03 - Câu 8", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một sợi dây dài 96 cm, người ta cắt lấy 1/6 sợi dây đó để buộc gói quà. Đoạn dây còn lại dài:", "options": ["80 cm", "16 cm", "84 cm", "76 cm"], "answer": 0}, {"id": "T_088", "source": "Đề 04 - Câu 8", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Thùng thứ nhất có 48 lít nước mắm, thùng thứ hai có ít hơn thùng thứ nhất 12 lít. Cả hai thùng có:", "options": ["84 lít", "36 lít", "60 lít", "94 lít"], "answer": 0}, {"id": "T_089", "source": "Đề 05 - Câu 8", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một xe ô tô chở được 45 bao gạo. Hỏi 6 xe ô tô như thế chở được bao nhiêu bao gạo?", "options": ["270 bao gạo", "240 bao gạo", "260 bao gạo", "280 bao gạo"], "answer": 0}, {"id": "T_090", "source": "Đề 06 - Câu 8", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong vườn có 56 cây cam, số cây bưởi giảm đi 7 lần so với số cây cam. Trong vườn có tất cả số cây cam và bưởi là:", "options": ["64 cây", "8 cây", "49 cây", "63 cây"], "answer": 0}, {"id": "T_091", "source": "Đề 07 - Câu 8", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một phân xưởng may mỗi ngày được 115 bộ quần áo. Hỏi trong 5 ngày phân xưởng đó may được bao nhiêu bộ quần áo?", "options": ["575 bộ", "555 bộ", "525 bộ", "675 bộ"], "answer": 0}, {"id": "T_092", "source": "Đề 08 - Câu 8", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bao gạo tẻ nặng 36 kg, bao gạo nếp nặng bằng 1/4 bao gạo tẻ. Bao gạo tẻ nặng hơn bao gạo nếp:", "options": ["27 kg", "9 kg", "45 kg", "28 kg"], "answer": 0}, {"id": "T_093", "source": "Đề 09 - Câu 8", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trường Tiểu học Châu Lộc có 315 học sinh nam và 298 học sinh nữ. Tổng số học sinh của trường là:", "options": ["613 học sinh", "603 học sinh", "513 học sinh", "623 học sinh"], "answer": 0}, {"id": "T_094", "source": "Đề 10 - Câu 8", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một đoàn khách du lịch có 47 người muốn qua sông bằng thuyền, mỗi thuyền chở được tối đa 6 người (kể cả người lái thuyền). Cần ít nhất mấy thuyền?", "options": ["10 thuyền", "8 thuyền", "9 thuyền", "7 thuyền"], "answer": 0}, {"id": "T_095", "source": "Đề 11 - Câu 8", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Lan mua 4 quyển vở, mỗi quyển giá 7500 đồng (viết gọn là 75 trăm đồng). Lan phải trả cô bán hàng:", "options": ["300 trăm đồng", "280 trăm đồng", "320 trăm đồng", "290 trăm đồng"], "answer": 0}, {"id": "T_096", "source": "Đề 12 - Câu 8", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một tấm vải dài 84 m, đã bán 1/3 tấm vải đó. Tấm vải còn lại dài:", "options": ["56 m", "28 m", "64 m", "54 m"], "answer": 0}, {"id": "T_097", "source": "Đề 01 - Câu 9", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Có 72 viên thuốc đóng đều vào 9 vỉ. Hỏi 6 vỉ thuốc như thế có bao nhiêu viên thuốc?", "options": ["48 viên", "54 viên", "42 viên", "36 viên"], "answer": 0}, {"id": "T_098", "source": "Đề 02 - Câu 9", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hòa có 27 nhãn vở, Bình có nhiều hơn Hòa 9 nhãn vở. Hỏi cả hai bạn có tất cả bao nhiêu nhãn vở?", "options": ["63 nhãn vở", "36 nhãn vở", "54 nhãn vở", "72 nhãn vở"], "answer": 0}, {"id": "T_099", "source": "Đề 03 - Câu 9", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một hình chữ nhật có nửa chu vi là 26 cm, chiều dài là 16 cm. Chiều rộng của hình chữ nhật đó là:", "options": ["10 cm", "42 cm", "6 cm", "12 cm"], "answer": 0}, {"id": "T_100", "source": "Đề 04 - Câu 9", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Lớp 3B trồng được 45 cây xanh, lớp 3C trồng được gấp đôi lớp 3B. Cả hai lớp trồng được:", "options": ["135 cây", "90 cây", "125 cây", "145 cây"], "answer": 0}, {"id": "T_101", "source": "Đề 05 - Câu 9", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Có 3 bao ngô, mỗi bao nặng 45 kg và 1 bao đỗ nặng 35 kg. Tổng khối lượng ngô và đỗ là:", "options": ["170 kg", "135 kg", "160 kg", "180 kg"], "answer": 0}, {"id": "T_102", "source": "Đề 06 - Câu 9", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một cuốn sách dày 132 trang. Ngày đầu Minh đọc 36 trang, ngày thứ hai Minh đọc 48 trang. Minh còn phải đọc số trang là:", "options": ["48 trang", "84 trang", "58 trang", "38 trang"], "answer": 0}, {"id": "T_103", "source": "Đề 07 - Câu 9", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một cửa hàng có 240 kg gạo, buổi sáng bán 1/3 số gạo, buổi chiều bán 65 kg. Cửa hàng còn lại:", "options": ["95 kg", "80 kg", "145 kg", "105 kg"], "answer": 0}, {"id": "T_104", "source": "Đề 08 - Câu 9", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Xếp đều 54 quả bóng bàn vào 6 hộp. Hỏi có 81 quả bóng bàn thì xếp được vào bao nhiêu hộp như thế?", "options": ["9 hộp", "8 hộp", "7 hộp", "10 hộp"], "answer": 0}, {"id": "T_105", "source": "Đề 09 - Câu 9", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Chu vi một sân chơi hình vuông là 48 m. Độ dài mỗi cạnh của sân chơi đó là:", "options": ["12 m", "24 m", "16 m", "8 m"], "answer": 0}, {"id": "T_106", "source": "Đề 10 - Câu 9", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Một đàn vịt có 63 con, trong đó số vịt trắng bằng 1/7 cả đàn, còn lại là vịt khoang. Số vịt khoang là:", "options": ["54 con", "9 con", "56 con", "45 con"], "answer": 0}, {"id": "T_107", "source": "Đề 11 - Câu 9", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Mẹ mua 3 túi cam, mỗi túi có 14 quả. Mẹ biếu bà 12 quả cam. Mẹ còn lại số quả cam là:", "options": ["30 quả", "42 quả", "28 quả", "32 quả"], "answer": 0}, {"id": "T_108", "source": "Đề 12 - Câu 9", "topic": "4. Giải toán có lời văn", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tính giá trị biểu thức: 100 - 64 : 8 + 12", "options": ["104", "16", "96", "108"], "answer": 0}, {"id": "T_109", "source": "Đề 01 - Câu 10", "topic": "5. Vận dụng cao & Tư duy", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Tìm một số biết rằng nếu lấy số đó nhân với 4 rồi cộng với 16 thì được kết quả là 100.", "options": ["21", "29", "24", "19"], "answer": 0}, {"id": "T_110", "source": "Đề 02 - Câu 10", "topic": "5. Vận dụng cao & Tư duy", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Trong một phép chia có dư, số chia là 7, thương là 15 và số dư là số dư lớn nhất có thể. Số bị chia là:", "options": ["111", "105", "112", "106"], "answer": 0}, {"id": "T_111", "source": "Đề 03 - Câu 10", "topic": "5. Vận dụng cao & Tư duy", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Có bao nhiêu số có ba chữ số mà tổng các chữ số của mỗi số đều bằng 3?", "options": ["6 số", "3 số", "4 số", "5 số"], "answer": 0}, {"id": "T_112", "source": "Đề 04 - Câu 10", "topic": "5. Vận dụng cao & Tư duy", "level": "Mức 3", "passage_id": "", "image": "", "stem": "An nghĩ ra một số. Nếu lấy số đó chia cho 5 rồi trừ đi 8 thì được số nhỏ nhất có hai chữ số. Số An nghĩ là:", "options": ["90", "50", "85", "95"], "answer": 0}, {"id": "T_113", "source": "Đề 05 - Câu 10", "topic": "5. Vận dụng cao & Tư duy", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Một hình chữ nhật có chiều dài gấp 3 lần chiều rộng và có chu vi bằng 48 cm. Chiều dài hình chữ nhật là:", "options": ["18 cm", "6 cm", "12 cm", "24 cm"], "answer": 0}, {"id": "T_114", "source": "Đề 06 - Câu 10", "topic": "5. Vận dụng cao & Tư duy", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Hiện nay tổng số tuổi của hai anh em là 20 tuổi. Hỏi 3 năm nữa tổng số tuổi của hai anh em là bao nhiêu?", "options": ["26 tuổi", "23 tuổi", "29 tuổi", "24 tuổi"], "answer": 0}, {"id": "T_115", "source": "Đề 07 - Câu 10", "topic": "5. Vận dụng cao & Tư duy", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Cần dùng bao nhiêu chữ số để đánh số trang của một quyển sách dày 35 trang (tính từ trang 1)?", "options": ["61 chữ số", "35 chữ số", "70 chữ số", "52 chữ số"], "answer": 0}, {"id": "T_116", "source": "Đề 08 - Câu 10", "topic": "5. Vận dụng cao & Tư duy", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Có 2 túi bi, túi thứ nhất có 38 viên bi, túi thứ hai có 24 viên bi. Phải chuyển từ túi thứ nhất sang túi thứ hai bao nhiêu viên bi để hai túi bằng nhau?", "options": ["7 viên bi", "14 viên bi", "6 viên bi", "8 viên bi"], "answer": 0}, {"id": "T_117", "source": "Đề 09 - Câu 10", "topic": "5. Vận dụng cao & Tư duy", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Cho dãy số: 2; 5; 11; 23; 47; ... Số thích hợp điền vào chỗ chấm là:", "options": ["95", "71", "94", "85"], "answer": 0}, {"id": "T_118", "source": "Đề 10 - Câu 10", "topic": "5. Vận dụng cao & Tư duy", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Một người cưa một khúc gỗ dài 6 m thành các đoạn ngắn, mỗi đoạn dài 1 m. Mỗi lần cưa mất 4 phút. Hỏi người đó cưa xong khúc gỗ mất bao nhiêu phút?", "options": ["20 phút", "24 phút", "16 phút", "28 phút"], "answer": 0}, {"id": "T_119", "source": "Đề 11 - Câu 10", "topic": "5. Vận dụng cao & Tư duy", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Tích của hai số là 48. Nếu giữ nguyên thừa số thứ nhất và gấp thừa số thứ hai lên 3 lần thì tích mới là:", "options": ["144", "51", "96", "124"], "answer": 0}, {"id": "T_120", "source": "Đề 12 - Câu 10", "topic": "5. Vận dụng cao & Tư duy", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Điền dấu phép tính thích hợp vào chỗ trống để biểu thức đúng: 8 ... 8 ... 8 = 9", "options": ["+ và :", "x và -", ": và +", "x và :"], "answer": 0}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let appMode = 'tv';
+let levelFilter = 'ALL';
+let currentList = [];
+let currentTitle = '';
+let idx = 0;
+let userAnswers = {};
+let revealed = {};
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('btnTheme').textContent =
+    document.body.classList.contains('light') ? '🌙 Giao diện Tối' : '☀️ Giao diện Sáng';
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function setMode(m) {
+  appMode = m;
+  document.getElementById('modeTV').classList.toggle('active', m === 'tv');
+  document.getElementById('modeStudent').classList.toggle('active', m === 'student');
+  document.body.classList.toggle('tv-mode', m === 'tv');
+}
+
+function setLevelFilter(lv, btn) {
+  levelFilter = lv;
+  document.querySelectorAll('.filter-bar .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTopics();
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  const topics = [...new Set(QUESTIONS.map(q => q.topic))].sort();
+  grid.innerHTML = '';
+  topics.forEach(t => {
+    const items = QUESTIONS.filter(q => q.topic === t && (levelFilter === 'ALL' || q.level === levelFilter));
+    if (items.length === 0) return;
+    const m1 = items.filter(q => q.level === 'Mức 1').length;
+    const m2 = items.filter(q => q.level === 'Mức 2').length;
+    const m3 = items.filter(q => q.level === 'Mức 3').length;
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.onclick = () => startQuiz(t, items);
+    card.innerHTML = `
+      <div class="topic-title">${t}</div>
+      <div class="topic-meta">
+        <span><b>${items.length}</b> câu trắc nghiệm</span>
+        <div style="display:flex;gap:5px">
+          ${m1 ? `<span class="badge b-m1">M1: ${m1}</span>` : ''}
+          ${m2 ? `<span class="badge b-m2">M2: ${m2}</span>` : ''}
+          ${m3 ? `<span class="badge b-m3">M3: ${m3}</span>` : ''}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function startRandomQuiz(n) {
+  let pool = QUESTIONS.filter(q => levelFilter === 'ALL' || q.level === levelFilter);
+  pool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(n, pool.length));
+  startQuiz(`Đề ôn tập ngẫu nhiên (${pool.length} câu)`, pool);
+}
+
+function startQuiz(title, list) {
+  currentTitle = title;
+  currentList = list;
+  idx = 0;
+  userAnswers = {};
+  revealed = {};
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('quizView').classList.remove('hidden');
+  document.body.classList.toggle('tv-mode', appMode === 'tv');
+  renderQuestion();
+}
+
+function restartCurrent() { startQuiz(currentTitle, currentList); }
+
+function goHome() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+}
+
+function togglePassage() {
+  const box = document.getElementById('passageBox');
+  if (!currentList[idx] || !currentList[idx].passage_id) return;
+  box.classList.toggle('hidden');
+}
+
+function renderQuestion() {
+  const q = currentList[idx];
+  document.getElementById('quizTitle').textContent = currentTitle;
+  document.getElementById('quizCounter').textContent = `Câu ${idx + 1} / ${currentList.length}`;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / currentList.length) * 100}%`;
+
+  const lvClass = q.level === 'Mức 1' ? 'b-m1' : (q.level === 'Mức 2' ? 'b-m2' : 'b-m3');
+  document.getElementById('qMeta').innerHTML = `
+    <span class="badge ${lvClass}">${q.level}</span>
+    <span>Nguồn: <b>${q.source}</b></span>
+  `;
+  document.getElementById('qStem').textContent = q.stem;
+  const imgEl = document.getElementById('qImg');
+  if (q.image) { imgEl.src = q.image; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
+
+  const pBox = document.getElementById('passageBox');
+  const pBtn = document.getElementById('btnPassage');
+  if (q.passage_id && PASSAGES[q.passage_id]) {
+    const p = PASSAGES[q.passage_id];
+    pBox.innerHTML = `<h3>📖 ${p.title}</h3>${p.content}`;
+    pBox.classList.remove('hidden');
+    pBtn.classList.remove('hidden');
+  } else {
+    pBox.classList.add('hidden');
+    pBtn.classList.add('hidden');
+  }
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const isRevealed = !!revealed[idx];
+  const chosen = userAnswers[idx];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (isRevealed) {
+      if (i === q.answer) btn.classList.add('correct');
+      else if (chosen === i) btn.classList.add('wrong');
+    }
+    btn.onclick = () => selectOption(i);
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('btnReveal').classList.toggle('hidden', appMode === 'student' && isRevealed);
+  document.getElementById('btnNext').textContent =
+    idx === currentList.length - 1 ? (appMode === 'student' ? 'Nộp bài & Xem điểm ✓' : 'Kết thúc ✓') : 'Câu tiếp theo →';
+}
+
+function selectOption(i) {
+  if (appMode === 'student' && revealed[idx]) return;
+  userAnswers[idx] = i;
+  revealed[idx] = true;
+  renderQuestion();
+}
+
+function revealAnswer() {
+  revealed[idx] = !revealed[idx];
+  renderQuestion();
+}
+
+function prevQ() { if (idx > 0) { idx--; renderQuestion(); } }
+function nextQ() {
+  if (idx < currentList.length - 1) { idx++; renderQuestion(); }
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+  let correct = 0;
+  const wrongItems = [];
+  currentList.forEach((q, i) => {
+    if (userAnswers[i] === q.answer) correct++;
+    else if (appMode === 'student') wrongItems.push({ q, chosen: userAnswers[i], num: i + 1 });
+  });
+  document.getElementById('scoreBig').textContent =
+    appMode === 'student' ? `${correct} / ${currentList.length}` : `Đã chiếu ${currentList.length} câu`;
+  document.getElementById('scoreMsg').textContent =
+    appMode === 'student'
+      ? `Tỉ lệ chính xác: ${Math.round((correct / currentList.length) * 100)}%`
+      : `Hoàn thành phần chữa bài chủ đề: ${currentTitle}`;
+
+  const rev = document.getElementById('reviewList');
+  if (wrongItems.length === 0) {
+    rev.innerHTML = appMode === 'student' ? '<p style="text-align:center;color:var(--green);font-weight:700">Xuất sắc! Không có câu nào sai.</p>' : '';
+  } else {
+    rev.innerHTML = '<h3 style="color:var(--red)">Các câu cần xem lại:</h3>' + wrongItems.map(w => `
+      <div class="review-item">
+        <div><b>Câu ${w.num} (${w.q.source}):</b> ${w.q.stem}</div>
+        <div style="margin-top:6px;font-size:0.95rem">
+          Bạn chọn: <b style="color:var(--red)">${w.chosen !== undefined ? LETTERS[w.chosen] + '. ' + w.q.options[w.chosen] : 'Chưa chọn'}</b>
+          &nbsp;|&nbsp; Đáp án đúng: <b style="color:var(--green)">${LETTERS[w.q.answer]}. ${w.q.options[w.q.answer]}</b>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') nextQ();
+  else if (e.key === 'ArrowLeft') prevQ();
+  else if (e.key === ' ') { e.preventDefault(); revealAnswer(); }
+  else if (e.key.toLowerCase() === 'p') togglePassage();
+  else if (e.key.toLowerCase() === 'f') toggleFullScreen();
+});
+
+setMode('tv');
+renderTopics();
+</script>
+</body>
+</html>

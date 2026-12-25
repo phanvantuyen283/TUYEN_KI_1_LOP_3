@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Cuối HK1 Lớp 3 – Tiếng Việt – Luyện từ và câu</title>
+<style>
+  :root {
+    --bg: #001d2e;
+    --card: #062a3f;
+    --card-hover: #0a3854;
+    --text: #eceff4;
+    --muted: #9bb4c7;
+    --accent: #00cece;
+    --gold: #d4af37;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: #124361;
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --gold: #b45309;
+    --green: #16a34a;
+    --red: #dc2626;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 24px;
+    background: rgba(0,0,0,0.22); border-bottom: 1px solid var(--border);
+  }
+  body.light header { background: #ffffff; }
+  .brand { font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+  .brand span { color: var(--accent); }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.95rem;
+    font-weight: 600; transition: all 0.15s;
+  }
+  button:hover { background: var(--card-hover); border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #001d2e; border-color: var(--accent); }
+  button.gold { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+
+  .mode-bar {
+    display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap;
+    background: var(--card); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .mode-btn { flex: 1; min-width: 220px; padding: 12px 16px; text-align: left; }
+  .mode-btn.active { border: 2px solid var(--accent); background: rgba(0,206,206,0.12); }
+  .mode-btn .m-title { font-size: 1.05rem; color: var(--accent); margin-bottom: 4px; }
+  .mode-btn .m-desc { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 7px 14px; border-radius: 20px; font-size: 0.9rem; }
+  .pill.active { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .topic-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .topic-title { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+  .topic-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--muted); }
+  .badge { padding: 3px 9px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+  .b-m1 { background: rgba(34,197,94,0.18); color: var(--green); }
+  .b-m2 { background: rgba(212,175,55,0.2); color: var(--gold); }
+  .b-m3 { background: rgba(239,68,68,0.2); color: var(--red); }
+
+  .hidden { display: none !important; }
+  .quiz-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .progress-wrap { width: 100%; height: 8px; background: var(--card); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+  .passage-box {
+    background: rgba(0,206,206,0.08); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 18px; max-height: 300px; overflow-y: auto;
+    line-height: 1.65; font-size: 1.05rem; white-space: pre-line;
+  }
+  .passage-box h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2rem; }
+
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .q-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+  .q-stem { font-size: 1.45rem; line-height: 1.5; font-weight: 600; margin-bottom: 20px; white-space: pre-line; }
+  body.tv-mode .q-stem { font-size: 1.9rem; }
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 750px) { .options-grid { grid-template-columns: 1fr; } .q-stem { font-size: 1.2rem; } }
+  .opt-btn {
+    text-align: left; padding: 15px 18px; border-radius: 12px; font-size: 1.12rem;
+    display: flex; align-items: center; gap: 14px; border: 2px solid var(--border);
+    background: rgba(255,255,255,0.03); line-height: 1.4;
+  }
+  body.tv-mode .opt-btn { font-size: 1.42rem; padding: 18px 22px; }
+  .opt-letter {
+    min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 800; background: var(--border); color: var(--text);
+  }
+  .opt-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.18); }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.18); }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+  .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .kbd-hint { font-size: 0.85rem; color: var(--muted); }
+  .result-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; }
+  .score-big { font-size: 3.5rem; font-weight: 800; color: var(--gold); margin: 12px 0; }
+  .review-list { text-align: left; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .review-item { padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.15); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Ôn tập Lớp 3 – Tiếng Việt – Luyện từ và câu <span>| Cuối Học kì 1 (KNTT)</span></div>
+  <div class="header-actions">
+    <a href="index.html" style="text-decoration:none"><button type="button">🏠 Trang chủ</button></a>
+    <button id="btnTheme" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
+    <button onclick="toggleFullScreen()">⛶ Toàn màn hình (F)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="homeView">
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeTV" onclick="setMode('tv')">
+        <div class="m-title">📺 Chế độ Chiếu Tivi (Giáo viên)</div>
+        <div class="m-desc">Chữ lớn, bấm Space hiện đáp án, bấm P mở/đóng bài đọc, mũi tên ← → chuyển câu.</div>
+      </button>
+      <button class="mode-btn" id="modeStudent" onclick="setMode('student')">
+        <div class="m-title">🎓 Chế độ Tự luyện (Học sinh)</div>
+        <div class="m-desc">100% câu tự luận đã chuyển thành trắc nghiệm A/B/C/D, chấm điểm & xem lại câu sai.</div>
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <span style="font-weight:700;color:var(--muted)">Lọc mức độ:</span>
+      <button class="pill active" onclick="setLevelFilter('ALL', this)">Tất cả (60 câu)</button>
+      <button class="pill" onclick="setLevelFilter('Mức 1', this)">Mức 1 - Nhận biết</button>
+      <button class="pill" onclick="setLevelFilter('Mức 2', this)">Mức 2 - Kết nối</button>
+      <button class="pill" onclick="setLevelFilter('Mức 3', this)">Mức 3 - Vận dụng</button>
+      <button class="pill gold" onclick="startRandomQuiz(15)">🎲 Đề ngẫu nhiên (15 câu)</button>
+    </div>
+
+    <div class="topic-grid" id="topicGrid"></div>
+  </div>
+
+  <div id="quizView" class="hidden">
+    <div class="quiz-topbar">
+      <button onclick="goHome()">← Chọn chủ đề khác</button>
+      <div id="quizTitle" style="font-weight:700;color:var(--gold)"></div>
+      <div id="quizCounter" style="font-weight:700;color:var(--accent)"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="passageBox" class="passage-box hidden"></div>
+
+    <div class="q-card">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-stem" id="qStem"></div>
+      <img id="qImg" style="display:none;max-width:100%;max-height:260px;margin:0 auto 20px;background:#fff;padding:10px;border-radius:10px" alt="Hình minh họa">
+      <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevQ()">← Câu trước</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btnPassage" class="hidden" onclick="togglePassage()">📖 Xem / Ẩn bài đọc (P)</button>
+        <button class="gold" id="btnReveal" onclick="revealAnswer()">👁️ Hiện đáp án (Space)</button>
+        <button class="primary" id="btnNext" onclick="nextQ()">Câu tiếp theo →</button>
+      </div>
+    </div>
+    <div class="kbd-hint" style="margin-top:12px;text-align:center">
+      Phím tắt chiếu Tivi: <b>← / →</b> chuyển câu • <b>Space</b> hiện đáp án • <b>P</b> mở bài đọc • <b>F</b> toàn màn hình
+    </div>
+  </div>
+
+  <div id="resultView" class="hidden">
+    <div class="result-box">
+      <h2>🎉 Hoàn thành bài ôn tập!</h2>
+      <div class="score-big" id="scoreBig">0 / 0</div>
+      <p id="scoreMsg" style="color:var(--muted);margin-bottom:20px"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="primary" onclick="restartCurrent()">🔄 Làm lại bộ này</button>
+        <button onclick="goHome()">🏠 Về trang chủ</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {};
+const QUESTIONS = [{"id": "LT_001", "source": "Đề 01 - Câu 1", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Từ nào dưới đây là từ chỉ sự vật?", "options": ["Quyển vở", "Chạy nhảy", "Xanh biếc", "Chăm chỉ"], "answer": 0}, {"id": "LT_002", "source": "Đề 02 - Câu 1", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Từ nào dưới đây là từ chỉ hoạt động?", "options": ["Đọc sách", "Bàn ghế", "Cao lớn", "Mặt trời"], "answer": 0}, {"id": "LT_003", "source": "Đề 03 - Câu 1", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Từ nào dưới đây là từ chỉ đặc điểm?", "options": ["Rực rỡ", "Học sinh", "Tưới cây", "Cái cặp"], "answer": 0}, {"id": "LT_004", "source": "Đề 04 - Câu 1", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Nhóm từ nào sau đây chỉ gồm các từ chỉ sự vật?", "options": ["Cây bàng, con mèo, đám mây", "Bay lượn, bơi lội, ca hát", "Vàng óng, tròn xoe, hiền lành", "Viết bài, quét nhà, đá bóng"], "answer": 0}, {"id": "LT_005", "source": "Đề 05 - Câu 1", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Từ nào chỉ hoạt động của người nông dân?", "options": ["Cày cấy", "Cánh đồng", "Chín vàng", "Hạt thóc"], "answer": 0}, {"id": "LT_006", "source": "Đề 06 - Câu 1", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Từ nào chỉ đặc điểm của mái tóc bà?", "options": ["Bạc phơ", "Chải đầu", "Chiếc lược", "Ngồi chơi"], "answer": 0}, {"id": "LT_007", "source": "Đề 07 - Câu 1", "topic": "2. Các kiểu câu (Giới thiệu, Hoạt động, Đặc điểm)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Câu 'Em là học sinh lớp 3A.' thuộc kiểu câu nào?", "options": ["Câu giới thiệu", "Câu nêu hoạt động", "Câu nêu đặc điểm", "Câu khiến"], "answer": 0}, {"id": "LT_008", "source": "Đề 08 - Câu 1", "topic": "2. Các kiểu câu (Giới thiệu, Hoạt động, Đặc điểm)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Câu 'Đàn chim én đang bay lượn trên bầu trời.' thuộc kiểu câu nào?", "options": ["Câu nêu hoạt động", "Câu giới thiệu", "Câu nêu đặc điểm", "Câu hỏi"], "answer": 0}, {"id": "LT_009", "source": "Đề 09 - Câu 1", "topic": "2. Các kiểu câu (Giới thiệu, Hoạt động, Đặc điểm)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Câu 'Những chùm hoa phượng đỏ rực cả góc sân.' thuộc kiểu câu nào?", "options": ["Câu nêu đặc điểm", "Câu giới thiệu", "Câu nêu hoạt động", "Câu khiến"], "answer": 0}, {"id": "LT_010", "source": "Đề 10 - Câu 1", "topic": "2. Các kiểu câu (Giới thiệu, Hoạt động, Đặc điểm)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Câu nào dưới đây là câu hỏi?", "options": ["Cậu đã làm xong bài tập chưa?", "Hôm nay trời nắng đẹp quá!", "Em hãy mở sách giáo khoa ra nhé!", "Lan đang tưới hoa ngoài vườn."], "answer": 0}, {"id": "LT_011", "source": "Đề 11 - Câu 1", "topic": "2. Các kiểu câu (Giới thiệu, Hoạt động, Đặc điểm)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Câu 'Các bạn hãy giữ trật tự trong giờ học!' thuộc kiểu câu nào?", "options": ["Câu khiến", "Câu hỏi", "Câu giới thiệu", "Câu nêu đặc điểm"], "answer": 0}, {"id": "LT_012", "source": "Đề 12 - Câu 1", "topic": "3. Từ trái nghĩa & Mở rộng vốn từ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Từ trái nghĩa với từ 'siêng năng' là từ nào?", "options": ["Lười biếng", "Chăm chỉ", "Cần cù", "Chịu khó"], "answer": 0}, {"id": "LT_013", "source": "Đề 01 - Câu 2", "topic": "3. Từ trái nghĩa & Mở rộng vốn từ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Từ trái nghĩa với từ 'dũng cảm' là từ nào?", "options": ["Nhút nhát", "Gan dạ", "Anh hùng", "Kiên cường"], "answer": 0}, {"id": "LT_014", "source": "Đề 02 - Câu 2", "topic": "3. Từ trái nghĩa & Mở rộng vốn từ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Từ trái nghĩa với từ 'nóng nực' là từ nào?", "options": ["Mát mẻ", "Oi bức", "Nắng gắt", "Ấm áp"], "answer": 0}, {"id": "LT_015", "source": "Đề 03 - Câu 2", "topic": "3. Từ trái nghĩa & Mở rộng vốn từ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Từ nào dưới đây chỉ nghề nghiệp?", "options": ["Bác sĩ", "Bệnh viện", "Ống nghe", "Chữa bệnh"], "answer": 0}, {"id": "LT_016", "source": "Đề 04 - Câu 2", "topic": "4. Dấu câu & Chính tả", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Cuối câu hỏi thường dùng dấu câu nào?", "options": ["Dấu chấm hỏi (?)", "Dấu chấm (.)", "Dấu phẩy (,)", "Dấu hai chấm (:)"], "answer": 0}, {"id": "LT_017", "source": "Đề 05 - Câu 2", "topic": "4. Dấu câu & Chính tả", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Dấu câu nào dùng để ngăn cách các bộ phận cùng chức vụ trong câu?", "options": ["Dấu phẩy (,)", "Dấu chấm hỏi (?)", "Dấu chấm than (!)", "Dấu ngoặc kép (\"\")"], "answer": 0}, {"id": "LT_018", "source": "Đề 06 - Câu 2", "topic": "4. Dấu câu & Chính tả", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Từ nào viết đúng chính tả?", "options": ["Sạch sẽ", "Xạch xẽ", "Sạch xẽ", "Xạch sẽ"], "answer": 0}, {"id": "LT_019", "source": "Đề 07 - Câu 2", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong câu 'Chú mèo mướp nằm sưởi nắng bên thềm nhà.', từ chỉ hoạt động là:", "options": ["nằm sưởi nắng", "chú mèo mướp", "thềm nhà", "bên"], "answer": 0}, {"id": "LT_020", "source": "Đề 08 - Câu 2", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong câu 'Những giọt sương mai long lanh trên ngọn cỏ.', từ chỉ đặc điểm là:", "options": ["long lanh", "giọt sương mai", "ngọn cỏ", "trên"], "answer": 0}, {"id": "LT_021", "source": "Đề 09 - Câu 2", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Câu 'Bác thợ mộc đang bào gỗ rất khéo léo.' có mấy từ chỉ hoạt động?", "options": ["1 từ (bào)", "2 từ (bào, khéo léo)", "3 từ (thợ mộc, bào, gỗ)", "Không có từ nào"], "answer": 0}, {"id": "LT_022", "source": "Đề 10 - Câu 2", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Từ 'vàng ươm' trong cụm từ 'những bao thóc vàng ươm' thuộc nhóm từ nào?", "options": ["Từ chỉ đặc điểm về màu sắc", "Từ chỉ sự vật", "Từ chỉ hoạt động", "Từ chỉ thời gian"], "answer": 0}, {"id": "LT_023", "source": "Đề 11 - Câu 2", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Điền từ chỉ đặc điểm thích hợp vào chỗ trống: 'Dòng sông quê em chảy ... giữa hai bờ bãi.'", "options": ["hiền hòa", "uốn lượn", "con thuyền", "dòng nước"], "answer": 0}, {"id": "LT_024", "source": "Đề 12 - Câu 2", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Điền từ chỉ hoạt động thích hợp vào chỗ trống: 'Các bạn học sinh đang ... cây xanh ở vườn trường.'", "options": ["chăm sóc", "xanh tốt", "mảnh vườn", "rậm rạp"], "answer": 0}, {"id": "LT_025", "source": "Đề 01 - Câu 3", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Từ nào có thể vừa chỉ sự vật vừa chỉ hoạt động tùy ngữ cảnh?", "options": ["Cuốc", "Bàn", "Sách", "Mây"], "answer": 0}, {"id": "LT_026", "source": "Đề 02 - Câu 3", "topic": "1. Từ loại (Sự vật, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Dòng nào chỉ gồm các từ chỉ đặc điểm tính tình của con người?", "options": ["Hiền lành, thật thà, dũng cảm", "Cao ráo, mảnh mai, trắng trẻo", "Chạy nhảy, vui đùa, học tập", "Ông bà, cha mẹ, anh chị"], "answer": 0}, {"id": "LT_027", "source": "Đề 03 - Câu 3", "topic": "2. Các kiểu câu (Giới thiệu, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bộ phận in đậm trong câu 'Cây bàng cổ thụ **tỏa bóng mát rượi khắp sân trường**.' trả lời cho câu hỏi nào?", "options": ["Làm gì?", "Là gì?", "Thế nào?", "Ở đâu?"], "answer": 0}, {"id": "LT_028", "source": "Đề 04 - Câu 3", "topic": "2. Các kiểu câu (Giới thiệu, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bộ phận in đậm trong câu 'Mái tóc của bà **trắng như cước**.' trả lời cho câu hỏi nào?", "options": ["Thế nào?", "Làm gì?", "Là gì?", "Khi nào?"], "answer": 0}, {"id": "LT_029", "source": "Đề 05 - Câu 3", "topic": "2. Các kiểu câu (Giới thiệu, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bộ phận in đậm trong câu 'Hà Nội **là thủ đô của nước Việt Nam**.' trả lời cho câu hỏi nào?", "options": ["Là gì?", "Làm gì?", "Thế nào?", "Ở đâu?"], "answer": 0}, {"id": "LT_030", "source": "Đề 06 - Câu 3", "topic": "2. Các kiểu câu (Giới thiệu, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Câu nào dưới đây thuộc mẫu câu 'Ai thế nào?'", "options": ["Sân trường giờ ra chơi thật nhộn nhịp.", "Cô giáo đang giảng bài trên bục giảng.", "Bố em là kĩ sư xây dựng.", "Các bạn học sinh đang xếp hàng vào lớp."], "answer": 0}, {"id": "LT_031", "source": "Đề 07 - Câu 3", "topic": "2. Các kiểu câu (Giới thiệu, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Câu nào dưới đây thuộc mẫu câu 'Ai làm gì?'", "options": ["Mẹ em đang nấu bữa tối trong bếp.", "Bông hoa hồng trong vườn rất thơm.", "Chị gái em là sinh viên năm nhất.", "Bầu trời mùa thu trong xanh cao vời vợi."], "answer": 0}, {"id": "LT_032", "source": "Đề 08 - Câu 3", "topic": "2. Các kiểu câu (Giới thiệu, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Chuyển câu kể 'Em mở cửa sổ giúp bà.' thành câu khiến lịch sự:", "options": ["Em mở cửa sổ giúp bà nhé!", "Em đã mở cửa sổ giúp bà chưa?", "Em đang mở cửa sổ giúp bà.", "Ai mở cửa sổ giúp bà vậy?"], "answer": 0}, {"id": "LT_033", "source": "Đề 09 - Câu 3", "topic": "2. Các kiểu câu (Giới thiệu, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Câu nào dưới đây dùng để bộc lộ cảm xúc (câu cảm)?", "options": ["Ôi, bức tranh phong cảnh đẹp tuyệt vời!", "Bạn có thích vẽ tranh không?", "Hãy cất hộp màu vào cặp sau khi vẽ.", "Minh đang tô màu cho bức tranh."], "answer": 0}, {"id": "LT_034", "source": "Đề 10 - Câu 3", "topic": "2. Các kiểu câu (Giới thiệu, Hoạt động, Đặc điểm)", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bộ phận trả lời cho câu hỏi 'Ai (cái gì, con gì)?' trong câu 'Những chú ong chăm chỉ đang tìm mật hoa.' là:", "options": ["Những chú ong chăm chỉ", "đang tìm mật hoa", "tìm mật hoa", "chăm chỉ"], "answer": 0}, {"id": "LT_035", "source": "Đề 11 - Câu 3", "topic": "3. Từ trái nghĩa & Mở rộng vốn từ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Cặp từ nào dưới đây là cặp từ trái nghĩa?", "options": ["Đoàn kết – Chia rẽ", "Yêu thương – Quý mến", "Chăm chỉ – Siêng năng", "Vui vẻ – Phấn khởi"], "answer": 0}, {"id": "LT_036", "source": "Đề 12 - Câu 3", "topic": "3. Từ trái nghĩa & Mở rộng vốn từ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Điền cặp từ trái nghĩa thích hợp vào câu tục ngữ: 'Lá ... đùm lá ...'", "options": ["lành / rách", "xanh / vàng", "non / già", "to / nhỏ"], "answer": 0}, {"id": "LT_037", "source": "Đề 01 - Câu 4", "topic": "3. Từ trái nghĩa & Mở rộng vốn từ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Điền từ thích hợp vào câu tục ngữ: 'Đi một ngày đàng, học một sàng ...'", "options": ["khôn", "dại", "mới", "hay"], "answer": 0}, {"id": "LT_038", "source": "Đề 02 - Câu 4", "topic": "3. Từ trái nghĩa & Mở rộng vốn từ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Từ nào không cùng nhóm nghĩa với các từ còn lại?", "options": ["Thợ xây", "Thầy giáo", "Kĩ sư", "Trường học"], "answer": 0}, {"id": "LT_039", "source": "Đề 03 - Câu 4", "topic": "3. Từ trái nghĩa & Mở rộng vốn từ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Thành ngữ nào nói về tinh thần đoàn kết, yêu thương nhau trong cộng đồng?", "options": ["Một con ngựa đau cả tàu bỏ cỏ", "Nước chảy đá mòn", "Đi sớm về khuya", "Học một biết mười"], "answer": 0}, {"id": "LT_040", "source": "Đề 04 - Câu 4", "topic": "3. Từ trái nghĩa & Mở rộng vốn từ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Từ ngữ nào chỉ tình cảm gắn bó giữa các thành viên trong gia đình?", "options": ["Hòa thuận, yêu thương, đùm bọc", "Rộng lớn, bao la, hùng vĩ", "Nhanh nhẹn, hoạt bát, thông minh", "Sạch sẽ, ngăn nắp, gọn gàng"], "answer": 0}, {"id": "LT_041", "source": "Đề 05 - Câu 4", "topic": "3. Từ trái nghĩa & Mở rộng vốn từ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tìm từ trái nghĩa với từ 'nhanh nhẹn' để điền vào chỗ trống: 'Chú rùa bò rất ... nhưng vô cùng kiên trì.'", "options": ["chậm chạp", "vội vàng", "hoạt bát", "thoăn thoắt"], "answer": 0}, {"id": "LT_042", "source": "Đề 06 - Câu 4", "topic": "3. Từ trái nghĩa & Mở rộng vốn từ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Từ nào cùng nghĩa với từ 'Tổ quốc'?", "options": ["Đất nước", "Gia đình", "Trường học", "Làng xóm"], "answer": 0}, {"id": "LT_043", "source": "Đề 07 - Câu 4", "topic": "4. Dấu câu & Biện pháp so sánh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hình ảnh so sánh trong câu 'Mặt hồ phẳng lặng như một tấm gương khổng lồ.' là:", "options": ["Mặt hồ được so sánh với tấm gương khổng lồ", "Mặt hồ được so sánh với bầu trời", "Tấm gương được so sánh với đám mây", "Mặt hồ được so sánh với dải lụa"], "answer": 0}, {"id": "LT_044", "source": "Đề 08 - Câu 4", "topic": "4. Dấu câu & Biện pháp so sánh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Từ so sánh trong câu 'Những ngôi sao đêm lấp lánh tựa những hạt ngọc.' là từ nào?", "options": ["tựa", "những", "đêm", "lấp lánh"], "answer": 0}, {"id": "LT_045", "source": "Đề 09 - Câu 4", "topic": "4. Dấu câu & Biện pháp so sánh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Điền dấu câu thích hợp vào chỗ trống: 'Mùa xuân đến [ ] cây cối đâm chồi nảy lộc.'", "options": ["Dấu phẩy (,)", "Dấu chấm hỏi (?)", "Dấu hai chấm (:)", "Dấu chấm than (!)"], "answer": 0}, {"id": "LT_046", "source": "Đề 10 - Câu 4", "topic": "4. Dấu câu & Biện pháp so sánh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Câu nào dưới đây đặt đúng dấu phẩy?", "options": ["Sáng sớm, ông em ra vườn tập thể dục.", "Sáng sớm ông em, ra vườn tập thể dục.", "Sáng sớm ông em ra vườn, tập thể dục.", "Sáng, sớm ông em ra vườn tập thể dục."], "answer": 0}, {"id": "LT_047", "source": "Đề 11 - Câu 4", "topic": "4. Dấu câu & Biện pháp so sánh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Dấu hai chấm trong câu 'Trong cặp của Lan có: sách giáo khoa, vở viết và hộp bút.' dùng để làm gì?", "options": ["Báo hiệu bộ phận đứng sau là lời liệt kê", "Báo hiệu lời nói trực tiếp của nhân vật", "Kết thúc một câu kể", "Ngăn cách trạng ngữ chỉ thời gian"], "answer": 0}, {"id": "LT_048", "source": "Đề 12 - Câu 4", "topic": "4. Dấu câu & Biện pháp so sánh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Dòng nào viết đúng chính tả tất cả các từ?", "options": ["Giữ gìn, dòng sông, rộn ràng", "Dữ gìn, dòng sông, rộn ràng", "Giữ dìn, giòng sông, dộn dàng", "Giữ gìn, ròng sông, rộn giàng"], "answer": 0}, {"id": "LT_049", "source": "Đề 01 - Câu 5", "topic": "4. Dấu câu & Biện pháp so sánh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Điền 'ch' hoặc 'tr' vào chỗ trống: '...ăm chỉ, ...ong sáng, ...e chở'", "options": ["ch – tr – ch", "tr – ch – tr", "ch – ch – tr", "tr – tr – ch"], "answer": 0}, {"id": "LT_050", "source": "Đề 02 - Câu 5", "topic": "4. Dấu câu & Biện pháp so sánh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Điền 's' hoặc 'x' vào chỗ trống: '...inh đẹp, ...ân trường, dòng ...uối'", "options": ["x – s – s", "s – x – s", "x – x – s", "s – s – x"], "answer": 0}, {"id": "LT_051", "source": "Đề 03 - Câu 5", "topic": "4. Dấu câu & Biện pháp so sánh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Câu 'Trẻ em như búp trên cành' sử dụng biện pháp nghệ thuật gì?", "options": ["So sánh", "Nhân hóa", "Điệp ngữ", "Đảo ngữ"], "answer": 0}, {"id": "LT_052", "source": "Đề 04 - Câu 5", "topic": "4. Dấu câu & Biện pháp so sánh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Từ nào viết sai chính tả trong câu: 'Buổi sáng, xương mù giăng kín lối đi.'?", "options": ["xương mù (đúng là sương mù)", "Buổi sáng", "giăng kín", "lối đi"], "answer": 0}, {"id": "LT_053", "source": "Đề 05 - Câu 5", "topic": "4. Dấu câu & Biện pháp so sánh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Dấu ngoặc kép trong câu: 'Bác Hồ dạy: \"Non sông Việt Nam có trở nên tươi đẹp hay không...\"' dùng để làm gì?", "options": ["Đánh dấu lời nói trực tiếp được trích dẫn", "Đánh dấu tên một quyển sách", "Thay thế cho dấu phẩy", "Báo hiệu câu cảm xúc"], "answer": 0}, {"id": "LT_054", "source": "Đề 06 - Câu 5", "topic": "4. Dấu câu & Biện pháp so sánh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Sắp xếp các từ sau thành câu hoàn chỉnh: 'em / rất / yêu / trường / mái / của / mình.'", "options": ["Em rất yêu mái trường của mình.", "Mái trường của mình rất yêu em.", "Rất yêu em mái trường của mình.", "Của mình em rất yêu mái trường."], "answer": 0}, {"id": "LT_055", "source": "Đề 07 - Câu 5", "topic": "5. Vận dụng tổng hợp Tiếng Việt", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Câu văn nào dưới đây vừa có hình ảnh so sánh vừa nêu được đặc điểm của sự vật?", "options": ["Những chùm hoa bưởi trắng muốt như những ngôi sao nhỏ tỏa hương thơm ngát.", "Mẹ em đang hái hoa bưởi ở ngoài vườn.", "Cây bưởi nhà em trồng ở góc vườn.", "Hoa bưởi nở vào mùa xuân hằng năm."], "answer": 0}, {"id": "LT_056", "source": "Đề 08 - Câu 5", "topic": "5. Vận dụng tổng hợp Tiếng Việt", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Trong câu 'Trên cành cây cao, chú chim sơn ca hót vang lừng.', bộ phận nào trả lời cho câu hỏi 'Ở đâu?'", "options": ["Trên cành cây cao", "chú chim sơn ca", "hót vang lừng", "chim sơn ca"], "answer": 0}, {"id": "LT_057", "source": "Đề 09 - Câu 5", "topic": "5. Vận dụng tổng hợp Tiếng Việt", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Cách viết nào sau đây sử dụng biện pháp so sánh hay nhất để tả tiếng suối chảy?", "options": ["Tiếng suối chảy róc rách như tiếng đàn cầm ngân vang giữa núi rừng.", "Tiếng suối chảy rất to và liên tục suốt ngày đêm.", "Dòng suối chảy từ trên núi cao xuống thung lũng.", "Nước suối trong vắt và mát lạnh vào mùa hè."], "answer": 0}, {"id": "LT_058", "source": "Đề 10 - Câu 5", "topic": "5. Vận dụng tổng hợp Tiếng Việt", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Câu nào dưới đây có thể dùng để kết thúc một đoạn văn nêu tình cảm đối với người thân?", "options": ["Em rất yêu quý và kính trọng bà, em tự hứa sẽ chăm ngoan học giỏi để bà luôn vui lòng.", "Bà nội em năm nay đã ngoài bảy mươi tuổi.", "Hằng ngày, bà thường kể chuyện cổ tích cho em nghe trước khi đi ngủ.", "Mái tóc bà đã điểm bạc và đôi mắt bà rất hiền từ."], "answer": 0}, {"id": "LT_059", "source": "Đề 11 - Câu 5", "topic": "5. Vận dụng tổng hợp Tiếng Việt", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Từ 'chạy' trong câu nào dưới đây được dùng với nghĩa chuyển (không phải hoạt động di chuyển của người/vật)?", "options": ["Chiếc đồng hồ treo tường vẫn chạy đều đặn.", "Các bạn nhỏ đang chạy thi trên sân vận động.", "Chú chó mực chạy ra cổng đón em đi học về.", "Vận động viên chạy rất nhanh về đích."], "answer": 0}, {"id": "LT_060", "source": "Đề 12 - Câu 5", "topic": "5. Vận dụng tổng hợp Tiếng Việt", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Để câu 'Bạn Nam giữ trật tự trong lớp.' trở thành lời khuyên nhẹ nhàng của lớp trưởng dành cho bạn, ta nên sửa thành:", "options": ["Nam ơi, cậu hãy giữ trật tự trong lớp nhé!", "Nam có giữ trật tự trong lớp không?", "Nam luôn giữ trật tự trong lớp học.", "Vì sao Nam lại mất trật tự trong lớp?"], "answer": 0}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let appMode = 'tv';
+let levelFilter = 'ALL';
+let currentList = [];
+let currentTitle = '';
+let idx = 0;
+let userAnswers = {};
+let revealed = {};
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('btnTheme').textContent =
+    document.body.classList.contains('light') ? '🌙 Giao diện Tối' : '☀️ Giao diện Sáng';
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function setMode(m) {
+  appMode = m;
+  document.getElementById('modeTV').classList.toggle('active', m === 'tv');
+  document.getElementById('modeStudent').classList.toggle('active', m === 'student');
+  document.body.classList.toggle('tv-mode', m === 'tv');
+}
+
+function setLevelFilter(lv, btn) {
+  levelFilter = lv;
+  document.querySelectorAll('.filter-bar .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTopics();
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  const topics = [...new Set(QUESTIONS.map(q => q.topic))].sort();
+  grid.innerHTML = '';
+  topics.forEach(t => {
+    const items = QUESTIONS.filter(q => q.topic === t && (levelFilter === 'ALL' || q.level === levelFilter));
+    if (items.length === 0) return;
+    const m1 = items.filter(q => q.level === 'Mức 1').length;
+    const m2 = items.filter(q => q.level === 'Mức 2').length;
+    const m3 = items.filter(q => q.level === 'Mức 3').length;
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.onclick = () => startQuiz(t, items);
+    card.innerHTML = `
+      <div class="topic-title">${t}</div>
+      <div class="topic-meta">
+        <span><b>${items.length}</b> câu trắc nghiệm</span>
+        <div style="display:flex;gap:5px">
+          ${m1 ? `<span class="badge b-m1">M1: ${m1}</span>` : ''}
+          ${m2 ? `<span class="badge b-m2">M2: ${m2}</span>` : ''}
+          ${m3 ? `<span class="badge b-m3">M3: ${m3}</span>` : ''}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function startRandomQuiz(n) {
+  let pool = QUESTIONS.filter(q => levelFilter === 'ALL' || q.level === levelFilter);
+  pool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(n, pool.length));
+  startQuiz(`Đề ôn tập ngẫu nhiên (${pool.length} câu)`, pool);
+}
+
+function startQuiz(title, list) {
+  currentTitle = title;
+  currentList = list;
+  idx = 0;
+  userAnswers = {};
+  revealed = {};
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('quizView').classList.remove('hidden');
+  document.body.classList.toggle('tv-mode', appMode === 'tv');
+  renderQuestion();
+}
+
+function restartCurrent() { startQuiz(currentTitle, currentList); }
+
+function goHome() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+}
+
+function togglePassage() {
+  const box = document.getElementById('passageBox');
+  if (!currentList[idx] || !currentList[idx].passage_id) return;
+  box.classList.toggle('hidden');
+}
+
+function renderQuestion() {
+  const q = currentList[idx];
+  document.getElementById('quizTitle').textContent = currentTitle;
+  document.getElementById('quizCounter').textContent = `Câu ${idx + 1} / ${currentList.length}`;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / currentList.length) * 100}%`;
+
+  const lvClass = q.level === 'Mức 1' ? 'b-m1' : (q.level === 'Mức 2' ? 'b-m2' : 'b-m3');
+  document.getElementById('qMeta').innerHTML = `
+    <span class="badge ${lvClass}">${q.level}</span>
+    <span>Nguồn: <b>${q.source}</b></span>
+  `;
+  document.getElementById('qStem').textContent = q.stem;
+  const imgEl = document.getElementById('qImg');
+  if (q.image) { imgEl.src = q.image; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
+
+  const pBox = document.getElementById('passageBox');
+  const pBtn = document.getElementById('btnPassage');
+  if (q.passage_id && PASSAGES[q.passage_id]) {
+    const p = PASSAGES[q.passage_id];
+    pBox.innerHTML = `<h3>📖 ${p.title}</h3>${p.content}`;
+    pBox.classList.remove('hidden');
+    pBtn.classList.remove('hidden');
+  } else {
+    pBox.classList.add('hidden');
+    pBtn.classList.add('hidden');
+  }
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const isRevealed = !!revealed[idx];
+  const chosen = userAnswers[idx];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (isRevealed) {
+      if (i === q.answer) btn.classList.add('correct');
+      else if (chosen === i) btn.classList.add('wrong');
+    }
+    btn.onclick = () => selectOption(i);
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('btnReveal').classList.toggle('hidden', appMode === 'student' && isRevealed);
+  document.getElementById('btnNext').textContent =
+    idx === currentList.length - 1 ? (appMode === 'student' ? 'Nộp bài & Xem điểm ✓' : 'Kết thúc ✓') : 'Câu tiếp theo →';
+}
+
+function selectOption(i) {
+  if (appMode === 'student' && revealed[idx]) return;
+  userAnswers[idx] = i;
+  revealed[idx] = true;
+  renderQuestion();
+}
+
+function revealAnswer() {
+  revealed[idx] = !revealed[idx];
+  renderQuestion();
+}
+
+function prevQ() { if (idx > 0) { idx--; renderQuestion(); } }
+function nextQ() {
+  if (idx < currentList.length - 1) { idx++; renderQuestion(); }
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+  let correct = 0;
+  const wrongItems = [];
+  currentList.forEach((q, i) => {
+    if (userAnswers[i] === q.answer) correct++;
+    else if (appMode === 'student') wrongItems.push({ q, chosen: userAnswers[i], num: i + 1 });
+  });
+  document.getElementById('scoreBig').textContent =
+    appMode === 'student' ? `${correct} / ${currentList.length}` : `Đã chiếu ${currentList.length} câu`;
+  document.getElementById('scoreMsg').textContent =
+    appMode === 'student'
+      ? `Tỉ lệ chính xác: ${Math.round((correct / currentList.length) * 100)}%`
+      : `Hoàn thành phần chữa bài chủ đề: ${currentTitle}`;
+
+  const rev = document.getElementById('reviewList');
+  if (wrongItems.length === 0) {
+    rev.innerHTML = appMode === 'student' ? '<p style="text-align:center;color:var(--green);font-weight:700">Xuất sắc! Không có câu nào sai.</p>' : '';
+  } else {
+    rev.innerHTML = '<h3 style="color:var(--red)">Các câu cần xem lại:</h3>' + wrongItems.map(w => `
+      <div class="review-item">
+        <div><b>Câu ${w.num} (${w.q.source}):</b> ${w.q.stem}</div>
+        <div style="margin-top:6px;font-size:0.95rem">
+          Bạn chọn: <b style="color:var(--red)">${w.chosen !== undefined ? LETTERS[w.chosen] + '. ' + w.q.options[w.chosen] : 'Chưa chọn'}</b>
+          &nbsp;|&nbsp; Đáp án đúng: <b style="color:var(--green)">${LETTERS[w.q.answer]}. ${w.q.options[w.q.answer]}</b>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') nextQ();
+  else if (e.key === 'ArrowLeft') prevQ();
+  else if (e.key === ' ') { e.preventDefault(); revealAnswer(); }
+  else if (e.key.toLowerCase() === 'p') togglePassage();
+  else if (e.key.toLowerCase() === 'f') toggleFullScreen();
+});
+
+setMode('tv');
+renderTopics();
+</script>
+</body>
+</html>

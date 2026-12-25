@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Cuối HK1 Lớp 3 – Đạo đức</title>
+<style>
+  :root {
+    --bg: #001d2e;
+    --card: #062a3f;
+    --card-hover: #0a3854;
+    --text: #eceff4;
+    --muted: #9bb4c7;
+    --accent: #00cece;
+    --gold: #d4af37;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: #124361;
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --gold: #b45309;
+    --green: #16a34a;
+    --red: #dc2626;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 24px;
+    background: rgba(0,0,0,0.22); border-bottom: 1px solid var(--border);
+  }
+  body.light header { background: #ffffff; }
+  .brand { font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+  .brand span { color: var(--accent); }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.95rem;
+    font-weight: 600; transition: all 0.15s;
+  }
+  button:hover { background: var(--card-hover); border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #001d2e; border-color: var(--accent); }
+  button.gold { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+
+  .mode-bar {
+    display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap;
+    background: var(--card); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .mode-btn { flex: 1; min-width: 220px; padding: 12px 16px; text-align: left; }
+  .mode-btn.active { border: 2px solid var(--accent); background: rgba(0,206,206,0.12); }
+  .mode-btn .m-title { font-size: 1.05rem; color: var(--accent); margin-bottom: 4px; }
+  .mode-btn .m-desc { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 7px 14px; border-radius: 20px; font-size: 0.9rem; }
+  .pill.active { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .topic-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .topic-title { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+  .topic-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--muted); }
+  .badge { padding: 3px 9px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+  .b-m1 { background: rgba(34,197,94,0.18); color: var(--green); }
+  .b-m2 { background: rgba(212,175,55,0.2); color: var(--gold); }
+  .b-m3 { background: rgba(239,68,68,0.2); color: var(--red); }
+
+  .hidden { display: none !important; }
+  .quiz-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .progress-wrap { width: 100%; height: 8px; background: var(--card); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+  .passage-box {
+    background: rgba(0,206,206,0.08); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 18px; max-height: 300px; overflow-y: auto;
+    line-height: 1.65; font-size: 1.05rem; white-space: pre-line;
+  }
+  .passage-box h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2rem; }
+
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .q-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+  .q-stem { font-size: 1.45rem; line-height: 1.5; font-weight: 600; margin-bottom: 20px; white-space: pre-line; }
+  body.tv-mode .q-stem { font-size: 1.9rem; }
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 750px) { .options-grid { grid-template-columns: 1fr; } .q-stem { font-size: 1.2rem; } }
+  .opt-btn {
+    text-align: left; padding: 15px 18px; border-radius: 12px; font-size: 1.12rem;
+    display: flex; align-items: center; gap: 14px; border: 2px solid var(--border);
+    background: rgba(255,255,255,0.03); line-height: 1.4;
+  }
+  body.tv-mode .opt-btn { font-size: 1.42rem; padding: 18px 22px; }
+  .opt-letter {
+    min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 800; background: var(--border); color: var(--text);
+  }
+  .opt-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.18); }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.18); }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+  .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .kbd-hint { font-size: 0.85rem; color: var(--muted); }
+  .result-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; }
+  .score-big { font-size: 3.5rem; font-weight: 800; color: var(--gold); margin: 12px 0; }
+  .review-list { text-align: left; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .review-item { padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.15); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Ôn tập Lớp 3 – Đạo đức <span>| Cuối Học kì 1 (KNTT)</span></div>
+  <div class="header-actions">
+    <a href="index.html" style="text-decoration:none"><button type="button">🏠 Trang chủ</button></a>
+    <button id="btnTheme" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
+    <button onclick="toggleFullScreen()">⛶ Toàn màn hình (F)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="homeView">
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeTV" onclick="setMode('tv')">
+        <div class="m-title">📺 Chế độ Chiếu Tivi (Giáo viên)</div>
+        <div class="m-desc">Chữ lớn, bấm Space hiện đáp án, bấm P mở/đóng bài đọc, mũi tên ← → chuyển câu.</div>
+      </button>
+      <button class="mode-btn" id="modeStudent" onclick="setMode('student')">
+        <div class="m-title">🎓 Chế độ Tự luyện (Học sinh)</div>
+        <div class="m-desc">100% câu tự luận đã chuyển thành trắc nghiệm A/B/C/D, chấm điểm & xem lại câu sai.</div>
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <span style="font-weight:700;color:var(--muted)">Lọc mức độ:</span>
+      <button class="pill active" onclick="setLevelFilter('ALL', this)">Tất cả (120 câu)</button>
+      <button class="pill" onclick="setLevelFilter('Mức 1', this)">Mức 1 - Nhận biết</button>
+      <button class="pill" onclick="setLevelFilter('Mức 2', this)">Mức 2 - Kết nối</button>
+      <button class="pill" onclick="setLevelFilter('Mức 3', this)">Mức 3 - Vận dụng</button>
+      <button class="pill gold" onclick="startRandomQuiz(15)">🎲 Đề ngẫu nhiên (15 câu)</button>
+    </div>
+
+    <div class="topic-grid" id="topicGrid"></div>
+  </div>
+
+  <div id="quizView" class="hidden">
+    <div class="quiz-topbar">
+      <button onclick="goHome()">← Chọn chủ đề khác</button>
+      <div id="quizTitle" style="font-weight:700;color:var(--gold)"></div>
+      <div id="quizCounter" style="font-weight:700;color:var(--accent)"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="passageBox" class="passage-box hidden"></div>
+
+    <div class="q-card">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-stem" id="qStem"></div>
+      <img id="qImg" style="display:none;max-width:100%;max-height:260px;margin:0 auto 20px;background:#fff;padding:10px;border-radius:10px" alt="Hình minh họa">
+      <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevQ()">← Câu trước</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btnPassage" class="hidden" onclick="togglePassage()">📖 Xem / Ẩn bài đọc (P)</button>
+        <button class="gold" id="btnReveal" onclick="revealAnswer()">👁️ Hiện đáp án (Space)</button>
+        <button class="primary" id="btnNext" onclick="nextQ()">Câu tiếp theo →</button>
+      </div>
+    </div>
+    <div class="kbd-hint" style="margin-top:12px;text-align:center">
+      Phím tắt chiếu Tivi: <b>← / →</b> chuyển câu • <b>Space</b> hiện đáp án • <b>P</b> mở bài đọc • <b>F</b> toàn màn hình
+    </div>
+  </div>
+
+  <div id="resultView" class="hidden">
+    <div class="result-box">
+      <h2>🎉 Hoàn thành bài ôn tập!</h2>
+      <div class="score-big" id="scoreBig">0 / 0</div>
+      <p id="scoreMsg" style="color:var(--muted);margin-bottom:20px"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="primary" onclick="restartCurrent()">🔄 Làm lại bộ này</button>
+        <button onclick="goHome()">🏠 Về trang chủ</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {};
+const QUESTIONS = [{"id": "DD_001", "source": "Đề 01 - Câu 1", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bài Quốc ca của nước Cộng hòa xã hội chủ nghĩa Việt Nam có tên là gì?", "options": ["Đội ca", "Tiến quân ca", "Như có Bác trong ngày đại thắng", "Em yêu trường em"], "answer": 1}, {"id": "DD_002", "source": "Đề 02 - Câu 1", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Ai là tác giả sáng tác bài hát 'Tiến quân ca' (Quốc ca Việt Nam)?", "options": ["Nhạc sĩ Trịnh Công Sơn", "Nhạc sĩ Phạm Tuyên", "Nhạc sĩ Phong Nhã", "Nhạc sĩ Văn Cao"], "answer": 3}, {"id": "DD_003", "source": "Đề 03 - Câu 1", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Quốc kì nước Việt Nam có hình dạng và màu sắc như thế nào?", "options": ["Hình chữ nhật, nền vàng, có ba ngôi sao đỏ", "Hình tròn, nền đỏ, ở giữa có bông hoa sen vàng", "Hình vuông, nền xanh, ở giữa có ngôi sao trắng", "Hình chữ nhật, nền đỏ, ở giữa có ngôi sao vàng năm cánh"], "answer": 3}, {"id": "DD_004", "source": "Đề 04 - Câu 1", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi tham gia lễ chào cờ, học sinh cần đứng với tư thế như thế nào?", "options": ["Ngồi trên ghế đá và nói chuyện với bạn bên cạnh", "Đứng thẳng, nghiêm trang, mắt hướng về Quốc kì", "Đứng dựa lưng vào tường hoặc khoanh tay cúi đầu", "Vừa đứng vừa đùa nghịch, cười đùa"], "answer": 1}, {"id": "DD_005", "source": "Đề 05 - Câu 1", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi hát Quốc ca trong lễ chào cờ, em cần hát với thái độ và giọng hát như thế nào?", "options": ["Hát thật nhỏ lí nhí hoặc chỉ mấp máy môi không thành tiếng", "Im lặng đứng nhìn các bạn khác hát", "Hát đùa cợt, chế lời bài hát cho vui", "Hát to, rõ lời, đúng nhịp điệu và thể hiện lòng tự hào dân tộc"], "answer": 3}, {"id": "DD_006", "source": "Đề 06 - Câu 1", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trang phục của học sinh khi dự lễ chào cờ đầu tuần cần như thế nào?", "options": ["Đội mũ lưỡi trai che kín mặt suốt buổi lễ", "Gọn gàng, sạch sẽ, mặc đúng đồng phục theo quy định của nhà trường", "Đi dép lê không quai và mặc áo rách", "Mặc quần áo ngủ ở nhà đi học"], "answer": 1}, {"id": "DD_007", "source": "Đề 07 - Câu 1", "topic": "2. Khám phá bản thân", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Mỗi người sinh ra đều có những điểm mạnh và điểm yếu riêng. Điều đó cho thấy:", "options": ["Chỉ những người học giỏi nhất mới đáng được tôn trọng", "Mỗi người đều có nét riêng đáng quý và cần được tôn trọng", "Người có điểm yếu thì không thể làm được việc gì tốt", "Mọi người trên thế giới đều giống hệt nhau về tính cách"], "answer": 1}, {"id": "DD_008", "source": "Đề 08 - Câu 1", "topic": "2. Khám phá bản thân", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Việc nhận biết được điểm mạnh của bản thân giúp ích gì cho em?", "options": ["Giúp em kiêu ngạo, coi thường các bạn khác", "Giúp em luôn giành phần thắng trong mọi cuộc tranh cãi", "Giúp em không cần phải học tập và rèn luyện nữa", "Giúp em tự tin phát huy khả năng của mình trong học tập và cuộc sống"], "answer": 3}, {"id": "DD_009", "source": "Đề 09 - Câu 1", "topic": "2. Khám phá bản thân", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Việc nhận ra điểm hạn chế (điểm yếu) của bản thân giúp em làm gì?", "options": ["Đổ lỗi cho người khác vì điểm yếu của mình", "Buồn bã, tự ti và bỏ cuộc không dám thử sức", "Giấu kín điểm yếu và không bao giờ nhận lỗi", "Cố gắng sửa chữa, rèn luyện để ngày càng tiến bộ hơn"], "answer": 3}, {"id": "DD_010", "source": "Đề 10 - Câu 1", "topic": "2. Khám phá bản thân", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Biểu hiện nào dưới đây cho thấy bạn Lan biết tự tin vào bản thân?", "options": ["Luôn cúi mặt xuống bàn vì sợ nói sai bị bạn cười", "Chép bài của bạn vì không tin vào sức mình", "Mạnh dạn giơ tay phát biểu ý kiến xây dựng bài trước lớp", "Không dám tham gia bất kì hoạt động tập thể nào"], "answer": 2}, {"id": "DD_011", "source": "Đề 11 - Câu 1", "topic": "2. Khám phá bản thân", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Để khám phá điểm mạnh, điểm yếu của bản thân, em có thể thực hiện cách nào?", "options": ["Tức giận khi nghe người khác góp ý cho mình", "Chỉ ngồi một chỗ tưởng tượng mà không làm gì cả", "Bắt chước y hệt mọi thói quen của người khác", "Tự nhìn nhận qua các hoạt động hằng ngày và lắng nghe góp ý của bố mẹ, thầy cô, bạn bè"], "answer": 3}, {"id": "DD_012", "source": "Đề 12 - Câu 1", "topic": "2. Khám phá bản thân", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Điểm mạnh nào dưới đây thuộc về năng khiếu nghệ thuật?", "options": ["Tính nhẩm nhanh các phép toán", "Chạy nhanh, đá bóng giỏi", "Giữ gìn góc học tập ngăn nắp", "Hát hay, múa dẻo, vẽ tranh đẹp"], "answer": 3}, {"id": "DD_013", "source": "Đề 01 - Câu 2", "topic": "3. Ham học hỏi", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Biểu hiện nào sau đây thể hiện đức tính ham học hỏi của học sinh?", "options": ["Gặp bài toán khó là bỏ qua ngay không suy nghĩ", "Chỉ làm bài tập khi bị bố mẹ nhắc nhở nhiều lần", "Lười đọc sách, chỉ thích xem trò chơi giải trí suốt ngày", "Chăm chú nghe giảng, mạnh dạn hỏi thầy cô khi chưa hiểu bài và thích đọc sách"], "answer": 3}, {"id": "DD_014", "source": "Đề 02 - Câu 2", "topic": "3. Ham học hỏi", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi gặp một từ mới hoặc một hiện tượng tự nhiên chưa hiểu rõ, bạn ham học hỏi sẽ làm gì?", "options": ["Đoán bừa một câu trả lời rồi thôi", "Lờ đi vì nghĩ rằng không cần thiết phải biết", "Tra từ điển, tìm đọc sách hoặc hỏi thầy cô, người lớn để giải đáp", "Chê bai những bạn hay đặt câu hỏi tìm hiểu"], "answer": 2}, {"id": "DD_015", "source": "Đề 03 - Câu 2", "topic": "3. Ham học hỏi", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Việc ham học hỏi mang lại lợi ích gì cho học sinh?", "options": ["Khiến bạn bè xa lánh vì biết quá nhiều", "Mở rộng hiểu biết, tiếp thu thêm nhiều kiến thức mới và học tập tiến bộ", "Làm tốn thêm thời gian vui chơi vô ích", "Giúp không cần phải đến trường đi học"], "answer": 1}, {"id": "DD_016", "source": "Đề 04 - Câu 2", "topic": "3. Ham học hỏi", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Câu tục ngữ nào dưới đây khuyên chúng ta phải luôn ham học hỏi để mở mang trí tuệ?", "options": ["Lá lành đùm lá rách", "Uống nước nhớ nguồn", "Ăn quả nhớ kẻ trồng cây", "Đi một ngày đàng, học một sàng khôn"], "answer": 3}, {"id": "DD_017", "source": "Đề 05 - Câu 2", "topic": "3. Ham học hỏi", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Hành động nào thể hiện tinh thần học hỏi từ bạn bè xung quanh?", "options": ["Nhìn bài của bạn trong giờ kiểm tra để chép", "Chê cười khi bạn trả lời sai câu hỏi", "Ghen tị khi thấy bạn được cô giáo khen", "Quan sát cách học hay của bạn, trao đổi bài và học tập những điểm tốt của bạn"], "answer": 3}, {"id": "DD_018", "source": "Đề 06 - Câu 2", "topic": "3. Ham học hỏi", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Đọc sách báo thiếu nhi, sách khoa học thường xuyên giúp em điều gì?", "options": ["Bồi dưỡng tâm hồn, tăng vốn từ và khám phá nhiều điều bổ ích", "Thay thế hoàn toàn việc tập thể dục", "Làm giảm khả năng ghi nhớ bài học", "Gây mỏi mắt nên không bao giờ cần đọc sách"], "answer": 0}, {"id": "DD_019", "source": "Đề 07 - Câu 2", "topic": "4. Giữ lời hứa", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Giữ lời hứa là gì?", "options": ["Là hứa thật nhiều để người khác vui lòng rồi quên đi", "Là thay đổi ý kiến liên tục mà không báo trước", "Là chỉ thực hiện lời hứa khi có người nhắc nhở", "Là thực hiện đúng điều mình đã nói, đã cam kết hoặc đã hẹn với người khác"], "answer": 3}, {"id": "DD_020", "source": "Đề 08 - Câu 2", "topic": "4. Giữ lời hứa", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Người biết giữ lời hứa sẽ nhận được điều gì từ mọi người xung quanh?", "options": ["Sự tin tưởng, yêu mến và tôn trọng của mọi người", "Nhiều phần thưởng bằng tiền mặt", "Sự sợ hãi của những người xung quanh", "Sự nghi ngờ và xa lánh của bạn bè"], "answer": 0}, {"id": "DD_021", "source": "Đề 09 - Câu 2", "topic": "4. Giữ lời hứa", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Nếu không giữ lời hứa với người khác, hậu quả gì sẽ xảy ra?", "options": ["Giúp mình tiết kiệm được nhiều thời gian", "Không có ảnh hưởng gì đến mối quan hệ bạn bè", "Mọi người sẽ càng tin tưởng mình hơn", "Làm người khác thất vọng, buồn bã và mất lòng tin ở bản thân mình"], "answer": 3}, {"id": "DD_022", "source": "Đề 10 - Câu 2", "topic": "4. Giữ lời hứa", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Hành động nào sau đây thể hiện việc giữ lời hứa?", "options": ["Hứa giúp mẹ quét nhà nhưng lại mải xem tivi quên mất", "Hẹn đi học nhóm lúc 8 giờ nhưng 9 giờ mới đến", "Mượn bút của bạn hứa trả ngay nhưng giữ luôn làm của riêng", "Hẹn trả sách cho bạn vào sáng thứ Hai và mang trả đúng hẹn"], "answer": 3}, {"id": "DD_023", "source": "Đề 11 - Câu 2", "topic": "4. Giữ lời hứa", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi không may gặp trở ngại khách quan khiến em không thể thực hiện đúng lời hứa, em cần làm gì?", "options": ["Tức giận trách ngược lại người đã hẹn với mình", "Chủ động báo trước, xin lỗi chân thành và giải thích rõ lí do với người đã hẹn", "Vờ như mình chưa từng hứa điều đó bao giờ", "Im lặng trốn tránh không gặp mặt người đó nữa"], "answer": 1}, {"id": "DD_024", "source": "Đề 12 - Câu 2", "topic": "4. Giữ lời hứa", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trước khi hứa với ai một điều gì, chúng ta cần suy nghĩ như thế nào?", "options": ["Suy nghĩ kĩ xem mình có khả năng thực hiện được điều đó hay không rồi mới hứa", "Chỉ hứa với người lớn, không cần giữ lời hứa với em nhỏ", "Hứa thật nhiều điều to tát để lấy oai với bạn bè", "Hứa đại cho xong chuyện rồi tính sau"], "answer": 0}, {"id": "DD_025", "source": "Đề 01 - Câu 3", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Nhiệm vụ của học sinh ở trường và ở nhà bao gồm những việc nào?", "options": ["Học tập, làm bài tập, trực nhật lớp và giúp đỡ gia đình việc vừa sức", "Quản lí toàn bộ công việc của nhà trường", "Chỉ vui chơi giải trí, mọi việc khác đã có người lớn lo", "Đi làm kiếm tiền nuôi sống cả gia đình"], "answer": 0}, {"id": "DD_026", "source": "Đề 02 - Câu 3", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Biểu hiện của người tích cực hoàn thành nhiệm vụ là:", "options": ["Đùn đẩy phần việc khó cho các bạn khác trong nhóm", "Bỏ dở công việc giữa chừng để đi chơi", "Chủ động, tự giác bắt tay vào làm việc, cố gắng khắc phục khó khăn để làm xong đúng hạn", "Chờ người khác nhắc nhở nhiều lần mới miễn cưỡng làm"], "answer": 2}, {"id": "DD_027", "source": "Đề 03 - Câu 3", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi được cô giáo giao nhiệm vụ làm tổ trưởng thu vở bài tập đầu giờ, em nên làm gì?", "options": ["Quên nhiệm vụ và mải chơi ngoài sân trường", "Từ chối vì ngại đi lại trong lớp", "Nhận nhiệm vụ vui vẻ, đến lớp sớm nhắc các bạn nộp vở đầy đủ và xếp gọn lên bàn cô", "Chỉ thu vở của những bạn chơi thân với mình"], "answer": 2}, {"id": "DD_028", "source": "Đề 04 - Câu 3", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Tích cực hoàn thành nhiệm vụ giúp em rèn luyện được phẩm chất tốt đẹp nào?", "options": ["Tính tự giác, tinh thần trách nhiệm và sự kiên trì", "Tính ỷ lại, dựa dẫm vào người khác", "Tính nóng vội, làm việc qua loa cho xong", "Tính ích kỉ, chỉ nghĩ đến lợi ích bản thân"], "answer": 0}, {"id": "DD_029", "source": "Đề 05 - Câu 3", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi làm việc nhóm, thái độ tích cực hoàn thành nhiệm vụ được thể hiện qua hành động nào?", "options": ["Ngồi yên không nói gì để các bạn tự làm hết", "Làm qua loa cho xong để đi chơi trước", "Hoàn thành tốt phần việc được phân công và sẵn sàng hỗ trợ các bạn trong nhóm", "Tranh cãi gây mất đoàn kết với nhóm trưởng"], "answer": 2}, {"id": "DD_030", "source": "Đề 06 - Câu 3", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Ở nhà, nhiệm vụ nào dưới đây phù hợp với sức của học sinh lớp 3?", "options": ["Chẻ củi bằng rìu sắc và khuân vác vật nặng", "Tự gấp chăn màn, dọn góc học tập, nhặt rau và quét nhà", "Sửa chữa các thiết bị điện bị hỏng trong nhà", "Nấu các món ăn phức tạp trên bếp lửa lớn một mình"], "answer": 1}, {"id": "DD_031", "source": "Đề 07 - Câu 3", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Hàng xóm láng giềng là những người như thế nào?", "options": ["Là những người sống ở đất nước khác", "Là những người sống ở gần nhà, cùng khu phố hoặc cùng thôn xóm với gia đình mình", "Là những người chỉ gặp một lần ngoài đường", "Là các bạn học ở trường khác tỉnh"], "answer": 1}, {"id": "DD_032", "source": "Đề 08 - Câu 3", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Câu tục ngữ nào nói về tình cảm gắn bó, giúp đỡ lẫn nhau giữa hàng xóm láng giềng?", "options": ["Bán anh em xa, mua láng giềng gần", "Học thầy không tày học bạn", "Tốt gỗ hơn tốt nước sơn", "Có công mài sắt, có ngày nên kim"], "answer": 0}, {"id": "DD_033", "source": "Đề 09 - Câu 3", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Hành động nào sau đây thể hiện sự quan tâm, lịch sự với hàng xóm láng giềng?", "options": ["Quét rác từ sân nhà mình sang trước cổng nhà hàng xóm", "Mở loa nhạc thật to vào lúc 12 giờ trưa", "Đá bóng làm vỡ chậu hoa của nhà bên cạnh rồi bỏ chạy", "Lễ phép chào hỏi khi gặp gỡ và giữ trật tự vào giờ nghỉ trưa, buổi tối"], "answer": 3}, {"id": "DD_034", "source": "Đề 10 - Câu 3", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi thấy bà cụ hàng xóm sống một mình đang xách túi đồ nặng đi ngoài ngõ, em nên làm gì?", "options": ["Giả vờ không nhìn thấy để khỏi phải giúp", "Đứng nhìn bà đi qua rồi tiếp tục chơi đùa", "Cười trêu vì bà đi chậm", "Chạy lại lễ phép chào bà và xách giúp bà túi đồ về tận nhà"], "answer": 3}, {"id": "DD_035", "source": "Đề 11 - Câu 3", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Việc quan tâm, hòa thuận với hàng xóm láng giềng mang lại điều gì?", "options": ["Làm mất đi sự riêng tư của gia đình", "Chỉ có lợi cho người lớn, không liên quan đến trẻ em", "Tạo nên tình làng nghĩa xóm đoàn kết, ấm áp và giúp đỡ nhau lúc khó khăn", "Gây ra nhiều chuyện phiền phức không cần thiết"], "answer": 2}, {"id": "DD_036", "source": "Đề 12 - Câu 3", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi nhà hàng xóm có người bị ốm, em nên có hành động nào phù hợp?", "options": ["Rủ các bạn đến trước cửa nhà hàng xóm hò hét chơi trốn tìm", "Bấm chuông cửa nhà hàng xóm liên tục để trêu đùa", "Đi nhẹ, nói khẽ, không đùa nghịch ồn ào làm ảnh hưởng đến việc nghỉ ngơi của người ốm", "Ném quả bóng sang sân nhà hàng xóm"], "answer": 2}, {"id": "DD_037", "source": "Đề 01 - Câu 4", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao nghi lễ chào cờ và hát Quốc ca lại có ý nghĩa thiêng liêng đối với mỗi người dân Việt Nam?", "options": ["Vì nghi lễ này giúp học sinh được nghỉ tiết học đầu tiên", "Vì bài hát Quốc ca có giai điệu vui nhộn để giải trí", "Vì Quốc kì và Quốc ca là biểu tượng thiêng liêng của Tổ quốc, thể hiện lòng yêu nước và niềm tự hào dân tộc", "Vì đó là quy định chỉ dành riêng cho học sinh tiểu học"], "answer": 2}, {"id": "DD_038", "source": "Đề 02 - Câu 4", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong buổi lễ chào cờ đầu tuần ở sân trường, bạn Nam đứng cạnh em cứ quay sang thì thầm kể chuyện cười. Em nên nhắc nhở Nam như thế nào?", "options": ["Quát mắng Nam ầm ĩ ngay giữa hàng quân", "Ra hiệu nhẹ nhàng và nhắc Nam đứng nghiêm trang, tập trung hướng về Quốc kì", "Kể lại một câu chuyện khác vui hơn cho Nam nghe", "Cười phá lên thật to theo câu chuyện của Nam"], "answer": 1}, {"id": "DD_039", "source": "Đề 03 - Câu 4", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi xem truyền hình trực tiếp một trận thi đấu thể thao quốc tế có đội tuyển Việt Nam tham dự, đến nghi thức chào cờ và cử Quốc ca, em nên làm gì?", "options": ["Nằm dài trên ghế sofa và chuyển sang kênh phim hoạt hình", "Đứng dậy nghiêm trang và hát theo Quốc ca để cổ vũ, thể hiện lòng tự hào dân tộc", "Tắt tiếng tivi vì thấy nghi thức kéo dài", "Vừa ăn bánh kẹo vừa cười đùa lớn tiếng"], "answer": 1}, {"id": "DD_040", "source": "Đề 04 - Câu 4", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hành động nào sau đây là thiếu tôn trọng Quốc kì và nghi lễ chào cờ?", "options": ["Chỉnh sửa lại quần áo và khăn quàng đỏ ngay ngắn trước khi vào hàng chào cờ", "Đứng thẳng người, hai tay duỗi thẳng áp sát đùi khi chào cờ", "Vừa hát Quốc ca vừa đút tay vào túi quần, nhai kẹo cao su hoặc đùa giỡn", "Hát Quốc ca đúng lời, đúng nhịp điệu cùng toàn trường"], "answer": 2}, {"id": "DD_041", "source": "Đề 05 - Câu 4", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Đối với đội viên Đội Thiếu niên Tiền phong Hồ Chí Minh, khi thực hiện nghi thức chào cờ cần làm động tác gì?", "options": ["Vẫy tay chào các bạn ở hàng bên cạnh", "Khoanh tay trước ngực và cúi đầu xuống đất", "Đứng nghiêm và giơ tay chào kiểu đội viên đúng quy định", "Chống hai tay lên hông"], "answer": 2}, {"id": "DD_042", "source": "Đề 06 - Câu 4", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu đến trường muộn đúng lúc toàn trường đang thực hiện nghi lễ chào cờ và hát Quốc ca ở sân trường, em cần xử lí như thế nào?", "options": ["Chạy thật nhanh xuyên qua giữa các hàng học sinh để về lớp", "Dừng lại tại chỗ, đứng nghiêm trang hướng về lễ đài chào cờ và hát Quốc ca xong mới xin phép vào hàng", "Quay xe đi về nhà vì sợ bị sao đỏ ghi tên", "Đứng ngoài cổng trường nói chuyện với các bạn đi muộn khác"], "answer": 1}, {"id": "DD_043", "source": "Đề 07 - Câu 4", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi treo Quốc kì tại gia đình vào các ngày lễ lớn của đất nước, cần lưu ý điều gì để thể hiện sự trang trọng?", "options": ["Dùng lá cờ để che nắng cho xe cộ ngoài sân", "Treo lá cờ phẳng phiu, sạch sẽ, đúng chiều ngôi sao vàng ở vị trí trang trọng nhất", "Để lá cờ chạm xuống mặt đất bùn lầy", "Treo lá cờ bị rách nát, bạc màu ở góc khuất tối tăm"], "answer": 1}, {"id": "DD_044", "source": "Đề 08 - Câu 4", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Thông qua việc hát Quốc ca hằng tuần, học sinh được bồi đắp tình cảm gì?", "options": ["Lòng yêu quê hương, đất nước và biết ơn các thế hệ cha anh đã hi sinh vì Tổ quốc", "Sự mệt mỏi khi phải đứng ngoài sân trường", "Thói quen đứng yên không cần suy nghĩ", "Sự ganh đua xem lớp nào hét to hơn"], "answer": 0}, {"id": "DD_045", "source": "Đề 09 - Câu 4", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Lời mở đầu của bài Quốc ca Việt Nam ('Tiến quân ca') là câu hát nào?", "options": ["Ai yêu Bác Hồ Chí Minh hơn thiếu niên nhi đồng...", "Cùng nhau đi hồng binh, đồng tâm ta bước đều...", "Đoàn quân Việt Nam đi, chung lòng cứu quốc...", "Như có Bác Hồ trong ngày vui đại thắng..."], "answer": 2}, {"id": "DD_046", "source": "Đề 10 - Câu 4", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Để chuẩn bị tốt cho buổi lễ chào cờ sáng thứ Hai, tối Chủ nhật em nên làm gì?", "options": ["Chuẩn bị sẵn đồng phục sạch sẽ, là phẳng, khăn quàng đỏ (nếu là đội viên) và đi ngủ sớm", "Không cần chuẩn bị gì vì sáng hôm sau mới tìm", "Thức khuya xem phim đến nửa đêm rồi sáng dậy vội vàng", "Mặc quần áo thể thao tự do không theo quy định"], "answer": 0}, {"id": "DD_047", "source": "Đề 11 - Câu 4", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi thấy lá Quốc kì rơi xuống đất ở sân trường, hành động đúng đắn của em là:", "options": ["Cầm lá cờ vung vẩy làm đồ chơi", "Đá lá cờ sang một bên để lấy lối đi", "Nhặt lá cờ lên nhẹ nhàng, phủi sạch bụi bẩn và đưa cho thầy cô giáo hoặc bác bảo vệ", "Giẫm chân bước qua như không nhìn thấy"], "answer": 2}, {"id": "DD_048", "source": "Đề 12 - Câu 4", "topic": "1. Chào cờ và hát Quốc ca", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Thái độ nghiêm túc trong giờ chào cờ thể hiện điều gì ở người học sinh?", "options": ["Sự sợ hãi trước thầy tổng phụ trách Đội", "Mong muốn được khen thưởng trước toàn trường", "Sự miễn cưỡng phải tuân theo nội quy", "Ý thức kỉ luật tốt, lòng tự trọng và tình yêu Tổ quốc"], "answer": 3}, {"id": "DD_049", "source": "Đề 01 - Câu 5", "topic": "2. Khám phá bản thân", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bạn Minh vẽ tranh rất đẹp nhưng lại viết chữ chưa được nắn nót. Minh nên làm gì để phát triển bản thân toàn diện?", "options": ["Tiếp tục phát huy năng khiếu vẽ tranh, đồng thời kiên trì luyện viết chữ đẹp mỗi ngày", "Chỉ tập trung vẽ tranh và bỏ hẳn việc luyện viết chữ", "Nhờ bạn cùng bàn viết hộ bài tập vào vở", "Buồn chán vì chữ xấu nên không vẽ tranh nữa"], "answer": 0}, {"id": "DD_050", "source": "Đề 02 - Câu 5", "topic": "2. Khám phá bản thân", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi thấy bạn Hoa có giọng hát rất hay và được chọn đi thi văn nghệ của trường, em nên có thái độ như thế nào?", "options": ["Chúc mừng, cổ vũ bạn và học hỏi sự tự tin của bạn", "Không chơi với bạn nữa", "Chê giọng hát của bạn không hay bằng mình", "Ghen tị và nói xấu sau lưng bạn"], "answer": 0}, {"id": "DD_051", "source": "Đề 03 - Câu 5", "topic": "2. Khám phá bản thân", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Câu nói 'Mỗi người là một bông hoa đẹp trong vườn hoa cuộc sống' muốn nhắn nhủ chúng ta điều gì?", "options": ["Người khuyết tật không có điểm mạnh nào", "Mọi người phải cố gắng biến mình thành người khác", "Ai cũng có vẻ đẹp, giá trị và điểm mạnh riêng đáng trân trọng", "Chỉ những người xinh đẹp mới giống như bông hoa"], "answer": 2}, {"id": "DD_052", "source": "Đề 04 - Câu 5", "topic": "2. Khám phá bản thân", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bạn Tuấn rất nhanh nhẹn và đá bóng giỏi nhưng hay nóng tính khi chơi cùng bạn. Tuấn cần rèn luyện điều gì để hoàn thiện bản thân?", "options": ["Chỉ chơi với những bạn luôn nhường nhịn mình", "Tiếp tục nóng tính vì đó là cá tính riêng của mình", "Nghỉ chơi bóng đá để không bao giờ nổi nóng nữa", "Học cách kiềm chế cảm xúc, bình tĩnh và hòa nhã với bạn bè khi chơi"], "answer": 3}, {"id": "DD_053", "source": "Đề 05 - Câu 5", "topic": "2. Khám phá bản thân", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi được cô giáo giao nhiệm vụ kể một câu chuyện trước lớp, dù hơi hồi hộp nhưng Lan vẫn bình tĩnh hít thở sâu và kể trôi chảy. Việc làm của Lan thể hiện:", "options": ["Sự liều lĩnh không cần chuẩn bị trước", "Sự kiêu căng muốn chứng tỏ mình giỏi hơn cả lớp", "Sự bắt buộc không thể từ chối", "Sự tự tin vượt qua nỗi sợ hãi để thể hiện khả năng của bản thân"], "answer": 3}, {"id": "DD_054", "source": "Đề 06 - Câu 5", "topic": "2. Khám phá bản thân", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu một bạn trong lớp nói chậm và rụt rè khi phát biểu, các bạn xung quanh nên làm gì?", "options": ["Ngắt lời bạn để tranh trả lời thay", "Cười ồ lên chế giễu làm bạn xấu hổ", "Kiên nhẫn lắng nghe, mỉm cười khích lệ và vỗ tay động viên bạn", "Tỏ thái độ sốt ruột, chê bai bạn"], "answer": 2}, {"id": "DD_055", "source": "Đề 07 - Câu 5", "topic": "2. Khám phá bản thân", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Việc lập bảng 'Những điều em làm tốt' và 'Những điều em cần cố gắng' có tác dụng gì?", "options": ["Giúp em hiểu rõ bản thân mình hơn và có kế hoạch rèn luyện cụ thể", "Để so sánh xem mình hơn bạn cùng lớp bao nhiêu điểm", "Không có tác dụng gì thực tế", "Để khoe với hàng xóm rằng mình rất giỏi"], "answer": 0}, {"id": "DD_056", "source": "Đề 08 - Câu 5", "topic": "2. Khám phá bản thân", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Điểm mạnh nào dưới đây thể hiện phẩm chất đạo đức tốt của học sinh?", "options": ["Vẽ được nhiều con vật ngộ nghĩnh", "Trung thực, biết giúp đỡ bạn bè và lễ phép với người lớn", "Chạy 100 mét nhanh nhất khối", "Hát được nhiều bài hát tiếng Anh"], "answer": 1}, {"id": "DD_057", "source": "Đề 09 - Câu 5", "topic": "2. Khám phá bản thân", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi nhận được lời góp ý chân thành từ cô giáo về thói quen hay quên đồ dùng học tập, em nên phản ứng thế nào?", "options": ["Đổ lỗi do mẹ không soạn sách vở giúp mình", "Tự ái, giận dỗi và cho rằng cô giáo không thích mình", "Vui vẻ tiếp thu lời góp ý và tập thói quen kiểm tra cặp sách mỗi tối trước khi ngủ", "Tiếp tục quên đồ dùng vì đó là chuyện bình thường"], "answer": 2}, {"id": "DD_058", "source": "Đề 10 - Câu 5", "topic": "2. Khám phá bản thân", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Sở thích và điểm mạnh của bản thân có mối liên hệ như thế nào?", "options": ["Sở thích và điểm mạnh hoàn toàn trái ngược nhau", "Khi yêu thích một lĩnh vực lành mạnh và kiên trì rèn luyện, sở thích đó có thể trở thành điểm mạnh", "Trẻ em lớp 3 chưa thể có sở thích hay điểm mạnh riêng", "Chỉ cần có sở thích thì tự nhiên sẽ giỏi mà không cần luyện tập"], "answer": 1}, {"id": "DD_059", "source": "Đề 11 - Câu 5", "topic": "2. Khám phá bản thân", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hành động nào sau đây giúp em khám phá thêm những khả năng mới của bản thân?", "options": ["Chỉ làm đi làm lại một việc quen thuộc duy nhất", "Chỉ ở yên trong phòng xem tivi suốt ngày nghỉ", "Từ chối mọi lời mời tham gia hoạt động tập thể của lớp", "Tích cực tham gia các câu lạc bộ, hoạt động trải nghiệm và thử sức với những việc làm mới"], "answer": 3}, {"id": "DD_060", "source": "Đề 12 - Câu 5", "topic": "2. Khám phá bản thân", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Sự khác biệt giữa 'tự tin' và 'kiêu ngạo' là gì?", "options": ["Người tự tin không bao giờ mắc lỗi sai", "Tự tin và kiêu ngạo có ý nghĩa giống hệt nhau", "Tự tin là tin vào khả năng của mình nhưng vẫn khiêm tốn, tôn trọng người khác; kiêu ngạo là tự cho mình giỏi nhất và coi thường người khác", "Tự tin là luôn khoe khoang thành tích; kiêu ngạo là không dám nói chuyện với ai"], "answer": 2}, {"id": "DD_061", "source": "Đề 01 - Câu 6", "topic": "3. Ham học hỏi", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong giờ học Khoa học/Tự nhiên và Xã hội, khi cô giáo đặt một câu hỏi mở rộng, bạn Mai chưa biết câu trả lời nhưng rất muốn tìm hiểu. Mai nên làm gì?", "options": ["Ghi lại câu hỏi vào sổ tay, về nhà tìm đọc sách hoặc hỏi bố mẹ để hôm sau chia sẻ với cả lớp", "Chờ đợi xem có bạn nào trả lời thì chép lại", "Nói với bạn bên cạnh rằng câu hỏi đó quá khó không cần học", "Quên ngay câu hỏi đó sau khi tiếng trống hết giờ vang lên"], "answer": 0}, {"id": "DD_062", "source": "Đề 02 - Câu 6", "topic": "3. Ham học hỏi", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao Bác Hồ được xem là tấm gương sáng ngời về tinh thần tự học và ham học hỏi?", "options": ["Vì suốt cuộc đời hoạt động cách mạng bận rộn, Bác vẫn kiên trì tự học nhiều ngoại ngữ và đọc sách báo mỗi ngày", "Vì Bác không bao giờ phải làm việc vất vả", "Vì Bác được học ở những ngôi trường giàu có nhất thế giới từ nhỏ", "Vì Bác có rất nhiều người làm giúp công việc"], "answer": 0}, {"id": "DD_063", "source": "Đề 03 - Câu 6", "topic": "3. Ham học hỏi", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi làm bài tập về nhà gặp một bài toán khó, cách giải quyết nào thể hiện tinh thần ham học hỏi?", "options": ["Bỏ trống bài toán đó và nói dối cô giáo là quên vở", "Gọi điện thoại xin đáp án của bạn cùng lớp", "Đọc kĩ lại đề bài, xem lại ví dụ trong sách giáo khoa, tự nháp nhiều cách và hỏi thầy cô hoặc bố mẹ gợi ý", "Mở sách giải ra chép nguyên văn đáp án vào vở cho nhanh"], "answer": 2}, {"id": "DD_064", "source": "Đề 04 - Câu 6", "topic": "3. Ham học hỏi", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Môi trường nào dưới đây tạo cơ hội tốt để học sinh rèn luyện thói quen ham học hỏi?", "options": ["Những nơi tụ tập nói chuyện phiếm", "Thư viện trường học, góc đọc sách tại lớp và các buổi tham quan trải nghiệm thực tế", "Phòng ngủ đóng kín cửa", "Quán trò chơi điện tử ồn ào ngoài cổng trường"], "answer": 1}, {"id": "DD_065", "source": "Đề 05 - Câu 6", "topic": "3. Ham học hỏi", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi đi tham quan bảo tàng lịch sử cùng lớp, bạn ham học hỏi sẽ thể hiện thái độ như thế nào?", "options": ["Chăm chú quan sát các hiện vật, lắng nghe cô hướng dẫn viên thuyết minh và ghi chép những điều thú vị", "Chỉ quan tâm xem mấy giờ được ra về đi ăn liên hoan", "Nói chuyện riêng làm ồn ảnh hưởng đến cả đoàn", "Chạy nhảy đuổi bắt nhau quanh các tủ trưng bày"], "answer": 0}, {"id": "DD_066", "source": "Đề 06 - Câu 6", "topic": "3. Ham học hỏi", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Thói quen đặt câu hỏi 'Vì sao?', 'Như thế nào?' trước các sự vật, hiện tượng xung quanh có ý nghĩa gì?", "options": ["Chỉ phù hợp với các nhà khoa học lớn tuổi", "Làm phiền người lớn và tốn thời gian", "Kích thích trí tò mò khoa học, tư duy sáng tạo và niềm say mê khám phá kiến thức", "Chứng tỏ mình chưa biết gì nên bị bạn bè chê cười"], "answer": 2}, {"id": "DD_067", "source": "Đề 07 - Câu 6", "topic": "3. Ham học hỏi", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bạn Hùng thích tìm hiểu về các loài động vật nhưng chưa có điều kiện đi vườn thú. Hùng có thể học hỏi bằng cách nào phù hợp?", "options": ["Bắt các con vật nhỏ ngoài vườn để nghịch phá", "Lên mạng tải các trò chơi bạo lực về chơi", "Đọc sách bách khoa tri thức, xem các chương trình thế giới động vật trên truyền hình cùng bố mẹ", "Bỏ học ở nhà để đi tìm động vật hoang dã"], "answer": 2}, {"id": "DD_068", "source": "Đề 08 - Câu 6", "topic": "3. Ham học hỏi", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi làm bài kiểm tra bị điểm chưa cao ở một phần kiến thức, bạn ham học hỏi sẽ làm gì?", "options": ["Vò nát bài kiểm tra giấu đi không cho bố mẹ biết", "Chán nản bỏ bê luôn môn học đó", "Đổ lỗi do đề kiểm tra quá khó và không thèm ôn tập lại", "Xem lại kĩ những câu làm sai, tìm hiểu nguyên nhân và nhờ cô giáo giảng lại để nắm vững kiến thức"], "answer": 3}, {"id": "DD_069", "source": "Đề 09 - Câu 6", "topic": "3. Ham học hỏi", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Câu thành ngữ 'Học ăn, học nói, học gói, học mở' khuyên chúng ta điều gì?", "options": ["Không cần học các phép lịch sự tối thiểu", "Chỉ cần học thuộc lòng sách giáo khoa", "Chỉ cần học cách nấu ăn và gói quà là đủ", "Phải học hỏi toàn diện từ những kĩ năng giao tiếp, ứng xử hằng ngày đến kiến thức trong cuộc sống"], "answer": 3}, {"id": "DD_070", "source": "Đề 10 - Câu 6", "topic": "3. Ham học hỏi", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi thảo luận nhóm trên lớp, việc lắng nghe ý kiến của các bạn khác giúp ích gì cho em?", "options": ["Khiến nhóm mất nhiều thời gian tranh luận", "Chỉ cần nghe ý kiến của bạn lớp trưởng", "Làm cho ý kiến của mình bị mờ nhạt đi", "Giúp em học thêm được nhiều cách nghĩ mới hay hơn và bổ sung thiếu sót của bản thân"], "answer": 3}, {"id": "DD_071", "source": "Đề 11 - Câu 6", "topic": "3. Ham học hỏi", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Biểu hiện nào sau đây KHÔNG phải là biểu hiện của người ham học hỏi?", "options": ["Ghi chép cẩn thận những kiến thức mới vào sổ tay", "Thường xuyên mượn sách ở thư viện về đọc", "Tích cực tham gia câu lạc bộ Em yêu khoa học", "Tự mãn cho rằng mình đã biết hết mọi thứ nên không cần nghe ai"], "answer": 3}, {"id": "DD_072", "source": "Đề 12 - Câu 6", "topic": "3. Ham học hỏi", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Để việc học hỏi đạt hiệu quả tốt nhất, học sinh cần kết hợp giữa học lí thuyết với hoạt động nào?", "options": ["Vừa học bài vừa xem tivi và chơi đồ chơi", "Thực hành, vận dụng những điều đã học vào đời sống hằng ngày", "Học dồn dập một ngày rồi nghỉ chơi cả tháng", "Chỉ học thuộc lòng từng chữ mà không cần hiểu nghĩa"], "answer": 1}, {"id": "DD_073", "source": "Đề 01 - Câu 7", "topic": "4. Giữ lời hứa", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tình huống: Bạn Lan mượn quyển truyện tranh của bạn Mai và hứa thứ Sáu sẽ trả. Đến thứ Năm, em họ của Lan sang chơi và muốn mượn quyển truyện đó mang về nhà vài ngày. Lan nên ứng xử thế nào?", "options": ["Cho em họ mượn mang về nhà rồi nói dối Mai là bị mất truyện", "Bảo em họ tự đi hỏi mượn bạn Mai", "Đưa truyện cho em họ và hẹn Mai sang tháng sau mới trả", "Từ chối khéo em họ, giải thích rằng đây là truyện mượn của bạn Mai và phải trả đúng hẹn vào thứ Sáu"], "answer": 3}, {"id": "DD_074", "source": "Đề 02 - Câu 7", "topic": "4. Giữ lời hứa", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao người xưa có câu: 'Một lần bất tín, vạn lần bất tin'?", "options": ["Vì lời hứa chỉ có giá trị trong một ngày", "Vì chỉ cần giữ lời hứa một lần là đủ cho cả cuộc đời", "Vì nếu một lần thất hứa, làm mất lòng tin thì sau này rất khó để người khác tin tưởng lại mình", "Vì người hay thất hứa sẽ luôn gặp may mắn"], "answer": 2}, {"id": "DD_075", "source": "Đề 03 - Câu 7", "topic": "4. Giữ lời hứa", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bạn Minh hứa với bố mẹ sẽ tự giác hoàn thành hết bài tập buổi tối trước 8 giờ 30 phút để được xem chương trình thiếu nhi. Đến 8 giờ, có bộ phim hoạt hình rất hay chiếu trên tivi. Minh nên làm gì?", "options": ["Bỏ dở bài tập chạy ra xem phim, tối muộn làm qua loa cho xong", "Kiên trì làm xong hết bài tập như đã hứa với bố mẹ rồi mới xem tivi", "Nói dối bố mẹ là hôm nay cô giáo không giao bài tập", "Vừa mở tivi thật to vừa ngồi làm bài tập"], "answer": 1}, {"id": "DD_076", "source": "Đề 04 - Câu 7", "topic": "4. Giữ lời hứa", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi em hứa với em nhỏ ở nhà rằng chiều đi học về sẽ dạy em vẽ tranh, nhưng chiều hôm đó lớp em đột xuất phải ở lại tập văn nghệ về muộn. Em nên làm gì?", "options": ["Vẽ vội một bức tranh rồi đưa cho em cho xong chuyện", "Nhờ cô giáo hoặc bác bảo vệ gọi điện báo trước cho bố mẹ và xin lỗi em nhỏ, hẹn tối hoặc hôm sau sẽ dạy em", "Mắng em nhỏ vì đòi hỏi quá nhiều", "Đi về nhà bình thường và coi như chưa từng hứa với em"], "answer": 1}, {"id": "DD_077", "source": "Đề 05 - Câu 7", "topic": "4. Giữ lời hứa", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tình huống nào sau đây cho thấy bạn nhỏ biết cân nhắc trước khi hứa?", "options": ["Nam hứa giúp cả ba nhóm trực nhật cùng một buổi sáng", "Nam hứa sẽ cho bạn mượn xe đạp của anh trai dù chưa xin phép anh", "Khi bạn rủ đi đá bóng vào chiều Chủ nhật, Nam nói: 'Để tớ về hỏi ý kiến bố mẹ đã rồi mới trả lời cậu nhé!'", "Nam nhận lời ngay lập tức dù biết chiều Chủ nhật phải về quê thăm ông bà"], "answer": 2}, {"id": "DD_078", "source": "Đề 06 - Câu 7", "topic": "4. Giữ lời hứa", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Giữ lời hứa với chính bản thân mình (tự hứa) được thể hiện qua việc làm nào?", "options": ["Tự hứa sẽ giữ vở sạch chữ đẹp nhưng viết ngoáy cho nhanh", "Tự đặt mục tiêu mỗi ngày đọc 15 trang sách và kiên trì thực hiện đều đặn", "Tự hứa sáng mai dậy sớm tập thể dục nhưng sáng nào cũng ngủ nướng", "Tự hứa không ăn quá nhiều bánh kẹo nhưng vẫn ăn liên tục"], "answer": 1}, {"id": "DD_079", "source": "Đề 07 - Câu 7", "topic": "4. Giữ lời hứa", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi thấy bạn thân của mình định thất hứa với một bạn khác trong lớp, em nên khuyên bạn như thế nào?", "options": ["Mặc kệ bạn tự giải quyết", "Khuyên bạn nên cố gắng thực hiện đúng lời đã hứa để giữ uy tín và tình bạn đẹp", "Đi kể xấu với cả lớp rằng bạn mình là người hay thất hứa", "Ủng hộ bạn thất hứa vì đó không phải việc của mình"], "answer": 1}, {"id": "DD_080", "source": "Đề 08 - Câu 7", "topic": "4. Giữ lời hứa", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong giao tiếp hằng ngày, người luôn giữ lời hứa sẽ xây dựng được điều gì quý giá nhất?", "options": ["Uy tín cá nhân và những mối quan hệ bền chặt, chân thành", "Sự giàu có về vật chất", "Sự nổi tiếng trên mạng xã hội", "Sự nể sợ của các em nhỏ"], "answer": 0}, {"id": "DD_081", "source": "Đề 09 - Câu 7", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Cô giáo phân công tổ 2 trực nhật lớp vào thứ Tư. Sáng thứ Tư, bạn tổ trưởng bị ốm nghỉ học. Các thành viên còn lại trong tổ 2 nên làm gì?", "options": ["Không làm trực nhật vì vắng bạn tổ trưởng", "Tự giác phân công nhau quét lớp, lau bảng, kê bàn ghế sạch sẽ trước giờ vào học", "Chờ đến khi cô giáo vào lớp nhắc nhở mới bắt đầu làm", "Đổ lỗi cho tổ 1 phải làm thay phần việc của tổ mình"], "answer": 1}, {"id": "DD_082", "source": "Đề 10 - Câu 7", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong giờ thực hành làm đồ dùng học tập theo nhóm, nhóm của Lan được giao làm một chiếc đồng hồ bằng bìa cứng. Lan được phân công cắt kim đồng hồ. Lan nên thực hiện như thế nào?", "options": ["Cầm kéo đùa nghịch làm hỏng bìa của nhóm", "Cắt cẩn thận, đúng kích thước theo hướng dẫn của nhóm và giữ vệ sinh chung", "Đòi đổi sang làm phần việc dễ hơn của bạn khác", "Cắt qua loa méo mó cho nhanh rồi ngồi chơi"], "answer": 1}, {"id": "DD_083", "source": "Đề 11 - Câu 7", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tình huống: Bố mẹ đi làm vắng, dặn Hùng ở nhà trông em và cho gà ăn lúc 5 giờ chiều. Đúng 5 giờ chiều, các bạn hàng xóm sang rủ Hùng đi thả diều ngoài cánh đồng. Hùng nên làm gì?", "options": ["Từ chối đi thả diều, ở nhà trông em an toàn và cho gà ăn đúng giờ như lời bố mẹ dặn", "Dắt em nhỏ đi ra cánh đồng thả diều và quên cho gà ăn", "Khóa cửa để em ở nhà một mình rồi chạy đi thả diều cùng các bạn", "Nhờ bạn hàng xóm vào nhà trông em thay mình"], "answer": 0}, {"id": "DD_084", "source": "Đề 12 - Câu 7", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Sự khác biệt giữa người 'tích cực hoàn thành nhiệm vụ' và người 'làm việc đối phó' là gì?", "options": ["Cả hai đều hoàn thành công việc với chất lượng giống nhau", "Người làm việc đối phó luôn được mọi người tin tưởng hơn", "Người tích cực chủ động, làm việc cẩn thận, có trách nhiệm; người đối phó làm qua loa cho xong chuyện khi có người giám sát", "Người tích cực làm việc rất chậm chạp; người đối phó làm việc rất nhanh và đẹp"], "answer": 2}, {"id": "DD_085", "source": "Đề 01 - Câu 8", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi gặp một nhiệm vụ học tập mới và khó (ví dụ: chuẩn bị bài thuyết trình ngắn trước lớp), thái độ tích cực là:", "options": ["Lập dàn ý chuẩn bị kĩ lưỡng, tập nói trước gương và nhờ bố mẹ góp ý để hoàn thành tốt", "Nhờ bố mẹ làm hộ từ đầu đến cuối rồi cầm giấy lên đọc", "Chép nguyên bài của bạn khác để nộp", "Xin cô giáo cho miễn nhiệm vụ vì sợ không làm được"], "answer": 0}, {"id": "DD_086", "source": "Đề 02 - Câu 8", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Việc hoàn thành nhiệm vụ đúng hạn có ý nghĩa như thế nào trong cuộc sống?", "options": ["Giúp mình có quyền bắt người khác làm việc cho mình", "Chỉ có tác dụng khi đi học ở trường tiểu học", "Giúp công việc chung diễn ra trôi chảy, đúng kế hoạch và không làm ảnh hưởng đến người khác", "Làm cho bản thân luôn bận rộn không có thời gian nghỉ ngơi"], "answer": 2}, {"id": "DD_087", "source": "Đề 03 - Câu 8", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Gia đình bác Hùng bên cạnh nhà em đi vắng cả ngày, chiều tối trời bỗng đổ mưa rào to mà quần áo nhà bác vẫn phơi ngoài sân. Em và gia đình nên làm gì?", "options": ["Đóng kín cửa nhà mình lại và mặc kệ", "Chụp ảnh quần áo bị ướt gửi trêu bác Hùng", "Đứng nhìn quần áo nhà bác bị ướt sũng vì không phải đồ nhà mình", "Thu giúp quần áo nhà bác Hùng vào nơi khô ráo và báo cho bác biết khi bác về"], "answer": 3}, {"id": "DD_088", "source": "Đề 04 - Câu 8", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nhà bạn Nam ở khu tập thể có nhiều gia đình cùng sinh sống. Hằng ngày, Nam cần giữ ý thức như thế nào để tôn trọng hàng xóm?", "options": ["Mở tivi và hát karaoke thật to vào buổi tối muộn", "Đổ nước lau nhà từ ban công xuống sân chung phía dưới", "Để xe đạp và giày dép chắn ngang lối đi chung của cầu thang", "Giữ vệ sinh hành lang chung, không chạy nhảy gây tiếng động mạnh làm ảnh hưởng tầng dưới, lễ phép chào hỏi mọi người"], "answer": 3}, {"id": "DD_089", "source": "Đề 05 - Câu 8", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi gia đình em có đặc sản quê hoặc vườn nhà hái được nhiều trái cây ngọt, việc biếu hàng xóm một ít thể hiện điều gì?", "options": ["Tình cảm chia sẻ, gắn bó thân tình và sự quan tâm chân thành đối với láng giềng", "Sự khoe khoang gia đình mình giàu có", "Vì nhà ăn không hết nên mới đem cho", "Để hàng xóm phải trả ơn bằng món quà đắt tiền hơn"], "answer": 0}, {"id": "DD_090", "source": "Đề 06 - Câu 8", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bạn nhỏ hàng xóm mới chuyển đến khu phố nên còn rụt rè, chưa có bạn chơi cùng. Em nên làm gì để giúp bạn hòa nhập?", "options": ["Đợi bao giờ bạn mới sang chào hỏi trước thì mới nói chuyện", "Trêu chọc giọng nói hoặc quần áo của bạn mới", "Chủ động sang làm quen, giới thiệu tên và rủ bạn cùng tham gia các trò chơi vui vẻ với các bạn trong xóm", "Tụ tập các bạn trong xóm chỉ trỏ và không cho bạn mới chơi cùng"], "answer": 2}, {"id": "DD_091", "source": "Đề 07 - Câu 8", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu vô tình đá bóng làm rơi quả bóng sang vườn nhà hàng xóm, cách ứng xử lịch sự nhất của em là:", "options": ["Tự ý trèo tường rào nhà hàng xóm nhảy vào lấy bóng", "Đứng ngoài cổng gọi ầm ĩ bắt bác hàng xóm ném bóng ra", "Sang gõ cửa lễ phép xin phép bác hàng xóm cho vào nhặt bóng và xin lỗi nếu làm ảnh hưởng đến bác", "Bỏ chạy về nhà và vờ như quả bóng không phải của mình"], "answer": 2}, {"id": "DD_092", "source": "Đề 08 - Câu 8", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi khu dân cư tổ chức tổng vệ sinh đường làng ngõ xóm vào sáng Chủ nhật, học sinh lớp 3 có thể tham gia bằng việc làm nào?", "options": ["Đứng xem mọi người làm việc rồi đi chơi", "Ngồi trong nhà chơi game vì nghĩ đó là việc của người lớn", "Quét dọn đoạn ngõ trước cửa nhà, nhặt rác thải nhựa bỏ vào túi thu gom cùng bố mẹ và hàng xóm", "Xả thêm vỏ bánh kẹo ra đoạn đường vừa được quét sạch"], "answer": 2}, {"id": "DD_093", "source": "Đề 09 - Câu 8", "topic": "4. Giữ lời hứa", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi bạn Nam mượn thước kẻ của bạn Hùng và hứa cuối giờ học sẽ trả lại. Nếu Nam quên mang thước sang bàn trả Hùng ngay lúc tan học thì Nam nên làm gì?", "options": ["Cất luôn thước vào cặp coi như của mình", "Sang ngay bàn Hùng xin lỗi và trả lại thước trước khi ra về, hoặc mang sang trả ngay đầu buổi học sau kèm lời xin lỗi", "Nói dối Hùng là đã trả thước cho bạn khác rồi", "Chờ bao giờ Hùng hỏi đòi thì mới trả"], "answer": 1}, {"id": "DD_094", "source": "Đề 10 - Câu 8", "topic": "4. Giữ lời hứa", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao người lớn thường khuyên trẻ em không nên dễ dàng hứa hẹn những điều vượt quá khả năng của mình?", "options": ["Vì nếu không thực hiện được sẽ trở thành người thất hứa, làm mất uy tín và khiến người khác buồn lòng", "Vì người lớn không bao giờ lắng nghe lời hứa của trẻ em", "Vì trẻ em không được phép hứa với bất kì ai", "Vì hứa nhiều sẽ làm tốn giấy mực ghi chép"], "answer": 0}, {"id": "DD_095", "source": "Đề 11 - Câu 8", "topic": "4. Giữ lời hứa", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong một nhóm học tập, bạn Hoa hứa sẽ sưu tầm tranh ảnh về các loài cây để cả nhóm làm sản phẩm. Sáng hôm sau Hoa mang đến đầy đủ và trình bày đẹp mắt. Cả nhóm sẽ cảm thấy thế nào về Hoa?", "options": ["Rất tin tưởng, quý mến và khen ngợi tinh thần giữ lời hứa của Hoa", "Ghen tị vì Hoa làm đẹp hơn các bạn khác", "Thấy bình thường vì đó là việc bắt buộc", "Không quan tâm đến phần chuẩn bị của Hoa"], "answer": 0}, {"id": "DD_096", "source": "Đề 12 - Câu 8", "topic": "4. Giữ lời hứa", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Việc giữ lời hứa với ông bà, bố mẹ giúp tình cảm gia đình trở nên như thế nào?", "options": ["Làm khoảng cách giữa bố mẹ và con cái xa cách hơn", "Thêm gắn bó, tin cậy và làm ông bà, bố mẹ vui lòng, tự hào về con cháu", "Không có tác động gì đến tình cảm gia đình", "Khiến bố mẹ phải kiểm tra bài vở nhiều hơn"], "answer": 1}, {"id": "DD_097", "source": "Đề 01 - Câu 9", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi cô giáo giao bài tập thực hành trồng một hạt đậu xanh ở nhà và theo dõi trong 1 tuần, bạn học sinh tích cực hoàn thành nhiệm vụ sẽ làm gì?", "options": ["Chuẩn bị cốc trồng, gieo hạt đúng hướng dẫn, tưới nước hằng ngày và ghi chép đầy đủ sự nảy mầm của hạt", "Nhờ mẹ trồng hộ từ đầu đến cuối rồi mang đến lớp nộp", "Nói dối cô giáo là hạt đậu bị chim ăn mất", "Quên bẵng đi đến sát ngày nộp mới lấy hạt khô mang đến lớp"], "answer": 0}, {"id": "DD_098", "source": "Đề 02 - Câu 9", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong giờ sinh hoạt sao Nhi đồng, bạn Minh được giao nhiệm vụ quản trò cho cả lớp hát một bài hát tập thể. Dù hơi ngại nhưng Minh vẫn vui vẻ nhận lời và điều hành sôi nổi. Việc làm của Minh thể hiện:", "options": ["Tinh thần trách nhiệm và sự tích cực hoàn thành nhiệm vụ tập thể giao", "Sự thích phô trương trước các bạn cùng lớp", "Sự miễn cưỡng vì sợ bị cô giáo phê bình", "Sự thiếu chuẩn bị trước khi lên bảng"], "answer": 0}, {"id": "DD_099", "source": "Đề 03 - Câu 9", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi đang thực hiện nhiệm vụ trực nhật lớp mà gặp khó khăn (ví dụ: không với tới để lau phần trên cao của bảng lớp), em nên làm gì?", "options": ["Bỏ luôn phần trên cao không lau nữa", "Nhờ bạn cao hơn hoặc nhờ thầy cô hỗ trợ để hoàn thành sạch sẽ nhiệm vụ", "Trèo lên mặt bàn học sinh để lau cho tới", "Đổ lỗi cho bạn khác làm bẩn bảng"], "answer": 1}, {"id": "DD_100", "source": "Đề 04 - Câu 9", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hậu quả của thói quen chây lười, hay trì hoãn nhiệm vụ học tập là gì?", "options": ["Có nhiều thời gian nghỉ ngơi nên học giỏi hơn", "Được các bạn trong lớp nể phục", "Bài vở dồn đọng nhiều, kết quả học tập giảm sút và làm mất lòng tin của thầy cô, bố mẹ", "Giúp rèn luyện trí nhớ tốt hơn"], "answer": 2}, {"id": "DD_101", "source": "Đề 05 - Câu 9", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Ở nhà, bố mẹ phân công hai anh em thay phiên nhau dọn bàn ăn sau bữa tối. Hôm nay đến lượt em nhưng em đang đọc dở quyển truyện hay. Em nên làm gì?", "options": ["Đợi mẹ dọn hộ rồi mới đứng dậy", "Bảo em nhỏ làm thay phần việc của mình", "Đặt quyển truyện xuống, vui vẻ dọn dẹp bàn ăn sạch sẽ xong rồi mới quay lại đọc tiếp", "Dọn qua loa làm rơi vãi thức ăn ra sàn nhà"], "answer": 2}, {"id": "DD_102", "source": "Đề 06 - Câu 9", "topic": "5. Tích cực hoàn thành nhiệm vụ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tích cực hoàn thành nhiệm vụ không chỉ là làm xong việc mà còn đòi hỏi điều gì?", "options": ["Làm thật nhanh cho xong mà không cần quan tâm kết quả đúng hay sai", "Luôn đòi hỏi phần thưởng sau mỗi lần làm việc", "Làm việc cẩn thận, đảm bảo chất lượng và đúng thời gian quy định", "Chỉ làm những phần việc nhẹ nhàng, dễ dàng"], "answer": 2}, {"id": "DD_103", "source": "Đề 07 - Câu 9", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi thấy bác hàng xóm đang loay hoay dắt chiếc xe đạp chở nhiều hàng qua bậc thềm cao trước ngõ, em nên làm gì?", "options": ["Chạy lại lễ phép chào bác và phụ giúp đẩy phía sau xe qua bậc thềm", "Chạy vào nhà đóng cổng lại", "Cười đùa chỉ trỏ chiếc xe chở cồng kềnh", "Đứng khoanh tay nhìn xem bác có dắt qua được không"], "answer": 0}, {"id": "DD_104", "source": "Đề 08 - Câu 9", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong dịp Tết Nguyên đán, hành động nào của em thể hiện sự lễ phép, quan tâm với hàng xóm láng giềng?", "options": ["Đốt pháo hoặc ném bóng nước trêu đùa trước cửa nhà hàng xóm", "Cùng bố mẹ sang chúc Tết ông bà, cô bác hàng xóm với lời chúc sức khỏe, bình an", "Chỉ sang nhà hàng xóm để xin tiền mừng tuổi", "Mở nhạc thật to suốt cả ngày đêm ngày Tết"], "answer": 1}, {"id": "DD_105", "source": "Đề 09 - Câu 9", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu phát hiện cổng nhà hàng xóm quên chưa khóa trong khi cả nhà bác ấy đã đi làm vắng, em nên xử lí thế nào?", "options": ["Lờ đi coi như không biết chuyện gì", "Báo ngay cho bố mẹ mình biết để bố mẹ liên hệ với bác hàng xóm và trông coi giúp", "Tự ý mở cổng đi vào sân nhà bác chơi", "Rủ các bạn vào vườn nhà bác hái trộm quả"], "answer": 1}, {"id": "DD_106", "source": "Đề 10 - Câu 9", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Việc giữ gìn trật tự, không gây ồn ào vào giờ nghỉ trưa (từ 11 giờ 30 đến 13 giờ 30) thể hiện điều gì?", "options": ["Không cần thiết vì ban ngày mọi người đều thức", "Chỉ cần thực hiện khi có người lớn nhắc nhở", "Sự nhút nhát không dám vui chơi", "Sự tôn trọng giấc ngủ, sức khỏe của mọi người trong gia đình và hàng xóm xung quanh"], "answer": 3}, {"id": "DD_107", "source": "Đề 11 - Câu 9", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi em nhỏ nhà hàng xóm sang sân nhà mình chơi, em nên cư xử như thế nào?", "options": ["Bỏ mặc em chơi một mình gần khu vực nguy hiểm", "Trêu cho em khóc rồi đuổi em về nhà", "Giành hết đồ chơi không cho em đụng vào", "Vui vẻ nhường đồ chơi, chơi hòa thuận và chú ý giữ an toàn cho em nhỏ"], "answer": 3}, {"id": "DD_108", "source": "Đề 12 - Câu 9", "topic": "6. Quan tâm hàng xóm láng giềng", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tình làng nghĩa xóm tốt đẹp giúp ích gì cho cuộc sống của mỗi gia đình?", "options": ["Mọi người sống vui vẻ, chan hòa, sẵn sàng chia sẻ niềm vui và tương trợ nhau khi gặp khó khăn, hoạn nạn", "Làm giảm tình cảm giữa các thành viên trong gia đình", "Chỉ có ý nghĩa ở vùng nông thôn, không cần thiết ở thành phố", "Giúp mọi người không cần phải đi làm vẫn có đủ đồ ăn"], "answer": 0}, {"id": "DD_109", "source": "Đề 01 - Câu 10", "topic": "7. Vận dụng tổng hợp Đạo đức", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Sáng thứ Hai, lớp 3A xếp hàng chào cờ dưới sân trường. Bạn Hùng đứng ở hàng đầu phát hiện mình quên đeo khăn quàng đỏ trong cặp, lại đang đúng lúc tiếng trống chào cờ vang lên. Hùng nên xử lí thế nào cho đúng nghi thức?", "options": ["Giữ nguyên vị trí đứng nghiêm trang chào cờ và hát Quốc ca cùng toàn trường, sau khi kết thúc nghi lễ mới xin phép cô giáo về chỗ lấy khăn quàng đeo vào", "Chạy ngay ra khỏi hàng giữa lúc đang chào cờ để lục cặp tìm khăn quàng", "Quay sang giật khăn quàng đỏ của bạn đứng bên cạnh để đeo tạm", "Cúi gằm mặt xuống đất và không hát Quốc ca"], "answer": 0}, {"id": "DD_110", "source": "Đề 02 - Câu 10", "topic": "7. Vận dụng tổng hợp Đạo đức", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Bạn Mai có năng khiếu kể chuyện rất truyền cảm nhưng lại nhút nhát, sợ đứng trước đám đông. Khi lớp 3B cần cử đại diện tham gia hội thi 'Kể chuyện theo sách' cấp trường, em và các bạn nên làm gì để giúp Mai?", "options": ["Để mặc Mai tự xoay xở một mình không cần ai hỗ trợ", "Ép buộc Mai phải thi nếu không sẽ không chơi với Mai nữa", "Động viên Mai nhận ra điểm mạnh của mình, cùng tập luyện với Mai trong nhóm nhỏ trước rồi nâng dần lên trước cả lớp để Mai tự tin", "Chê Mai nhút nhát nên tự ý gạch tên Mai khỏi danh sách lớp"], "answer": 2}, {"id": "DD_111", "source": "Đề 03 - Câu 10", "topic": "7. Vận dụng tổng hợp Đạo đức", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Trong một chuyến tham quan làng nghề gốm truyền thống, nhóm bạn của Minh mải mê chạy đi chụp ảnh, còn Minh thì kiên nhẫn đứng quan sát nghệ nhân nặn gốm và lễ phép đặt câu hỏi về cách pha màu men. Việc làm của Minh thể hiện phẩm chất gì và mang lại lợi ích gì?", "options": ["Chỉ giúp Minh có thêm ảnh đẹp để khoe với bố mẹ", "Thể hiện sự chậm chạp không theo kịp các bạn trong lớp", "Làm mất thời gian vui chơi của cả đoàn tham quan", "Thể hiện tinh thần ham học hỏi, trân trọng giá trị truyền thống và giúp Minh hiểu sâu sắc quy trình làm nghề thực tế"], "answer": 3}, {"id": "DD_112", "source": "Đề 04 - Câu 10", "topic": "7. Vận dụng tổng hợp Đạo đức", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Chiều thứ Bảy, Nam hứa với bà nội sẽ ở nhà đọc báo cho bà nghe. Tuy nhiên, đến giờ hẹn thì đội bóng của lớp gọi điện rủ Nam đi đá trận giao hữu rất quan trọng vì thiếu người. Nam nên quyết định như thế nào?", "options": ["Bỏ mặc bà ở nhà để chạy đi đá bóng vì trận đấu rất quan trọng", "Giữ lời hứa ở nhà đọc báo cho bà nghe như đã hẹn và gọi điện xin lỗi, giải thích rõ với các bạn đội bóng", "Đọc vội vàng vài dòng báo rồi bỏ đi chơi không xin phép bà", "Nói dối bà là cô giáo gọi đến trường học thêm để đi đá bóng"], "answer": 1}, {"id": "DD_113", "source": "Đề 05 - Câu 10", "topic": "7. Vận dụng tổng hợp Đạo đức", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Nhóm của Lan được giao nhiệm vụ làm báo tường chào mừng ngày 20/11. Trước ngày nộp 1 hôm, bạn phụ trách vẽ trang trí bị ốm không thể hoàn thành phần việc của mình. Với tinh thần tích cực hoàn thành nhiệm vụ chung, cả nhóm nên làm gì?", "options": ["Chỉ làm phần của mình, ai làm thiếu thì người đó tự chịu", "Đổ lỗi cho bạn bị ốm và nộp tờ báo tường còn bỏ trống phần trang trí", "Xin cô giáo hủy bỏ bài dự thi của nhóm mình", "Cùng nhau bàn bạc, phân công lại công việc hợp lí và hỗ trợ nhau vẽ hoàn thiện tờ báo tường đúng hạn"], "answer": 3}, {"id": "DD_114", "source": "Đề 06 - Câu 10", "topic": "7. Vận dụng tổng hợp Đạo đức", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Bác Tư hàng xóm là thương binh lớn tuổi sống cạnh nhà em. Hôm nay trời trở gió lạnh, bác bị đau khớp chân đi lại khó khăn. Em có thể làm những việc gì vừa sức để thể hiện sự quan tâm, kính trọng bác?", "options": ["Sang lễ phép hỏi thăm sức khỏe bác, giúp bác quét sân, lấy nước ấm hoặc báo cho bố mẹ sang hỗ trợ bác", "Rủ các bạn đến đá bóng ầm ĩ ngay trước cửa nhà bác cho vui", "Tự ý lấy thuốc giảm đau của gia đình đưa cho bác uống", "Đứng ngoài cổng nhìn vào rồi đi chơi tiếp"], "answer": 0}, {"id": "DD_115", "source": "Đề 07 - Câu 10", "topic": "7. Vận dụng tổng hợp Đạo đức", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Khi thảo luận nhóm về chủ đề 'Khám phá bản thân', bạn Khoa buồn bã nói: 'Tớ chẳng có điểm mạnh nào cả, học Toán cũng bình thường mà hát cũng không hay!'. Là bạn cùng nhóm, em sẽ nói gì để giúp Khoa?", "options": ["Nhắc lại những việc tốt Khoa từng làm như rất nhiệt tình giúp đỡ bạn, vẽ sơ đồ đẹp, viết chữ sạch sẽ để Khoa nhận ra điểm mạnh đáng quý của mình", "Cười trêu Khoa vì tự nhận mình kém cỏi", "Lờ đi và chuyển sang hỏi bạn khác trong nhóm", "Đồng ý với Khoa và khuyên Khoa nên cố gắng học thật giỏi Toán mới được coi là có điểm mạnh"], "answer": 0}, {"id": "DD_116", "source": "Đề 08 - Câu 10", "topic": "7. Vận dụng tổng hợp Đạo đức", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Trên đường đi học về, em thấy một bạn nhỏ hàng xóm đang loay hoay không mở được khóa cổng nhà vì chìa khóa bị kẹt, trong khi bố mẹ bạn chưa đi làm về. Cách xử lí an toàn và tình nghĩa nhất là:", "options": ["Bỏ về nhà đóng cửa lại mặc kệ bạn đứng khóc ngoài ngõ", "Ở lại trò chuyện trấn an bạn, mời bạn sang nhà mình ngồi chờ hoặc nhờ bố mẹ mình gọi điện báo cho bố mẹ bạn biết", "Cầm hòn đá đập mạnh vào ổ khóa cổng nhà bạn để phá khóa", "Rủ bạn đi lang thang ra đường lớn chơi cho đỡ buồn"], "answer": 1}, {"id": "DD_117", "source": "Đề 09 - Câu 10", "topic": "7. Vận dụng tổng hợp Đạo đức", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Bạn An rất ham học hỏi nên thường tìm tòi nhiều thí nghiệm vui trên sách báo. Hôm nay An đọc được cách làm thí nghiệm với lửa và cồn trong bếp. An nên làm gì để vừa thỏa mãn niềm ham học hỏi vừa đảm bảo an toàn?", "options": ["Mang cồn và diêm đến lớp học rủ các bạn làm thí nghiệm trong giờ ra chơi", "Hỏi ý kiến bố mẹ và chỉ thực hiện thí nghiệm khi có bố mẹ trực tiếp hướng dẫn, giám sát ở nơi an toàn", "Bỏ qua không bao giờ tìm hiểu các thí nghiệm khoa học nữa", "Tự ý lấy cồn và bật lửa vào phòng ngủ đóng kín cửa để làm thử"], "answer": 1}, {"id": "DD_118", "source": "Đề 10 - Câu 10", "topic": "7. Vận dụng tổng hợp Đạo đức", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Trong buổi sinh hoạt lớp cuối tuần, lớp trưởng nhận xét bạn Bình tuần này chưa hoàn thành nhiệm vụ trực nhật lớp. Bình giải thích do sáng hôm đó xe đạp bị hỏng nên đến lớp muộn. Để vừa giữ kỉ luật vừa động viên Bình tiến bộ, cô giáo và cả lớp nên xử lí thế nào?", "options": ["Lắng nghe lời giải thích của Bình, nhắc Bình lần sau nếu gặp sự cố cần báo sớm cho tổ trưởng để hỗ trợ và tạo cơ hội cho Bình trực nhật bù vào buổi sau", "Không nghe Bình giải thích và trừ hết điểm thi đua của cả tổ", "Cho qua chuyện mà không nhắc nhở gì để Bình tiếp tục quên nhiệm vụ", "Phê bình gay gắt và bắt Bình trực nhật một mình suốt cả tháng"], "answer": 0}, {"id": "DD_119", "source": "Đề 11 - Câu 10", "topic": "7. Vận dụng tổng hợp Đạo đức", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Nhà em và nhà bác hàng xóm có chung một đoạn ngõ nhỏ. Sáng nay em thấy có nhiều lá cây khô và túi ni-lông bay vương vãi trên đoạn ngõ chung đó. Hành động nào thể hiện ý thức trách nhiệm và tình làng nghĩa xóm tốt đẹp nhất?", "options": ["Chủ động lấy chổi quét sạch toàn bộ đoạn ngõ chung và bỏ rác vào thùng rác có nắp đậy", "Đi qua giẫm lên rác mà không quan tâm", "Chỉ quét sạch phần trước cửa nhà mình và hất hết lá sang bên cửa nhà bác hàng xóm", "Đứng chờ xem bao giờ bác hàng xóm ra quét rồi mới quét"], "answer": 0}, {"id": "DD_120", "source": "Đề 12 - Câu 10", "topic": "7. Vận dụng tổng hợp Đạo đức", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Tổng hợp các bài học Đạo đức học kì 1 lớp 3 (Chào cờ và hát Quốc ca, Khám phá bản thân, Ham học hỏi, Giữ lời hứa, Tích cực hoàn thành nhiệm vụ, Quan tâm hàng xóm láng giềng), điểm chung cốt lõi nhất mà các bài học hướng tới là gì?", "options": ["Giúp học sinh hình thành lòng yêu nước, tự tin phát triển bản thân và sống có trách nhiệm, nghĩa tình với mọi người xung quanh", "Giúp học sinh đạt điểm 10 tuyệt đối trong tất cả các bài kiểm tra viết", "Giúp học sinh trở thành người chỉ huy tất cả các bạn trong trường", "Giúp học sinh biết cách làm tất cả mọi công việc của người lớn"], "answer": 0}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let appMode = 'tv';
+let levelFilter = 'ALL';
+let currentList = [];
+let currentTitle = '';
+let idx = 0;
+let userAnswers = {};
+let revealed = {};
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('btnTheme').textContent =
+    document.body.classList.contains('light') ? '🌙 Giao diện Tối' : '☀️ Giao diện Sáng';
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function setMode(m) {
+  appMode = m;
+  document.getElementById('modeTV').classList.toggle('active', m === 'tv');
+  document.getElementById('modeStudent').classList.toggle('active', m === 'student');
+  document.body.classList.toggle('tv-mode', m === 'tv');
+}
+
+function setLevelFilter(lv, btn) {
+  levelFilter = lv;
+  document.querySelectorAll('.filter-bar .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTopics();
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  const topics = [...new Set(QUESTIONS.map(q => q.topic))].sort();
+  grid.innerHTML = '';
+  topics.forEach(t => {
+    const items = QUESTIONS.filter(q => q.topic === t && (levelFilter === 'ALL' || q.level === levelFilter));
+    if (items.length === 0) return;
+    const m1 = items.filter(q => q.level === 'Mức 1').length;
+    const m2 = items.filter(q => q.level === 'Mức 2').length;
+    const m3 = items.filter(q => q.level === 'Mức 3').length;
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.onclick = () => startQuiz(t, items);
+    card.innerHTML = `
+      <div class="topic-title">${t}</div>
+      <div class="topic-meta">
+        <span><b>${items.length}</b> câu trắc nghiệm</span>
+        <div style="display:flex;gap:5px">
+          ${m1 ? `<span class="badge b-m1">M1: ${m1}</span>` : ''}
+          ${m2 ? `<span class="badge b-m2">M2: ${m2}</span>` : ''}
+          ${m3 ? `<span class="badge b-m3">M3: ${m3}</span>` : ''}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function startRandomQuiz(n) {
+  let pool = QUESTIONS.filter(q => levelFilter === 'ALL' || q.level === levelFilter);
+  pool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(n, pool.length));
+  startQuiz(`Đề ôn tập ngẫu nhiên (${pool.length} câu)`, pool);
+}
+
+function startQuiz(title, list) {
+  currentTitle = title;
+  currentList = list;
+  idx = 0;
+  userAnswers = {};
+  revealed = {};
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('quizView').classList.remove('hidden');
+  document.body.classList.toggle('tv-mode', appMode === 'tv');
+  renderQuestion();
+}
+
+function restartCurrent() { startQuiz(currentTitle, currentList); }
+
+function goHome() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+}
+
+function togglePassage() {
+  const box = document.getElementById('passageBox');
+  if (!currentList[idx] || !currentList[idx].passage_id) return;
+  box.classList.toggle('hidden');
+}
+
+function renderQuestion() {
+  const q = currentList[idx];
+  document.getElementById('quizTitle').textContent = currentTitle;
+  document.getElementById('quizCounter').textContent = `Câu ${idx + 1} / ${currentList.length}`;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / currentList.length) * 100}%`;
+
+  const lvClass = q.level === 'Mức 1' ? 'b-m1' : (q.level === 'Mức 2' ? 'b-m2' : 'b-m3');
+  document.getElementById('qMeta').innerHTML = `
+    <span class="badge ${lvClass}">${q.level}</span>
+    <span>Nguồn: <b>${q.source}</b></span>
+  `;
+  document.getElementById('qStem').textContent = q.stem;
+  const imgEl = document.getElementById('qImg');
+  if (q.image) { imgEl.src = q.image; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
+
+  const pBox = document.getElementById('passageBox');
+  const pBtn = document.getElementById('btnPassage');
+  if (q.passage_id && PASSAGES[q.passage_id]) {
+    const p = PASSAGES[q.passage_id];
+    pBox.innerHTML = `<h3>📖 ${p.title}</h3>${p.content}`;
+    pBox.classList.remove('hidden');
+    pBtn.classList.remove('hidden');
+  } else {
+    pBox.classList.add('hidden');
+    pBtn.classList.add('hidden');
+  }
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const isRevealed = !!revealed[idx];
+  const chosen = userAnswers[idx];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (isRevealed) {
+      if (i === q.answer) btn.classList.add('correct');
+      else if (chosen === i) btn.classList.add('wrong');
+    }
+    btn.onclick = () => selectOption(i);
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('btnReveal').classList.toggle('hidden', appMode === 'student' && isRevealed);
+  document.getElementById('btnNext').textContent =
+    idx === currentList.length - 1 ? (appMode === 'student' ? 'Nộp bài & Xem điểm ✓' : 'Kết thúc ✓') : 'Câu tiếp theo →';
+}
+
+function selectOption(i) {
+  if (appMode === 'student' && revealed[idx]) return;
+  userAnswers[idx] = i;
+  revealed[idx] = true;
+  renderQuestion();
+}
+
+function revealAnswer() {
+  revealed[idx] = !revealed[idx];
+  renderQuestion();
+}
+
+function prevQ() { if (idx > 0) { idx--; renderQuestion(); } }
+function nextQ() {
+  if (idx < currentList.length - 1) { idx++; renderQuestion(); }
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+  let correct = 0;
+  const wrongItems = [];
+  currentList.forEach((q, i) => {
+    if (userAnswers[i] === q.answer) correct++;
+    else if (appMode === 'student') wrongItems.push({ q, chosen: userAnswers[i], num: i + 1 });
+  });
+  document.getElementById('scoreBig').textContent =
+    appMode === 'student' ? `${correct} / ${currentList.length}` : `Đã chiếu ${currentList.length} câu`;
+  document.getElementById('scoreMsg').textContent =
+    appMode === 'student'
+      ? `Tỉ lệ chính xác: ${Math.round((correct / currentList.length) * 100)}%`
+      : `Hoàn thành phần chữa bài chủ đề: ${currentTitle}`;
+
+  const rev = document.getElementById('reviewList');
+  if (wrongItems.length === 0) {
+    rev.innerHTML = appMode === 'student' ? '<p style="text-align:center;color:var(--green);font-weight:700">Xuất sắc! Không có câu nào sai.</p>' : '';
+  } else {
+    rev.innerHTML = '<h3 style="color:var(--red)">Các câu cần xem lại:</h3>' + wrongItems.map(w => `
+      <div class="review-item">
+        <div><b>Câu ${w.num} (${w.q.source}):</b> ${w.q.stem}</div>
+        <div style="margin-top:6px;font-size:0.95rem">
+          Bạn chọn: <b style="color:var(--red)">${w.chosen !== undefined ? LETTERS[w.chosen] + '. ' + w.q.options[w.chosen] : 'Chưa chọn'}</b>
+          &nbsp;|&nbsp; Đáp án đúng: <b style="color:var(--green)">${LETTERS[w.q.answer]}. ${w.q.options[w.q.answer]}</b>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') nextQ();
+  else if (e.key === 'ArrowLeft') prevQ();
+  else if (e.key === ' ') { e.preventDefault(); revealAnswer(); }
+  else if (e.key.toLowerCase() === 'p') togglePassage();
+  else if (e.key.toLowerCase() === 'f') toggleFullScreen();
+});
+
+setMode('tv');
+renderTopics();
+</script>
+</body>
+</html>

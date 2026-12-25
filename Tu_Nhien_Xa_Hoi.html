@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Cuối HK1 Lớp 3 – Tự nhiên và Xã hội</title>
+<style>
+  :root {
+    --bg: #001d2e;
+    --card: #062a3f;
+    --card-hover: #0a3854;
+    --text: #eceff4;
+    --muted: #9bb4c7;
+    --accent: #00cece;
+    --gold: #d4af37;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: #124361;
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --gold: #b45309;
+    --green: #16a34a;
+    --red: #dc2626;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 24px;
+    background: rgba(0,0,0,0.22); border-bottom: 1px solid var(--border);
+  }
+  body.light header { background: #ffffff; }
+  .brand { font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+  .brand span { color: var(--accent); }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.95rem;
+    font-weight: 600; transition: all 0.15s;
+  }
+  button:hover { background: var(--card-hover); border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #001d2e; border-color: var(--accent); }
+  button.gold { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+
+  .mode-bar {
+    display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap;
+    background: var(--card); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .mode-btn { flex: 1; min-width: 220px; padding: 12px 16px; text-align: left; }
+  .mode-btn.active { border: 2px solid var(--accent); background: rgba(0,206,206,0.12); }
+  .mode-btn .m-title { font-size: 1.05rem; color: var(--accent); margin-bottom: 4px; }
+  .mode-btn .m-desc { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 7px 14px; border-radius: 20px; font-size: 0.9rem; }
+  .pill.active { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .topic-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .topic-title { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+  .topic-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--muted); }
+  .badge { padding: 3px 9px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+  .b-m1 { background: rgba(34,197,94,0.18); color: var(--green); }
+  .b-m2 { background: rgba(212,175,55,0.2); color: var(--gold); }
+  .b-m3 { background: rgba(239,68,68,0.2); color: var(--red); }
+
+  .hidden { display: none !important; }
+  .quiz-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .progress-wrap { width: 100%; height: 8px; background: var(--card); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+  .passage-box {
+    background: rgba(0,206,206,0.08); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 18px; max-height: 300px; overflow-y: auto;
+    line-height: 1.65; font-size: 1.05rem; white-space: pre-line;
+  }
+  .passage-box h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2rem; }
+
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .q-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+  .q-stem { font-size: 1.45rem; line-height: 1.5; font-weight: 600; margin-bottom: 20px; white-space: pre-line; }
+  body.tv-mode .q-stem { font-size: 1.9rem; }
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 750px) { .options-grid { grid-template-columns: 1fr; } .q-stem { font-size: 1.2rem; } }
+  .opt-btn {
+    text-align: left; padding: 15px 18px; border-radius: 12px; font-size: 1.12rem;
+    display: flex; align-items: center; gap: 14px; border: 2px solid var(--border);
+    background: rgba(255,255,255,0.03); line-height: 1.4;
+  }
+  body.tv-mode .opt-btn { font-size: 1.42rem; padding: 18px 22px; }
+  .opt-letter {
+    min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 800; background: var(--border); color: var(--text);
+  }
+  .opt-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.18); }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.18); }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+  .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .kbd-hint { font-size: 0.85rem; color: var(--muted); }
+  .result-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; }
+  .score-big { font-size: 3.5rem; font-weight: 800; color: var(--gold); margin: 12px 0; }
+  .review-list { text-align: left; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .review-item { padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.15); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Ôn tập Lớp 3 – Tự nhiên và Xã hội <span>| Cuối Học kì 1 (KNTT)</span></div>
+  <div class="header-actions">
+    <a href="index.html" style="text-decoration:none"><button type="button">🏠 Trang chủ</button></a>
+    <button id="btnTheme" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
+    <button onclick="toggleFullScreen()">⛶ Toàn màn hình (F)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="homeView">
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeTV" onclick="setMode('tv')">
+        <div class="m-title">📺 Chế độ Chiếu Tivi (Giáo viên)</div>
+        <div class="m-desc">Chữ lớn, bấm Space hiện đáp án, bấm P mở/đóng bài đọc, mũi tên ← → chuyển câu.</div>
+      </button>
+      <button class="mode-btn" id="modeStudent" onclick="setMode('student')">
+        <div class="m-title">🎓 Chế độ Tự luyện (Học sinh)</div>
+        <div class="m-desc">100% câu tự luận đã chuyển thành trắc nghiệm A/B/C/D, chấm điểm & xem lại câu sai.</div>
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <span style="font-weight:700;color:var(--muted)">Lọc mức độ:</span>
+      <button class="pill active" onclick="setLevelFilter('ALL', this)">Tất cả (120 câu)</button>
+      <button class="pill" onclick="setLevelFilter('Mức 1', this)">Mức 1 - Nhận biết</button>
+      <button class="pill" onclick="setLevelFilter('Mức 2', this)">Mức 2 - Kết nối</button>
+      <button class="pill" onclick="setLevelFilter('Mức 3', this)">Mức 3 - Vận dụng</button>
+      <button class="pill gold" onclick="startRandomQuiz(15)">🎲 Đề ngẫu nhiên (15 câu)</button>
+    </div>
+
+    <div class="topic-grid" id="topicGrid"></div>
+  </div>
+
+  <div id="quizView" class="hidden">
+    <div class="quiz-topbar">
+      <button onclick="goHome()">← Chọn chủ đề khác</button>
+      <div id="quizTitle" style="font-weight:700;color:var(--gold)"></div>
+      <div id="quizCounter" style="font-weight:700;color:var(--accent)"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="passageBox" class="passage-box hidden"></div>
+
+    <div class="q-card">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-stem" id="qStem"></div>
+      <img id="qImg" style="display:none;max-width:100%;max-height:260px;margin:0 auto 20px;background:#fff;padding:10px;border-radius:10px" alt="Hình minh họa">
+      <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevQ()">← Câu trước</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btnPassage" class="hidden" onclick="togglePassage()">📖 Xem / Ẩn bài đọc (P)</button>
+        <button class="gold" id="btnReveal" onclick="revealAnswer()">👁️ Hiện đáp án (Space)</button>
+        <button class="primary" id="btnNext" onclick="nextQ()">Câu tiếp theo →</button>
+      </div>
+    </div>
+    <div class="kbd-hint" style="margin-top:12px;text-align:center">
+      Phím tắt chiếu Tivi: <b>← / →</b> chuyển câu • <b>Space</b> hiện đáp án • <b>P</b> mở bài đọc • <b>F</b> toàn màn hình
+    </div>
+  </div>
+
+  <div id="resultView" class="hidden">
+    <div class="result-box">
+      <h2>🎉 Hoàn thành bài ôn tập!</h2>
+      <div class="score-big" id="scoreBig">0 / 0</div>
+      <p id="scoreMsg" style="color:var(--muted);margin-bottom:20px"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="primary" onclick="restartCurrent()">🔄 Làm lại bộ này</button>
+        <button onclick="goHome()">🏠 Về trang chủ</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {};
+const QUESTIONS = [{"id": "TN_001", "source": "Đề 01 - Câu 1", "topic": "1. Chủ đề Gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Những người thân thuộc bên phía bố được gọi là:", "options": ["Họ nội", "Họ ngoại", "Hàng xóm", "Đồng nghiệp"], "answer": 0}, {"id": "TN_002", "source": "Đề 02 - Câu 1", "topic": "1. Chủ đề Gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Những người thân thuộc bên phía mẹ được gọi là:", "options": ["Họ ngoại", "Họ nội", "Bạn bè", "Láng giềng"], "answer": 0}, {"id": "TN_003", "source": "Đề 03 - Câu 1", "topic": "1. Chủ đề Gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Em gái của mẹ được gọi là gì (theo cách gọi phổ biến ở miền Bắc)?", "options": ["Dì", "Cô", "Bác gái", "Thím"], "answer": 0}, {"id": "TN_004", "source": "Đề 04 - Câu 1", "topic": "1. Chủ đề Gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Em trai của bố được gọi là gì?", "options": ["Chú", "Cậu", "Dượng", "Bác trai"], "answer": 0}, {"id": "TN_005", "source": "Đề 05 - Câu 1", "topic": "1. Chủ đề Gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Chất nào dưới đây dễ gây cháy nổ nếu đặt gần nguồn lửa?", "options": ["Xăng, dầu, bình ga", "Nước lọc đóng chai", "Cát và sỏi đá", "Gạch ngói xây dựng"], "answer": 0}, {"id": "TN_006", "source": "Đề 06 - Câu 1", "topic": "1. Chủ đề Gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Số điện thoại khẩn cấp gọi lực lượng Cảnh sát Phòng cháy chữa cháy và Cứu nạn cứu hộ là:", "options": ["114", "113", "115", "111"], "answer": 0}, {"id": "TN_007", "source": "Đề 07 - Câu 1", "topic": "1. Chủ đề Gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Số điện thoại khẩn cấp gọi cấp cứu y tế là:", "options": ["115", "114", "113", "112"], "answer": 0}, {"id": "TN_008", "source": "Đề 08 - Câu 1", "topic": "1. Chủ đề Gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Để giữ vệ sinh xung quanh nhà, rác thải sinh hoạt cần được bỏ vào đâu?", "options": ["Thùng rác có nắp đậy kín", "Dưới cống thoát nước", "Ngoài bãi đất trống", "Bên bờ ao gần nhà"], "answer": 0}, {"id": "TN_009", "source": "Đề 09 - Câu 1", "topic": "1. Chủ đề Gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Ngày Gia đình Việt Nam hằng năm là ngày nào?", "options": ["Ngày 28 tháng 6", "Ngày 20 tháng 11", "Ngày 1 tháng 6", "Ngày 8 tháng 3"], "answer": 0}, {"id": "TN_010", "source": "Đề 10 - Câu 1", "topic": "2. Chủ đề Trường học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Hoạt động nào dưới đây là hoạt động kết nối giữa nhà trường với cộng đồng?", "options": ["Quyên góp sách vở ủng hộ học sinh vùng khó khăn", "Chép bài của bạn trong giờ kiểm tra", "Chạy nhảy đùa nghịch trên hành lang", "Vẽ bậy lên tường lớp học"], "answer": 0}, {"id": "TN_011", "source": "Đề 11 - Câu 1", "topic": "2. Chủ đề Trường học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Phòng truyền thống của nhà trường thường trưng bày những gì?", "options": ["Bằng khen, cúp, hình ảnh thành tích của thầy và trò", "Dụng cụ lao động và cuốc xẻng", "Sách giáo khoa của học sinh các lớp", "Đồ dùng nhà bếp bán trú"], "answer": 0}, {"id": "TN_012", "source": "Đề 12 - Câu 1", "topic": "2. Chủ đề Trường học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Ngày Nhà giáo Việt Nam hằng năm là ngày nào?", "options": ["Ngày 20 tháng 11", "Ngày 2 tháng 9", "Ngày 26 tháng 3", "Ngày 19 tháng 5"], "answer": 0}, {"id": "TN_013", "source": "Đề 01 - Câu 2", "topic": "2. Chủ đề Trường học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khu vực nào ở trường dễ xảy ra trơn trượt nếu sàn bị ướt nước?", "options": ["Nhà vệ sinh và hành lang", "Thư viện trường", "Phòng tin học", "Vườn thực vật"], "answer": 0}, {"id": "TN_014", "source": "Đề 02 - Câu 2", "topic": "2. Chủ đề Trường học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Để giữ vệ sinh lớp học, học sinh cần làm gì hằng ngày?", "options": ["Quét lớp, lau bảng và đổ rác đúng nơi quy định", "Giấu giấy vụn vào ngăn bàn", "Đổ nước thừa ra sàn lớp", "Bẻ cành cây trong bồn hoa"], "answer": 0}, {"id": "TN_015", "source": "Đề 03 - Câu 2", "topic": "2. Chủ đề Trường học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi tham gia vệ sinh sân trường, em nên sử dụng đồ bảo hộ nào?", "options": ["Khẩu trang và găng tay", "Kính bơi và phao bơi", "Mũ bảo hiểm xe máy", "Áo mưa dày"], "answer": 0}, {"id": "TN_016", "source": "Đề 04 - Câu 2", "topic": "2. Chủ đề Trường học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Thái độ đúng đắn khi tham quan phòng truyền thống của nhà trường là:", "options": ["Nghiêm túc, trật tự và trân trọng hiện vật", "Chạy nhảy, sờ tay vào mọi hiện vật", "Nói chuyện ồn ào, cười đùa", "Ăn uống ngay trong phòng trưng bày"], "answer": 0}, {"id": "TN_017", "source": "Đề 05 - Câu 2", "topic": "2. Chủ đề Trường học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Ai là người trực tiếp giảng dạy và dìu dắt học sinh ở lớp học?", "options": ["Thầy giáo, cô giáo", "Bác bảo vệ", "Cô nhân viên y tế", "Bác lao công"], "answer": 0}, {"id": "TN_018", "source": "Đề 06 - Câu 2", "topic": "2. Chủ đề Trường học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Biểu hiện của việc giữ an toàn khi vui chơi ở sân trường là:", "options": ["Chơi các trò chơi lành mạnh, không xô đẩy nhau", "Trèo lên cây cao hoặc lan can cầu thang", "Ném đá và sỏi về phía các bạn", "Chạy đuổi nhau gần khu vực bãi đỗ xe"], "answer": 0}, {"id": "TN_019", "source": "Đề 07 - Câu 2", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Hoạt động nào dưới đây thuộc hoạt động sản xuất nông nghiệp?", "options": ["Trồng lúa, trồng rau màu và chăn nuôi gia súc", "Dệt vải trong nhà máy hiện đại", "Lắp ráp ô tô và xe máy", "Sản xuất xi măng và thép"], "answer": 0}, {"id": "TN_020", "source": "Đề 08 - Câu 2", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Nghề làm gốm, đan lát mây tre, thêu ren truyền thống thuộc nhóm hoạt động sản xuất nào?", "options": ["Sản xuất thủ công", "Sản xuất công nghiệp nặng", "Khai thác khoáng sản", "Đánh bắt hải sản xa bờ"], "answer": 0}, {"id": "TN_021", "source": "Đề 09 - Câu 2", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Hoạt động sản xuất nào sử dụng nhiều máy móc, dây chuyền hiện đại để tạo ra khối lượng hàng hóa lớn?", "options": ["Sản xuất công nghiệp", "Sản xuất thủ công truyền thống", "Trồng trọt nhỏ lẻ tại vườn nhà", "Chăn nuôi gia cầm hộ gia đình"], "answer": 0}, {"id": "TN_022", "source": "Đề 10 - Câu 2", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Địa danh nào dưới đây là di tích lịch sử – văn hóa nổi tiếng ở Hà Nội?", "options": ["Văn Miếu – Quốc Tử Giám", "Vịnh Hạ Long", "Động Phong Nha", "Đỉnh Fansipan"], "answer": 0}, {"id": "TN_023", "source": "Đề 11 - Câu 2", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Vịnh Hạ Long (Quảng Ninh) là loại hình di sản nào?", "options": ["Cảnh quan thiên nhiên (Di sản thiên nhiên thế giới)", "Khu công nghiệp chế xuất", "Chợ đầu mối nông sản", "Công trình thủy điện"], "answer": 0}, {"id": "TN_024", "source": "Đề 12 - Câu 2", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Sản phẩm nào dưới đây là sản phẩm của hoạt động trồng trọt?", "options": ["Hạt thóc, ngô, khoai, rau xanh", "Thịt lợn, trứng gà, sữa bò", "Bàn ghế gỗ, bát sứ", "Quần áo may sẵn, giày da"], "answer": 0}, {"id": "TN_025", "source": "Đề 01 - Câu 3", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Hoạt động đánh bắt và nuôi trồng tôm, cá thuộc ngành sản xuất nào?", "options": ["Thủy sản (Nông – lâm – ngư nghiệp)", "Công nghiệp cơ khí", "Thủ công mỹ nghệ", "Xây dựng cầu đường"], "answer": 0}, {"id": "TN_026", "source": "Đề 02 - Câu 3", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi đi tham quan di tích lịch sử – văn hóa, khách tham quan cần tuân thủ quy định nào?", "options": ["Giữ gìn vệ sinh, không viết vẽ lên di tích", "Tự ý chạm vào cổ vật quý hiếm", "Hái hoa bẻ cành trong khuôn viên di tích", "Vứt vỏ chai nhựa xuống hồ nước"], "answer": 0}, {"id": "TN_027", "source": "Đề 03 - Câu 3", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Người làm nghề thủ công tạo ra sản phẩm chủ yếu nhờ yếu tố nào?", "options": ["Đôi bàn tay khéo léo và dụng cụ đơn giản", "Dây chuyền rô-bốt tự động hoàn toàn", "Máy bay phun thuốc trừ sâu", "Tàu đánh cá công suất lớn"], "answer": 0}, {"id": "TN_028", "source": "Đề 04 - Câu 3", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Cây có hoa thường gồm những bộ phận chính nào?", "options": ["Rễ, thân, lá, hoa, quả và hạt", "Đầu, mình và cơ quan di chuyển", "Mang, vây và đuôi", "Cánh, mỏ và chân"], "answer": 0}, {"id": "TN_029", "source": "Đề 05 - Câu 3", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào của cây thường mọc dưới đất, giúp hút nước và muối khoáng?", "options": ["Rễ cây", "Lá cây", "Hoa", "Quả"], "answer": 0}, {"id": "TN_030", "source": "Đề 06 - Câu 3", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào của cây có chức năng chính là quang hợp, thoát hơi nước và hô hấp?", "options": ["Lá cây", "Rễ cây", "Hạt", "Vỏ thân"], "answer": 0}, {"id": "TN_031", "source": "Đề 07 - Câu 3", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào vận chuyển nước và muối khoáng từ rễ lên lá?", "options": ["Thân cây", "Hoa", "Quả", "Hạt"], "answer": 0}, {"id": "TN_032", "source": "Đề 08 - Câu 3", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào của cây thực hiện chức năng sinh sản, tạo thành quả và hạt?", "options": ["Hoa", "Rễ", "Lá", "Cành"], "answer": 0}, {"id": "TN_033", "source": "Đề 09 - Câu 3", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Cây nào dưới đây có thân leo?", "options": ["Cây mướp, cây trầu không", "Cây bàng, cây phượng", "Cây lúa, cây ngô", "Cây dừa, cây cau"], "answer": 0}, {"id": "TN_034", "source": "Đề 10 - Câu 3", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Cây nào dưới đây có rễ cọc?", "options": ["Cây bưởi, cây cải", "Cây lúa, cây ngô", "Cây hành, cây tỏi", "Cây tre, cây mía"], "answer": 0}, {"id": "TN_035", "source": "Đề 11 - Câu 3", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Cây nào dưới đây có rễ chùm?", "options": ["Cây lúa, cây hành", "Cây xoài, cây mít", "Cây đậu, cây cam", "Cây bàng, cây nhãn"], "answer": 0}, {"id": "TN_036", "source": "Đề 12 - Câu 3", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào nằm bên trong quả và có thể nảy mầm thành cây con?", "options": ["Hạt", "Rễ", "Lá", "Cành"], "answer": 0}, {"id": "TN_037", "source": "Đề 01 - Câu 4", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Việc làm nào thể hiện tình cảm yêu thương, gắn bó với họ hàng?", "options": ["Thăm hỏi, chúc sức khỏe ông bà, cô dì chú bác dịp lễ Tết", "Chỉ quan tâm đến gia đình mình, không chào hỏi họ hàng", "Tranh giành đồ chơi với anh chị em họ", "Quên ngày giỗ tổ tiên của gia đình"], "answer": 0}, {"id": "TN_038", "source": "Đề 02 - Câu 4", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao chúng ta cần tìm hiểu và ghi nhớ các ngày kỉ niệm của gia đình?", "options": ["Để thể hiện lòng biết ơn, trân trọng và gắn kết các thành viên", "Để được nghỉ học ở nhà xem tivi", "Để đòi bố mẹ mua thật nhiều quà", "Để khoe khoang với các bạn cùng lớp"], "answer": 0}, {"id": "TN_039", "source": "Đề 03 - Câu 4", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi phát hiện có mùi khét hoặc khói bốc ra từ ổ cắm điện trong nhà, em cần làm gì đầu tiên?", "options": ["Báo ngay cho người lớn biết và ngắt cầu dao điện nếu an toàn", "Lấy nước lạnh tạt thẳng vào ổ cắm điện đang cháy", "Trốn vào trong tủ quần áo hoặc gầm giường", "Tự ý dùng tay không kéo dây điện ra"], "answer": 0}, {"id": "TN_040", "source": "Đề 04 - Câu 4", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu không may bị kẹt trong phòng có nhiều khói do hỏa hoạn, em nên di chuyển như thế nào?", "options": ["Dùng khăn ướt che mũi miệng, cúi thấp người men theo tường ra lối thoát hiểm", "Đứng thẳng người chạy thật nhanh qua đám khói dày", "Đi thang máy để xuống tầng trệt thật nhanh", "Mở toang tất cả các cửa sổ để khói bay vào thêm"], "answer": 0}, {"id": "TN_041", "source": "Đề 05 - Câu 4", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hành động nào sau đây có nguy cơ cao gây ra hỏa hoạn ở nhà?", "options": ["Nghịch bật lửa, diêm hoặc đốt giấy gần rèm cửa, bình ga", "Tắt bếp ga và khóa van bình ga sau khi nấu ăn", "Rút phích cắm bàn là sau khi sử dụng xong", "Để các chất dễ cháy cách xa nguồn nhiệt"], "answer": 0}, {"id": "TN_042", "source": "Đề 06 - Câu 4", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao không nên dùng nước để dập tắt đám cháy do xăng dầu hoặc thiết bị điện đang có điện?", "options": ["Vì nước dẫn điện gây điện giật và làm xăng dầu loang rộng cháy to hơn", "Vì nước làm hỏng màu sơn của tường nhà", "Vì nước bốc hơi quá chậm nên không đủ mát", "Vì nước làm tắt ngọn lửa quá nhanh gây khói"], "answer": 0}, {"id": "TN_043", "source": "Đề 07 - Câu 4", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Việc giữ vệ sinh xung quanh nhà sạch sẽ mang lại lợi ích gì?", "options": ["Ngăn ngừa muỗi, ruồi, chuột sinh sôi, phòng tránh dịch bệnh", "Làm tốn thêm nhiều thời gian nghỉ ngơi", "Khiến cây cối xung quanh không phát triển được", "Làm sân nhà trở nên trơn trượt hơn"], "answer": 0}, {"id": "TN_044", "source": "Đề 08 - Câu 4", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong sơ đồ gia đình và họ hàng, con của cô hoặc chú được em gọi là gì?", "options": ["Anh họ, chị họ hoặc em họ", "Cháu nội hoặc cháu ngoại", "Cậu hoặc dì", "Bác trai hoặc bác gái"], "answer": 0}, {"id": "TN_045", "source": "Đề 09 - Câu 4", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi đun nấu trong bếp, người lớn cần chú ý điều gì để phòng cháy?", "options": ["Không rời khỏi bếp khi đang đun nấu trên lửa", "Chất nhiều giấy báo và túi ni-lông ngay cạnh bếp lửa", "Để trẻ nhỏ tự ý bật bếp ga nấu ăn", "Đặt bình cồn sát bên cạnh bếp đang cháy"], "answer": 0}, {"id": "TN_046", "source": "Đề 10 - Câu 4", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Cách xử lí rác thải nào giúp bảo vệ môi trường xung quanh nhà?", "options": ["Phân loại rác hữu cơ và rác tái chế, bỏ đúng nơi thu gom", "Đốt rác thải nhựa ngay trước cửa nhà", "Vứt xác động vật chết xuống kênh mương", "Chôn túi ni-lông trong vườn trồng rau"], "answer": 0}, {"id": "TN_047", "source": "Đề 11 - Câu 4", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi gọi điện báo cháy tới số 114, em cần cung cấp thông tin gì quan trọng nhất?", "options": ["Địa chỉ chính xác nơi xảy ra cháy và tình hình đám cháy", "Tên các bạn thân ở lớp học của em", "Sở thích ăn uống hằng ngày của gia đình", "Số điện thoại của các cửa hàng gần nhà"], "answer": 0}, {"id": "TN_048", "source": "Đề 12 - Câu 4", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu quần áo trên người bị bén lửa, em cần thực hiện động tác nào?", "options": ["Dừng lại, nằm xuống sàn và lăn qua lăn lại để dập lửa", "Chạy thật nhanh ra ngoài gió để lửa tự tắt", "Dùng tay không phủi mạnh vào chỗ đang cháy", "Đứng yên tại chỗ và la hét lớn"], "answer": 0}, {"id": "TN_049", "source": "Đề 01 - Câu 5", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Em có thể làm việc gì phù hợp với lứa tuổi để giữ vệ sinh xung quanh nhà?", "options": ["Quét sân, nhổ cỏ dại, khơi thông rãnh nước nhỏ", "Trèo lên mái nhà sửa lại ngói vỡ", "Pha hóa chất diệt côn trùng liều mạnh", "Dùng dao sắc phát quang bụi rậm lớn"], "answer": 0}, {"id": "TN_050", "source": "Đề 02 - Câu 5", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Ngày giỗ tổ tiên trong gia đình có ý nghĩa gì?", "options": ["Tưởng nhớ, biết ơn công lao của ông bà tổ tiên đã khuất", "Là dịp để mọi người đi du lịch xa nhà", "Là ngày tổng kết năm học của học sinh", "Là ngày hội thể thao của khu phố"], "answer": 0}, {"id": "TN_051", "source": "Đề 03 - Câu 5", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Đồ dùng nào trong nhà cần được kiểm tra định kì để tránh rò rỉ gây cháy nổ?", "options": ["Dây dẫn điện, ổ cắm và ống dẫn bình ga", "Bàn ghế gỗ và tủ quần áo", "Sách vở và đồ chơi trẻ em", "Chăn màn và gối đệm"], "answer": 0}, {"id": "TN_052", "source": "Đề 04 - Câu 5", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Họ hàng bên nội và họ hàng bên ngoại có mối quan hệ như thế nào với em?", "options": ["Đều là những người thân ruột thịt, cần được yêu quý và kính trọng như nhau", "Họ nội thân thiết hơn họ ngoại", "Họ ngoại quan trọng hơn họ nội", "Chỉ cần quan tâm đến những người sống cùng nhà"], "answer": 0}, {"id": "TN_053", "source": "Đề 05 - Câu 5", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Việc khơi thông cống rãnh xung quanh nhà có tác dụng gì?", "options": ["Giúp nước thoát nhanh, không ứ đọng làm nơi muỗi đẻ trứng", "Giúp nước mưa chảy ngược vào trong sân", "Làm tăng độ ẩm trong phòng ngủ", "Giúp cá từ ngoài sông bơi vào sân nhà"], "answer": 0}, {"id": "TN_054", "source": "Đề 06 - Câu 5", "topic": "1. Chủ đề Gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi thấy bạn nhỏ hàng xóm đang chơi đùa với hộp diêm gần đống rơm khô, em nên làm gì?", "options": ["Khuyên ngăn bạn dừng lại ngay và báo cho người lớn cất hộp diêm đi", "Đứng xem bạn đốt thử xem lửa cháy to không", "Chạy về nhà đóng cửa lại không quan tâm", "Lấy thêm giấy khô đưa cho bạn đốt"], "answer": 0}, {"id": "TN_055", "source": "Đề 07 - Câu 5", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hoạt động 'Kế hoạch nhỏ' (thu gom giấy vụn, vỏ lon) ở trường tiểu học có ý nghĩa gì?", "options": ["Bảo vệ môi trường và gây quỹ giúp đỡ bạn nghèo vượt khó", "Làm sân trường có thêm nhiều rác thải", "Giúp học sinh không phải học các môn chính", "Thay thế hoàn toàn tiền mua sách giáo khoa"], "answer": 0}, {"id": "TN_056", "source": "Đề 08 - Câu 5", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Để giữ an toàn khi lên xuống cầu thang ở trường, học sinh cần thực hiện quy tắc nào?", "options": ["Đi bên phải, bước từng bậc, không xô đẩy hay trượt trên tay vịn", "Chạy nhảy hai bậc một lần để xuống sân nhanh", "Ngồi trượt trên lan can cầu thang", "Đứng tụ tập đùa nghịch ngay giữa lối đi cầu thang"], "answer": 0}, {"id": "TN_057", "source": "Đề 09 - Câu 5", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi phát hiện một bạn trong lớp bị ngã trầy xước chân ở sân trường, em nên làm gì?", "options": ["Đỡ bạn dậy, dìu bạn vào phòng y tế trường và báo cho thầy cô giáo", "Cười trêu bạn vì đi đứng không cẩn thận", "Tự ý lấy lá cây bên đường đắp vào vết thương của bạn", "Bỏ đi chơi tiếp coi như không nhìn thấy"], "answer": 0}, {"id": "TN_058", "source": "Đề 10 - Câu 5", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Việc tìm hiểu truyền thống nhà trường giúp học sinh hình thành tình cảm gì?", "options": ["Tự hào, yêu mến mái trường và cố gắng học tập tốt để nối tiếp truyền thống", "Chủ quan vì trường đã có sẵn nhiều thành tích", "So sánh chê bai các trường học khác", "Chỉ thích tham gia vui chơi mà không cần học"], "answer": 0}, {"id": "TN_059", "source": "Đề 11 - Câu 5", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hành động nào sau đây giúp giữ gìn vệ sinh khu vực nhà vệ sinh ở trường?", "options": ["Xả nước sạch sau khi đi vệ sinh và rửa tay bằng xà phòng", "Vứt giấy vệ sinh bừa bãi ra sàn nhà", "Mở vòi nước chảy liên tục không khóa lại", "Viết vẽ bậy lên cửa buồng vệ sinh"], "answer": 0}, {"id": "TN_060", "source": "Đề 12 - Câu 5", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong buổi lao động vệ sinh sân trường, bạn Nam nhặt được một mảnh thủy tinh vỡ. Nam nên xử lí thế nào?", "options": ["Dùng chổi và hót rác quét gọn, gói kĩ bỏ vào thùng rác an toàn", "Dùng tay không nhặt lên rồi ném vào bồn hoa", "Đá mảnh thủy tinh vào góc tường cho khuất mắt", "Cầm mảnh thủy tinh chạy đi dọa các bạn nữ"], "answer": 0}, {"id": "TN_061", "source": "Đề 01 - Câu 6", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao học sinh không nên tự ý mở tủ điện hoặc chạm vào các thiết bị điện ở lớp học?", "options": ["Vì có nguy cơ bị điện giật rất nguy hiểm đến tính mạng", "Vì sợ làm bẩn tay trước giờ ăn trưa", "Vì thiết bị điện ở lớp không bao giờ hoạt động", "Vì sợ làm hỏng phấn viết bảng"], "answer": 0}, {"id": "TN_062", "source": "Đề 02 - Câu 6", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hoạt động nào thể hiện sự kết nối tích cực giữa nhà trường và địa phương?", "options": ["Học sinh chăm sóc nghĩa trang liệt sĩ và vệ sinh đường làng ngõ xóm", "Học sinh trốn tiết ra quán trò chơi điện tử gần trường", "Học sinh xả rác ra cổng trường sau giờ tan học", "Học sinh đi xe đạp dàn hàng ngang trên đường quốc lộ"], "answer": 0}, {"id": "TN_063", "source": "Đề 03 - Câu 6", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi sử dụng các dụng cụ lao động như chổi, xẻng nhỏ ở trường, em cần lưu ý điều gì?", "options": ["Sử dụng cẩn thận, không vung vẩy gây va chạm vào bạn xung quanh", "Dùng cán chổi đấu kiếm đùa nghịch với bạn", "Vứt dụng cụ bừa bãi ngoài sân sau khi làm xong", "Tranh giành dụng cụ mới với các nhóm khác"], "answer": 0}, {"id": "TN_064", "source": "Đề 04 - Câu 6", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu thấy cổng trường có nhiều người lạ tụ tập bán quà vặt không rõ nguồn gốc, em nên làm gì?", "options": ["Không mua quà vặt không rõ nguồn gốc và báo cho thầy cô hoặc bác bảo vệ", "Rủ các bạn ra mua thật nhiều về lớp ăn", "Tự ý ra đuổi những người bán hàng đi", "Xin đồ ăn miễn phí từ người lạ"], "answer": 0}, {"id": "TN_065", "source": "Đề 05 - Câu 6", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Em có thể làm gì để góp phần làm đẹp cảnh quan trường học?", "options": ["Chăm sóc bồn hoa, tưới cây xanh và không ngắt lá bẻ cành", "Hái hoa trong vườn trường mang về nhà cắm", "Giẫm lên thảm cỏ mới trồng ở sân trường", "Dán nhãn vở lên thân cây bàng"], "answer": 0}, {"id": "TN_066", "source": "Đề 06 - Câu 6", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi tham gia giao lưu với các chú bộ đội nhân dịp ngày 22/12 tại trường, học sinh nên thể hiện thái độ nào?", "options": ["Lễ phép, chăm chú lắng nghe và tích cực đặt câu hỏi tìm hiểu", "Nói chuyện riêng và làm việc khác trong suốt buổi lễ", "Bỏ ra ngoài sân chơi khi các chú đang kể chuyện", "Cười đùa mất trật tự khi chào cờ"], "answer": 0}, {"id": "TN_067", "source": "Đề 07 - Câu 6", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Việc lập phiếu khảo sát về vệ sinh, an toàn trường học giúp ích gì cho học sinh?", "options": ["Nhận biết được những nơi chưa sạch, chưa an toàn để đề xuất cách khắc phục", "Giúp học sinh được nghỉ học các tiết buổi chiều", "Để chấm điểm thi đua cho các thầy cô giáo", "Để trang trí góc học tập ở nhà"], "answer": 0}, {"id": "TN_068", "source": "Đề 08 - Câu 6", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi trời mưa to có sấm sét, học sinh đang ở trường cần làm gì để đảm bảo an toàn?", "options": ["Ở yên trong phòng học kiên cố, đóng cửa sổ, không trú dưới gốc cây to", "Chạy ra giữa sân trường tắm mưa cùng các bạn", "Đứng trú mưa ngay dưới gốc cây phượng lớn", "Chạm tay vào các cột sắt ngoài hành lang"], "answer": 0}, {"id": "TN_069", "source": "Đề 09 - Câu 6", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Để giữ gìn bàn ghế trong lớp học luôn sạch đẹp, em cần tránh hành động nào?", "options": ["Khắc chữ, vẽ bậy lên mặt bàn hoặc đứng giẫm lên ghế", "Lau sạch mặt bàn trước và sau buổi học", "Xếp bàn ghế ngay ngắn trước khi ra về", "Báo cho giáo viên biết khi thấy bàn ghế bị lung lay"], "answer": 0}, {"id": "TN_070", "source": "Đề 10 - Câu 6", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hoạt động văn nghệ chào mừng ngày 20/11 tại trường nhằm mục đích chính là gì?", "options": ["Tri ân, bày tỏ lòng biết ơn đối với các thầy cô giáo", "Thi xem lớp nào có trang phục đắt tiền nhất", "Thay thế cho kì kiểm tra cuối học kì 1", "Quảng cáo cho các trung tâm giải trí"], "answer": 0}, {"id": "TN_071", "source": "Đề 11 - Câu 6", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi thấy vòi nước ở khu rửa tay của trường bị rò rỉ chảy nước liên tục, em nên làm gì?", "options": ["Khóa chặt vòi nước lại hoặc báo cho bác bảo vệ, thầy cô sửa chữa", "Lấy nước té đùa nghịch cùng các bạn", "Lờ đi vì đó không phải nước nhà mình", "Dùng giấy nhét vào miệng vòi nước"], "answer": 0}, {"id": "TN_072", "source": "Đề 12 - Câu 6", "topic": "2. Chủ đề Trường học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Ý nghĩa của việc giữ gìn sách giáo khoa sạch đẹp để tặng lại các em lớp sau là:", "options": ["Tiết kiệm, bảo vệ môi trường và thể hiện tinh thần sẻ chia", "Để không phải mang sách đi học hằng ngày", "Để được cộng thêm điểm kiểm tra cuối kì", "Vì sách giáo khoa không thể viết bằng bút chì"], "answer": 0}, {"id": "TN_073", "source": "Đề 01 - Câu 7", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hoạt động sản xuất nông nghiệp đóng vai trò quan trọng như thế nào đối với đời sống con người?", "options": ["Cung cấp lương thực, thực phẩm thiết yếu như gạo, rau, thịt, cá", "Sản xuất ra các linh kiện điện tử và máy tính", "Cung cấp xăng dầu và than đá cho các nhà máy", "Xây dựng các tòa nhà chọc trời ở thành phố"], "answer": 0}, {"id": "TN_074", "source": "Đề 02 - Câu 7", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Điểm khác biệt cơ bản giữa sản xuất thủ công và sản xuất công nghiệp là gì?", "options": ["Sản xuất thủ công chủ yếu dùng tay và công cụ thô sơ; công nghiệp dùng máy móc hiện đại", "Sản xuất thủ công tạo ra số lượng hàng hóa nhiều gấp trăm lần công nghiệp", "Sản xuất công nghiệp chỉ làm ra các sản phẩm từ tre và đất sét", "Sản xuất thủ công cần hàng nghìn công nhân vận hành dây chuyền tự động"], "answer": 0}, {"id": "TN_075", "source": "Đề 03 - Câu 7", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Việc bảo tồn và phát triển các làng nghề thủ công truyền thống mang lại lợi ích gì?", "options": ["Giữ gìn bản sắc văn hóa dân tộc và tạo việc làm, thu nhập cho người dân", "Làm giảm diện tích đất trồng lúa của cả nước", "Khiến các nhà máy công nghiệp phải ngừng hoạt động", "Chỉ phục vụ cho khách du lịch nước ngoài"], "answer": 0}, {"id": "TN_076", "source": "Đề 04 - Câu 7", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Di tích lịch sử – văn hóa có giá trị như thế nào đối với thế hệ trẻ?", "options": ["Giúp thế hệ trẻ hiểu về lịch sử, truyền thống đấu tranh và văn hóa của cha ông", "Chỉ là nơi để chụp ảnh đăng lên mạng xã hội", "Là nơi vui chơi giải trí có nhiều trò chơi cảm giác mạnh", "Là khu vực khai thác đá và gỗ quý"], "answer": 0}, {"id": "TN_077", "source": "Đề 05 - Câu 7", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hành động nào sau đây góp phần bảo vệ cảnh quan thiên nhiên ở địa phương?", "options": ["Trồng cây gây rừng, không xả rác bừa bãi và bảo vệ động vật hoang dã", "Đánh bắt cá bằng xung điện và thuốc nổ", "Chặt phá cây rừng làm nương rẫy bừa bãi", "Xả nước thải chưa qua xử lí thẳng ra sông suối"], "answer": 0}, {"id": "TN_078", "source": "Đề 06 - Câu 7", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Sản phẩm nào dưới đây là đặc trưng của làng nghề dệt lụa Vạn Phúc (Hà Nội)?", "options": ["Tấm vải lụa tơ tằm mềm mịn, hoa văn tinh xảo", "Những chiếc bình gốm men rạn cổ kính", "Những bức tranh khắc gỗ dân gian", "Những chiếc nón lá bài thơ xứ Huế"], "answer": 0}, {"id": "TN_079", "source": "Đề 07 - Câu 7", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong sản xuất nông nghiệp hiện nay, người nông dân áp dụng tiến bộ khoa học kĩ thuật bằng cách nào?", "options": ["Sử dụng máy cày, máy gặt đập liên hợp và hệ thống tưới tiêu tự động", "Chỉ dùng sức trâu bò để cày bừa trên tất cả các cánh đồng", "Gặt lúa hoàn toàn bằng liềm thủ công", "Không sử dụng phân bón và giống cây trồng mới"], "answer": 0}, {"id": "TN_080", "source": "Đề 08 - Câu 7", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu thấy một bạn nhỏ định dùng bút xóa viết tên mình lên bức tường cổ ở khu di tích, em sẽ làm gì?", "options": ["Khuyên bạn không được viết vẽ lên di tích vì làm mất vẻ đẹp và hư hại công trình", "Đưa thêm bút màu cho bạn vẽ cho đẹp", "Đứng cổ vũ bạn viết thật to để làm kỉ niệm", "Chụp ảnh lại rồi bỏ đi chỗ khác"], "answer": 0}, {"id": "TN_081", "source": "Đề 09 - Câu 7", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hoạt động nào dưới đây thuộc ngành công nghiệp chế biến thực phẩm?", "options": ["Sản xuất sữa hộp, bánh kẹo, đồ hộp từ nông sản", "Trồng cây ăn quả trên đồi", "Chăn nuôi bò sữa tại trang trại", "Đánh bắt cá ngừ ngoài khơi"], "answer": 0}, {"id": "TN_082", "source": "Đề 10 - Câu 7", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao cần sử dụng tiết kiệm và trân trọng các sản phẩm nông nghiệp như cơm gạo, rau quả?", "options": ["Vì để làm ra hạt gạo, rau quả, người nông dân phải lao động rất vất vả", "Vì gạo và rau quả không thể trồng lại được nữa", "Vì ăn ít cơm sẽ giúp không phải làm bài tập", "Vì giá gạo luôn đắt hơn vàng"], "answer": 0}, {"id": "TN_083", "source": "Đề 11 - Câu 7", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Cảnh quan thiên nhiên nào dưới đây nằm ở tỉnh Ninh Bình?", "options": ["Quần thể danh thắng Tràng An – Tam Cốc", "Đảo Phú Quốc", "Thác Bản Giốc", "Hồ Xuân Hương"], "answer": 0}, {"id": "TN_084", "source": "Đề 12 - Câu 7", "topic": "3. Chủ đề Cộng đồng địa phương", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hoạt động làm muối của diêm dân ở các vùng ven biển thuộc nhóm hoạt động sản xuất nào?", "options": ["Sản xuất nông – lâm – ngư nghiệp (khai thác tài nguyên biển)", "Công nghiệp chế tạo máy móc", "Thủ công mỹ nghệ gốm sứ", "Dịch vụ vận tải hàng không"], "answer": 0}, {"id": "TN_085", "source": "Đề 01 - Câu 8", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Điều gì sẽ xảy ra với cây xanh nếu bị cắt bỏ toàn bộ rễ?", "options": ["Cây không hút được nước và muối khoáng nên sẽ héo khô và chết", "Cây vẫn sống bình thường nhờ lá tự hút nước từ đất", "Cây sẽ mọc thêm nhiều hoa và quả hơn", "Thân cây sẽ biến thành rễ mới ngay lập tức"], "answer": 0}, {"id": "TN_086", "source": "Đề 02 - Câu 8", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao vào những ngày nắng gắt, cây xanh thường cần được tưới nhiều nước hơn?", "options": ["Vì lá cây thoát hơi nước mạnh dưới ánh nắng mặt trời", "Vì rễ cây ngừng hoạt động khi trời nắng", "Vì hoa của cây uống hết nước trong đất", "Vì thân cây bị co lại khi gặp nắng"], "answer": 0}, {"id": "TN_087", "source": "Đề 03 - Câu 8", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Điểm giống nhau giữa cây phượng và cây bàng là gì?", "options": ["Đều là cây thân gỗ, mọc đứng, tán rộng và có rễ cọc", "Đều là cây thân leo bám vào giàn", "Đều có thân mềm, rỗng ở bên trong", "Đều sống trôi nổi trên mặt nước"], "answer": 0}, {"id": "TN_088", "source": "Đề 04 - Câu 8", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao cây xương rồng sống ở sa mạc khô hạn lại có lá biến thành gai nhọn?", "options": ["Để hạn chế sự thoát hơi nước giúp cây giữ nước", "Để thu hút ong bướm đến thụ phấn", "Để cây dễ dàng di chuyển trên cát", "Để hấp thụ nhiều ánh nắng mặt trời hơn"], "answer": 0}, {"id": "TN_089", "source": "Đề 05 - Câu 8", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Chức năng quan trọng của hoa đối với cây có hoa là gì?", "options": ["Thực hiện quá trình thụ phấn, thụ tinh để tạo thành quả và hạt duy trì nòi giống", "Hút nước và chất khoáng từ trong lòng đất", "Nâng đỡ toàn bộ tán lá của cây", "Dự trữ tinh bột nuôi sống con người"], "answer": 0}, {"id": "TN_090", "source": "Đề 06 - Câu 8", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong các cây sau, cây nào có thân bò sát mặt đất?", "options": ["Cây bí đỏ, cây rau má", "Cây dừa, cây cau", "Cây tre, cây trúc", "Cây cam, cây chanh"], "answer": 0}, {"id": "TN_091", "source": "Đề 07 - Câu 8", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu bôi một lớp sáp kín lên cả hai mặt của tất cả các lá trên một cây nhỏ, điều gì sẽ xảy ra?", "options": ["Cây sẽ héo và chết vì lá không thể quang hợp, hô hấp và thoát hơi nước", "Cây sẽ lớn nhanh gấp đôi bình thường", "Lá cây sẽ chuyển sang màu tím rực rỡ", "Rễ cây sẽ mọc dài ra khỏi mặt đất"], "answer": 0}, {"id": "TN_092", "source": "Đề 08 - Câu 8", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Cây khoai lang, cây cà rốt có phần rễ phình to chứa nhiều chất dinh dưỡng được gọi là loại rễ gì?", "options": ["Rễ củ", "Rễ chùm", "Rễ thở", "Rễ bám"], "answer": 0}, {"id": "TN_093", "source": "Đề 09 - Câu 8", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Cây trầu không, cây hồ tiêu có các rễ mọc ra từ thân giúp cây bám chắc vào giá thể được gọi là:", "options": ["Rễ phụ (rễ bám)", "Rễ củ", "Rễ cọc", "Rễ cái"], "answer": 0}, {"id": "TN_094", "source": "Đề 10 - Câu 8", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bộ phận nào của cây rau muống, cây cải xanh thường được con người sử dụng làm thức ăn?", "options": ["Thân và lá", "Rễ và hạt", "Hoa và vỏ cây", "Nhựa cây"], "answer": 0}, {"id": "TN_095", "source": "Đề 11 - Câu 8", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bộ phận nào của cây súp lơ xanh, cây atisô được con người dùng làm thực phẩm?", "options": ["Hoa", "Rễ", "Vỏ thân", "Hạt khô"], "answer": 0}, {"id": "TN_096", "source": "Đề 12 - Câu 8", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Để cây trồng trong chậu ở lớp học luôn xanh tốt, chúng ta cần chăm sóc như thế nào?", "options": ["Tưới nước vừa đủ, đặt nơi có ánh sáng và nhổ cỏ bắt sâu", "Tưới thật nhiều nước ngập úng chậu cây mỗi ngày", "Đặt chậu cây vào trong tủ kín tối tăm", "Tưới nước nóng trực tiếp vào gốc cây"], "answer": 0}, {"id": "TN_097", "source": "Đề 01 - Câu 9", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Cây lục bình (bèo tây) có cuống lá phình to xốp nhẹ giúp cây thực hiện chức năng gì?", "options": ["Giúp cây nổi được trên mặt nước", "Giúp cây bám sâu vào lòng đất", "Giúp cây leo lên tường cao", "Giúp cây chịu được giá rét mùa đông"], "answer": 0}, {"id": "TN_098", "source": "Đề 02 - Câu 9", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vai trò lớn nhất của thực vật đối với bầu khí quyển và sự sống trên Trái Đất là:", "options": ["Cung cấp khí ô-xi, hấp thụ khí các-bô-níc và điều hòa khí hậu", "Làm tăng nhiệt độ của Trái Đất vào mùa hè", "Tạo ra tiếng ồn trong các khu rừng", "Ngăn cản mưa rơi xuống mặt đất"], "answer": 0}, {"id": "TN_099", "source": "Đề 03 - Câu 9", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi quan sát rễ của cây lúa và cây đậu, em thấy chúng khác nhau ở điểm nào?", "options": ["Cây lúa có rễ chùm gồm nhiều rễ dài gần bằng nhau; cây đậu có rễ cọc gồm một rễ cái to và nhiều rễ con", "Cây lúa có một rễ cái rất to; cây đậu có nhiều rễ nhỏ mọc từ gốc", "Cả hai cây đều không có rễ", "Rễ cây lúa mọc trên cành còn rễ cây đậu mọc dưới nước"], "answer": 0}, {"id": "TN_100", "source": "Đề 04 - Câu 9", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Cây mía và cây tre có đặc điểm thân giống nhau ở chỗ nào?", "options": ["Thân mọc đứng, chia thành nhiều đốt rõ rệt", "Thân mềm yếu phải leo nhờ vào cây khác", "Thân bò lan sát trên mặt đất", "Thân phình to thành củ dưới lòng đất"], "answer": 0}, {"id": "TN_101", "source": "Đề 05 - Câu 9", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Quả của cây nào dưới đây chỉ có một hạt?", "options": ["Quả xoài, quả nhãn", "Quả dưa hấu, quả đu đủ", "Quả cam, quả bưởi", "Quả ổi, quả thanh long"], "answer": 0}, {"id": "TN_102", "source": "Đề 06 - Câu 9", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Quả của cây nào dưới đây có nhiều hạt?", "options": ["Quả đu đủ, quả dưa hấu", "Quả đào, quả mận", "Quả vải, quả chôm chôm", "Quả bơ, quả dừa"], "answer": 0}, {"id": "TN_103", "source": "Đề 07 - Câu 9", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu không có ong, bướm và gió giúp hoa thụ phấn thì điều gì sẽ xảy ra?", "options": ["Hoa khó kết thành quả và hạt", "Lá cây sẽ rụng hết ngay lập tức", "Rễ cây sẽ mọc ngược lên trên", "Thân cây sẽ biến đổi màu sắc"], "answer": 0}, {"id": "TN_104", "source": "Đề 08 - Câu 9", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Việc làm nào sau đây thể hiện sử dụng hợp lí thực vật trong đời sống?", "options": ["Trồng thêm cây xanh sau khi khai thác gỗ và không lãng phí giấy vở", "Chặt phá rừng đầu nguồn để lấy gỗ quý", "Bẻ cành cây xanh ở công viên để chơi", "Đốt rừng làm rẫy vào mùa khô"], "answer": 0}, {"id": "TN_105", "source": "Đề 09 - Câu 9", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao không nên để nhiều chậu cây xanh trong phòng ngủ đóng kín cửa vào ban đêm?", "options": ["Vì ban đêm cây hô hấp, hút khí ô-xi và thải ra khí các-bô-níc làm thiếu không khí thở", "Vì ban đêm cây tỏa ra ánh sáng làm chói mắt", "Vì ban đêm cây phát ra tiếng động lớn", "Vì ban đêm rễ cây mọc dài ra ngoài chậu"], "answer": 0}, {"id": "TN_106", "source": "Đề 10 - Câu 9", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Cây nào dưới đây có thân gỗ cứng cáp, sống lâu năm?", "options": ["Cây lim, cây sao đen", "Cây mồng tơi, cây rau dền", "Cây đậu cove, cây bí đao", "Cây lúa nước, cây khoai tây"], "answer": 0}, {"id": "TN_107", "source": "Đề 11 - Câu 9", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Cơ quan sinh dưỡng của thực vật có hoa gồm những bộ phận nào?", "options": ["Rễ, thân, lá", "Hoa, quả, hạt", "Rễ, hoa, quả", "Thân, lá, hạt"], "answer": 0}, {"id": "TN_108", "source": "Đề 12 - Câu 9", "topic": "4. Chủ đề Thực vật và Động vật", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Cơ quan sinh sản của thực vật có hoa gồm những bộ phận nào?", "options": ["Hoa, quả, hạt", "Rễ, thân, lá", "Thân, rễ, hoa", "Lá, quả, rễ"], "answer": 0}, {"id": "TN_109", "source": "Đề 01 - Câu 10", "topic": "5. Vận dụng tổng hợp TN&XH", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Gia đình bạn An sống ở vùng ven sông. Mùa mưa bão sắp đến, gia đình An cần làm gì để vừa giữ vệ sinh vừa phòng tránh dịch bệnh?", "options": ["Khơi thông cống rãnh, thu gom rác thải, đậy kín chum vại chứa nước để diệt lăng quăng", "Đổ toàn bộ rác thải xuống dòng sông để nước cuốn trôi đi", "Mở nắp tất cả các bể chứa nước ngoài sân để hứng nước mưa", "Tích trữ nhiều vỏ lon, lốp xe cũ ngoài góc vườn"], "answer": 0}, {"id": "TN_110", "source": "Đề 02 - Câu 10", "topic": "5. Vận dụng tổng hợp TN&XH", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Trong một thí nghiệm, cô giáo cắm một cành hoa hồng trắng vào cốc nước có pha màu đỏ. Sau một ngày, cánh hoa chuyển sang màu đỏ nhạt. Thí nghiệm này chứng minh điều gì?", "options": ["Thân cây có chức năng vận chuyển nước và chất hòa tan từ dưới lên các bộ phận của cây", "Hoa hồng tự đổi màu khi gặp ánh nắng mặt trời", "Lá cây hút màu đỏ từ không khí truyền sang hoa", "Rễ cây tạo ra màu đỏ cho cánh hoa"], "answer": 0}, {"id": "TN_111", "source": "Đề 03 - Câu 10", "topic": "5. Vận dụng tổng hợp TN&XH", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Ở địa phương em có một làng nghề đan lát mây tre truyền thống nhưng hiện nay ít người trẻ theo nghề và rác thải từ tre nứa còn bừa bãi. Giải pháp nào vừa bảo tồn nghề vừa bảo vệ môi trường?", "options": ["Tổ chức trải nghiệm học làm đồ mây tre cho học sinh và tận dụng vụn tre làm phân bón hoặc chất đốt sạch", "Đóng cửa làng nghề để chuyển sang xây dựng nhà máy hóa chất", "Đốt toàn bộ vụn tre nứa ngay bên đường làng", "Nhập khẩu toàn bộ sản phẩm nhựa thay thế đồ mây tre"], "answer": 0}, {"id": "TN_112", "source": "Đề 04 - Câu 10", "topic": "5. Vận dụng tổng hợp TN&XH", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Khi đang ở tầng 3 của một tòa nhà thì nghe chuông báo cháy và thấy khói bốc lên từ tầng 1, hành động xử lí nào sau đây là an toàn nhất?", "options": ["Bình tĩnh tìm cầu thang bộ thoát hiểm, dùng khăn ướt che mũi miệng và cúi thấp người di chuyển xuống", "Nhanh chóng bấm nút đi thang máy xuống tầng 1", "Nhảy từ ban công tầng 3 xuống sân", "Chạy vào nhà vệ sinh khóa trái cửa lại và chờ đợi"], "answer": 0}, {"id": "TN_113", "source": "Đề 05 - Câu 10", "topic": "5. Vận dụng tổng hợp TN&XH", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Vì sao khi trồng cây xanh trên các sườn đồi dốc lại giúp hạn chế lũ quét và sạt lở đất?", "options": ["Vì tán lá cản bớt sức nước mưa và hệ rễ cây bám chặt giữ đất không bị rửa trôi", "Vì cây xanh hút hết toàn bộ nước mưa khiến mưa ngừng rơi", "Vì thân cây ngăn không cho gió thổi qua đồi", "Vì lá cây rụng xuống tạo thành lớp bê tông cứng"], "answer": 0}, {"id": "TN_114", "source": "Đề 06 - Câu 10", "topic": "5. Vận dụng tổng hợp TN&XH", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Bố của Minh là con trai trưởng trong gia đình. Anh trai của mẹ Minh là cậu Hùng. Hỏi cậu Hùng thuộc họ nào của Minh và Minh xưng hô thế nào với vợ của cậu Hùng?", "options": ["Cậu Hùng thuộc họ ngoại; Minh gọi vợ cậu Hùng là mợ", "Cậu Hùng thuộc họ nội; Minh gọi vợ cậu Hùng là thím", "Cậu Hùng thuộc họ ngoại; Minh gọi vợ cậu Hùng là dì", "Cậu Hùng thuộc họ nội; Minh gọi vợ cậu Hùng là bác gái"], "answer": 0}, {"id": "TN_115", "source": "Đề 07 - Câu 10", "topic": "5. Vận dụng tổng hợp TN&XH", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Trong sân trường có một cây bàng già bị sâu đục thân làm rỗng một phần lớp vỏ và phần gỗ phía ngoài. Vì sao cây bàng đó có nguy cơ bị chết?", "options": ["Vì mạch dẫn trong thân bị phá hủy nên nước và chất dinh dưỡng không vận chuyển được giữa rễ và lá", "Vì sâu ăn hết rễ cây ở dưới lòng đất", "Vì cây không còn hoa để quang hợp", "Vì vỏ cây bị mất màu xanh nên không hút được nước mưa"], "answer": 0}, {"id": "TN_116", "source": "Đề 08 - Câu 10", "topic": "5. Vận dụng tổng hợp TN&XH", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Để chuẩn bị cho buổi giới thiệu về truyền thống Trường Tiểu học Châu Lộc cho các em học sinh lớp 1, nhóm em nên chọn cách làm nào hấp dẫn và ý nghĩa nhất?", "options": ["Sưu tầm hình ảnh, kể câu chuyện về thầy cô và các thế hệ học sinh tiêu biểu kết hợp tham quan phòng truyền thống", "Đọc thuộc lòng bảng nội quy xử phạt của nhà trường", "Chỉ phát cho các em một tờ giấy ghi năm thành lập trường", "Yêu cầu các em tự lên mạng tìm hiểu ở nhà"], "answer": 0}, {"id": "TN_117", "source": "Đề 09 - Câu 10", "topic": "5. Vận dụng tổng hợp TN&XH", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Một người nông dân trồng rau sạch nhưng lại bón quá nhiều phân hóa học sát ngày thu hoạch. Hậu quả nào có thể xảy ra?", "options": ["Rau tồn dư hóa chất gây hại cho sức khỏe người ăn và làm ô nhiễm đất, nguồn nước", "Rau sẽ ngọt và bổ dưỡng hơn bình thường", "Đất trồng trở nên màu mỡ và nhiều giun đất hơn", "Sâu bọ sẽ giúp rau phát triển nhanh gấp đôi"], "answer": 0}, {"id": "TN_118", "source": "Đề 10 - Câu 10", "topic": "5. Vận dụng tổng hợp TN&XH", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Khi đi tham quan Khu di tích lịch sử, em thấy một đoàn khách đang xả rác ra bãi cỏ và bẻ cành cây để chụp ảnh. Cách ứng xử văn minh nhất là:", "options": ["Lễ phép nhắc nhở hoặc báo cho ban quản lí khu di tích để kịp thời ngăn chặn và giữ gìn cảnh quan", "Quay video đăng lên mạng để chê bai rồi bỏ mặc", "Học theo hành động đó vì nghĩ khu di tích có người dọn dẹp", "To tiếng cãi vã tay đôi với đoàn khách"], "answer": 0}, {"id": "TN_119", "source": "Đề 11 - Câu 10", "topic": "5. Vận dụng tổng hợp TN&XH", "level": "Mức 3", "passage_id": "", "image": "", "stem": "So sánh cây lúa và cây phượng về đặc điểm thân và rễ, nhận xét nào sau đây là chính xác nhất?", "options": ["Cây lúa thuộc nhóm thân thảo, rễ chùm; cây phượng thuộc nhóm thân gỗ, rễ cọc", "Cây lúa thuộc nhóm thân gỗ, rễ cọc; cây phượng thuộc nhóm thân thảo, rễ chùm", "Cả hai cây đều có thân leo và rễ củ", "Cả hai cây đều có thân bò và rễ phụ"], "answer": 0}, {"id": "TN_120", "source": "Đề 12 - Câu 10", "topic": "5. Vận dụng tổng hợp TN&XH", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Nhà bếp gia đình dùng bếp ga. Buổi sáng ngủ dậy, em ngửi thấy mùi khí ga nồng nặc trong bếp. Em cần làm gì ngay lập tức?", "options": ["Không bật công tắc điện hay bật lửa, mở toang các cửa cho thoáng khí và báo ngay cho người lớn khóa van bình ga", "Bật đèn bếp lên để kiểm tra xem bình ga bị hở ở chỗ nào", "Bật thử bếp ga xem còn lửa hay không", "Đóng kín tất cả các cửa để mùi ga không bay ra phòng khách"], "answer": 0}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let appMode = 'tv';
+let levelFilter = 'ALL';
+let currentList = [];
+let currentTitle = '';
+let idx = 0;
+let userAnswers = {};
+let revealed = {};
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('btnTheme').textContent =
+    document.body.classList.contains('light') ? '🌙 Giao diện Tối' : '☀️ Giao diện Sáng';
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function setMode(m) {
+  appMode = m;
+  document.getElementById('modeTV').classList.toggle('active', m === 'tv');
+  document.getElementById('modeStudent').classList.toggle('active', m === 'student');
+  document.body.classList.toggle('tv-mode', m === 'tv');
+}
+
+function setLevelFilter(lv, btn) {
+  levelFilter = lv;
+  document.querySelectorAll('.filter-bar .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTopics();
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  const topics = [...new Set(QUESTIONS.map(q => q.topic))].sort();
+  grid.innerHTML = '';
+  topics.forEach(t => {
+    const items = QUESTIONS.filter(q => q.topic === t && (levelFilter === 'ALL' || q.level === levelFilter));
+    if (items.length === 0) return;
+    const m1 = items.filter(q => q.level === 'Mức 1').length;
+    const m2 = items.filter(q => q.level === 'Mức 2').length;
+    const m3 = items.filter(q => q.level === 'Mức 3').length;
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.onclick = () => startQuiz(t, items);
+    card.innerHTML = `
+      <div class="topic-title">${t}</div>
+      <div class="topic-meta">
+        <span><b>${items.length}</b> câu trắc nghiệm</span>
+        <div style="display:flex;gap:5px">
+          ${m1 ? `<span class="badge b-m1">M1: ${m1}</span>` : ''}
+          ${m2 ? `<span class="badge b-m2">M2: ${m2}</span>` : ''}
+          ${m3 ? `<span class="badge b-m3">M3: ${m3}</span>` : ''}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function startRandomQuiz(n) {
+  let pool = QUESTIONS.filter(q => levelFilter === 'ALL' || q.level === levelFilter);
+  pool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(n, pool.length));
+  startQuiz(`Đề ôn tập ngẫu nhiên (${pool.length} câu)`, pool);
+}
+
+function startQuiz(title, list) {
+  currentTitle = title;
+  currentList = list;
+  idx = 0;
+  userAnswers = {};
+  revealed = {};
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('quizView').classList.remove('hidden');
+  document.body.classList.toggle('tv-mode', appMode === 'tv');
+  renderQuestion();
+}
+
+function restartCurrent() { startQuiz(currentTitle, currentList); }
+
+function goHome() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+}
+
+function togglePassage() {
+  const box = document.getElementById('passageBox');
+  if (!currentList[idx] || !currentList[idx].passage_id) return;
+  box.classList.toggle('hidden');
+}
+
+function renderQuestion() {
+  const q = currentList[idx];
+  document.getElementById('quizTitle').textContent = currentTitle;
+  document.getElementById('quizCounter').textContent = `Câu ${idx + 1} / ${currentList.length}`;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / currentList.length) * 100}%`;
+
+  const lvClass = q.level === 'Mức 1' ? 'b-m1' : (q.level === 'Mức 2' ? 'b-m2' : 'b-m3');
+  document.getElementById('qMeta').innerHTML = `
+    <span class="badge ${lvClass}">${q.level}</span>
+    <span>Nguồn: <b>${q.source}</b></span>
+  `;
+  document.getElementById('qStem').textContent = q.stem;
+  const imgEl = document.getElementById('qImg');
+  if (q.image) { imgEl.src = q.image; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
+
+  const pBox = document.getElementById('passageBox');
+  const pBtn = document.getElementById('btnPassage');
+  if (q.passage_id && PASSAGES[q.passage_id]) {
+    const p = PASSAGES[q.passage_id];
+    pBox.innerHTML = `<h3>📖 ${p.title}</h3>${p.content}`;
+    pBox.classList.remove('hidden');
+    pBtn.classList.remove('hidden');
+  } else {
+    pBox.classList.add('hidden');
+    pBtn.classList.add('hidden');
+  }
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const isRevealed = !!revealed[idx];
+  const chosen = userAnswers[idx];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (isRevealed) {
+      if (i === q.answer) btn.classList.add('correct');
+      else if (chosen === i) btn.classList.add('wrong');
+    }
+    btn.onclick = () => selectOption(i);
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('btnReveal').classList.toggle('hidden', appMode === 'student' && isRevealed);
+  document.getElementById('btnNext').textContent =
+    idx === currentList.length - 1 ? (appMode === 'student' ? 'Nộp bài & Xem điểm ✓' : 'Kết thúc ✓') : 'Câu tiếp theo →';
+}
+
+function selectOption(i) {
+  if (appMode === 'student' && revealed[idx]) return;
+  userAnswers[idx] = i;
+  revealed[idx] = true;
+  renderQuestion();
+}
+
+function revealAnswer() {
+  revealed[idx] = !revealed[idx];
+  renderQuestion();
+}
+
+function prevQ() { if (idx > 0) { idx--; renderQuestion(); } }
+function nextQ() {
+  if (idx < currentList.length - 1) { idx++; renderQuestion(); }
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+  let correct = 0;
+  const wrongItems = [];
+  currentList.forEach((q, i) => {
+    if (userAnswers[i] === q.answer) correct++;
+    else if (appMode === 'student') wrongItems.push({ q, chosen: userAnswers[i], num: i + 1 });
+  });
+  document.getElementById('scoreBig').textContent =
+    appMode === 'student' ? `${correct} / ${currentList.length}` : `Đã chiếu ${currentList.length} câu`;
+  document.getElementById('scoreMsg').textContent =
+    appMode === 'student'
+      ? `Tỉ lệ chính xác: ${Math.round((correct / currentList.length) * 100)}%`
+      : `Hoàn thành phần chữa bài chủ đề: ${currentTitle}`;
+
+  const rev = document.getElementById('reviewList');
+  if (wrongItems.length === 0) {
+    rev.innerHTML = appMode === 'student' ? '<p style="text-align:center;color:var(--green);font-weight:700">Xuất sắc! Không có câu nào sai.</p>' : '';
+  } else {
+    rev.innerHTML = '<h3 style="color:var(--red)">Các câu cần xem lại:</h3>' + wrongItems.map(w => `
+      <div class="review-item">
+        <div><b>Câu ${w.num} (${w.q.source}):</b> ${w.q.stem}</div>
+        <div style="margin-top:6px;font-size:0.95rem">
+          Bạn chọn: <b style="color:var(--red)">${w.chosen !== undefined ? LETTERS[w.chosen] + '. ' + w.q.options[w.chosen] : 'Chưa chọn'}</b>
+          &nbsp;|&nbsp; Đáp án đúng: <b style="color:var(--green)">${LETTERS[w.q.answer]}. ${w.q.options[w.q.answer]}</b>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') nextQ();
+  else if (e.key === 'ArrowLeft') prevQ();
+  else if (e.key === ' ') { e.preventDefault(); revealAnswer(); }
+  else if (e.key.toLowerCase() === 'p') togglePassage();
+  else if (e.key.toLowerCase() === 'f') toggleFullScreen();
+});
+
+setMode('tv');
+renderTopics();
+</script>
+</body>
+</html>

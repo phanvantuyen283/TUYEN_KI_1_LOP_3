@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Cuối HK1 Lớp 3 – Tiếng Anh (Global Success)</title>
+<style>
+  :root {
+    --bg: #001d2e;
+    --card: #062a3f;
+    --card-hover: #0a3854;
+    --text: #eceff4;
+    --muted: #9bb4c7;
+    --accent: #00cece;
+    --gold: #d4af37;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: #124361;
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --gold: #b45309;
+    --green: #16a34a;
+    --red: #dc2626;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 24px;
+    background: rgba(0,0,0,0.22); border-bottom: 1px solid var(--border);
+  }
+  body.light header { background: #ffffff; }
+  .brand { font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+  .brand span { color: var(--accent); }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.95rem;
+    font-weight: 600; transition: all 0.15s;
+  }
+  button:hover { background: var(--card-hover); border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #001d2e; border-color: var(--accent); }
+  button.gold { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+
+  .mode-bar {
+    display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap;
+    background: var(--card); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .mode-btn { flex: 1; min-width: 220px; padding: 12px 16px; text-align: left; }
+  .mode-btn.active { border: 2px solid var(--accent); background: rgba(0,206,206,0.12); }
+  .mode-btn .m-title { font-size: 1.05rem; color: var(--accent); margin-bottom: 4px; }
+  .mode-btn .m-desc { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 7px 14px; border-radius: 20px; font-size: 0.9rem; }
+  .pill.active { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .topic-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .topic-title { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+  .topic-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--muted); }
+  .badge { padding: 3px 9px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+  .b-m1 { background: rgba(34,197,94,0.18); color: var(--green); }
+  .b-m2 { background: rgba(212,175,55,0.2); color: var(--gold); }
+  .b-m3 { background: rgba(239,68,68,0.2); color: var(--red); }
+
+  .hidden { display: none !important; }
+  .quiz-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .progress-wrap { width: 100%; height: 8px; background: var(--card); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+  .passage-box {
+    background: rgba(0,206,206,0.08); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 18px; max-height: 300px; overflow-y: auto;
+    line-height: 1.65; font-size: 1.05rem; white-space: pre-line;
+  }
+  .passage-box h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2rem; }
+
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .q-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+  .q-stem { font-size: 1.45rem; line-height: 1.5; font-weight: 600; margin-bottom: 20px; white-space: pre-line; }
+  body.tv-mode .q-stem { font-size: 1.9rem; }
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 750px) { .options-grid { grid-template-columns: 1fr; } .q-stem { font-size: 1.2rem; } }
+  .opt-btn {
+    text-align: left; padding: 15px 18px; border-radius: 12px; font-size: 1.12rem;
+    display: flex; align-items: center; gap: 14px; border: 2px solid var(--border);
+    background: rgba(255,255,255,0.03); line-height: 1.4;
+  }
+  body.tv-mode .opt-btn { font-size: 1.42rem; padding: 18px 22px; }
+  .opt-letter {
+    min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 800; background: var(--border); color: var(--text);
+  }
+  .opt-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.18); }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.18); }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+  .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .kbd-hint { font-size: 0.85rem; color: var(--muted); }
+  .result-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; }
+  .score-big { font-size: 3.5rem; font-weight: 800; color: var(--gold); margin: 12px 0; }
+  .review-list { text-align: left; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .review-item { padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.15); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Ôn tập Lớp 3 – Tiếng Anh (Global Success) <span>| Cuối Học kì 1 (KNTT)</span></div>
+  <div class="header-actions">
+    <a href="index.html" style="text-decoration:none"><button type="button">🏠 Trang chủ</button></a>
+    <button id="btnTheme" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
+    <button onclick="toggleFullScreen()">⛶ Toàn màn hình (F)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="homeView">
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeTV" onclick="setMode('tv')">
+        <div class="m-title">📺 Chế độ Chiếu Tivi (Giáo viên)</div>
+        <div class="m-desc">Chữ lớn, bấm Space hiện đáp án, bấm P mở/đóng bài đọc, mũi tên ← → chuyển câu.</div>
+      </button>
+      <button class="mode-btn" id="modeStudent" onclick="setMode('student')">
+        <div class="m-title">🎓 Chế độ Tự luyện (Học sinh)</div>
+        <div class="m-desc">100% câu tự luận đã chuyển thành trắc nghiệm A/B/C/D, chấm điểm & xem lại câu sai.</div>
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <span style="font-weight:700;color:var(--muted)">Lọc mức độ:</span>
+      <button class="pill active" onclick="setLevelFilter('ALL', this)">Tất cả (120 câu)</button>
+      <button class="pill" onclick="setLevelFilter('Mức 1', this)">Mức 1 - Nhận biết</button>
+      <button class="pill" onclick="setLevelFilter('Mức 2', this)">Mức 2 - Kết nối</button>
+      <button class="pill" onclick="setLevelFilter('Mức 3', this)">Mức 3 - Vận dụng</button>
+      <button class="pill gold" onclick="startRandomQuiz(15)">🎲 Đề ngẫu nhiên (15 câu)</button>
+    </div>
+
+    <div class="topic-grid" id="topicGrid"></div>
+  </div>
+
+  <div id="quizView" class="hidden">
+    <div class="quiz-topbar">
+      <button onclick="goHome()">← Chọn chủ đề khác</button>
+      <div id="quizTitle" style="font-weight:700;color:var(--gold)"></div>
+      <div id="quizCounter" style="font-weight:700;color:var(--accent)"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="passageBox" class="passage-box hidden"></div>
+
+    <div class="q-card">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-stem" id="qStem"></div>
+      <img id="qImg" style="display:none;max-width:100%;max-height:260px;margin:0 auto 20px;background:#fff;padding:10px;border-radius:10px" alt="Hình minh họa">
+      <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevQ()">← Câu trước</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btnPassage" class="hidden" onclick="togglePassage()">📖 Xem / Ẩn bài đọc (P)</button>
+        <button class="gold" id="btnReveal" onclick="revealAnswer()">👁️ Hiện đáp án (Space)</button>
+        <button class="primary" id="btnNext" onclick="nextQ()">Câu tiếp theo →</button>
+      </div>
+    </div>
+    <div class="kbd-hint" style="margin-top:12px;text-align:center">
+      Phím tắt chiếu Tivi: <b>← / →</b> chuyển câu • <b>Space</b> hiện đáp án • <b>P</b> mở bài đọc • <b>F</b> toàn màn hình
+    </div>
+  </div>
+
+  <div id="resultView" class="hidden">
+    <div class="result-box">
+      <h2>🎉 Hoàn thành bài ôn tập!</h2>
+      <div class="score-big" id="scoreBig">0 / 0</div>
+      <p id="scoreMsg" style="color:var(--muted);margin-bottom:20px"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="primary" onclick="restartCurrent()">🔄 Làm lại bộ này</button>
+        <button onclick="goHome()">🏠 Về trang chủ</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {"P1": {"title": "Reading 1: Hello! I'm Mai (Unit 1 & 2)", "content": "Hello! My name is Mai. I am eight years old. I am a pupil at Chu Van An Primary School. This is my friend, Nam. He is eight years old, too. We are in Class 3A. Nice to meet you!"}, "P2": {"title": "Reading 2: My Friends (Unit 3)", "content": "Look at this photo. These are my friends at school. That is Linh. She has long black hair. That is Minh. He is tall and friendly. That is Mary. She is from Britain. We love playing together at break time."}, "P3": {"title": "Reading 3: My Hobbies (Unit 5)", "content": "Hi, I'm Quan. I have many hobbies. I like swimming and running in the afternoon. My sister, Hoa, likes singing and dancing. In the evening, we like drawing pictures and painting together in the living room."}, "P4": {"title": "Reading 4: Our School (Unit 6)", "content": "Welcome to our school! It is big and beautiful. That is our classroom. It is clean and bright. Over there is the library. We read books in the library. Next to the library is the computer room and the music room."}, "P5": {"title": "Reading 5: My School Things (Unit 8 & 9)", "content": "I have a new school bag. It is blue. Inside my school bag, I have two notebooks, a pencil case, and a ruler. My pencil case is yellow. I have three pens and an eraser in it. My school things are very nice."}, "P6": {"title": "Reading 6: Break Time Activities (Unit 10)", "content": "It is break time now. The pupils are in the school playground. Nam and Phong are playing football. Mai and Linh are playing badminton. Quan is playing chess under a big tree. Everyone is very happy!"}};
+const QUESTIONS = [{"id": "TA_001", "source": "Test 01 - Q1", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Choose the word that means 'xin chào':", "options": ["Hello", "Sorry", "Thank you", "Goodbye"], "answer": 0}, {"id": "TA_002", "source": "Test 02 - Q1", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "How do you say 'tạm biệt' in English?", "options": ["How are you", "Good morning", "Nice to meet you", "Goodbye"], "answer": 3}, {"id": "TA_003", "source": "Test 03 - Q1", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Which word is a number?", "options": ["School", "Seven", "Green", "Pencil"], "answer": 1}, {"id": "TA_004", "source": "Test 04 - Q1", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "What comes after 'eight'?", "options": ["Six", "Seven", "Nine", "Ten"], "answer": 2}, {"id": "TA_005", "source": "Test 05 - Q1", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Which word is a part of the body?", "options": ["Chair", "Ruler", "Nose", "Book"], "answer": 2}, {"id": "TA_006", "source": "Test 06 - Q1", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "What is 'đôi mắt' in English?", "options": ["Ears", "Eyes", "Feet", "Hands"], "answer": 1}, {"id": "TA_007", "source": "Test 07 - Q1", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Which word means 'bơi lội'?", "options": ["Reading", "Swimming", "Singing", "Cooking"], "answer": 1}, {"id": "TA_008", "source": "Test 08 - Q1", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Which word means 'vẽ tranh'?", "options": ["Running", "Walking", "Drawing", "Dancing"], "answer": 2}, {"id": "TA_009", "source": "Test 09 - Q1", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Where do pupils read books at school?", "options": ["Gate", "Playground", "Library", "Gym"], "answer": 2}, {"id": "TA_010", "source": "Test 10 - Q1", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "What is 'phòng học' in English?", "options": ["Classroom", "Computer room", "Art room", "Music room"], "answer": 0}, {"id": "TA_011", "source": "Test 11 - Q1", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Which school thing do you use to write?", "options": ["School bag", "Eraser", "Board", "Pen"], "answer": 3}, {"id": "TA_012", "source": "Test 12 - Q1", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "What is 'cục tẩy' in English?", "options": ["Ruler", "Notebook", "Eraser", "Pencil case"], "answer": 2}, {"id": "TA_013", "source": "Test 01 - Q2", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Which word is a colour?", "options": ["Yellow", "Table", "Window", "Friend"], "answer": 0}, {"id": "TA_014", "source": "Test 02 - Q2", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "What colour is the sky on a sunny day?", "options": ["Black", "Blue", "Orange", "Brown"], "answer": 1}, {"id": "TA_015", "source": "Test 03 - Q2", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Which activity is 'chơi cờ vua'?", "options": ["Play chess", "Play football", "Play hide-and-seek", "Skip rope"], "answer": 0}, {"id": "TA_016", "source": "Test 04 - Q2", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Which word has the same first sound as 'book'?", "options": ["Ruler", "Pen", "Desk", "Bag"], "answer": 3}, {"id": "TA_017", "source": "Test 05 - Q2", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Which word has the same first sound as 'ear'?", "options": ["Eye", "Nose", "Mouth", "Face"], "answer": 0}, {"id": "TA_018", "source": "Test 06 - Q2", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Which word has the same first sound as 'stand'?", "options": ["Close", "Sit", "Open", "Come"], "answer": 1}, {"id": "TA_019", "source": "Test 07 - Q2", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Which word means 'mở sách ra'?", "options": ["Sit down", "Stand up", "Close your book", "Open your book"], "answer": 3}, {"id": "TA_020", "source": "Test 08 - Q2", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Which word means 'ngồi xuống'?", "options": ["Stand up", "Go out", "Sit down", "Come in"], "answer": 2}, {"id": "TA_021", "source": "Test 09 - Q2", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "What is 'màu đỏ' in English?", "options": ["Green", "White", "Pink", "Red"], "answer": 3}, {"id": "TA_022", "source": "Test 10 - Q2", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "What is 'cái thước kẻ' in English?", "options": ["Notebook", "Ruler", "School bag", "Pencil"], "answer": 1}, {"id": "TA_023", "source": "Test 11 - Q2", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Which activity is 'nhảy dây'?", "options": ["Sing", "Run", "Skip", "Swim"], "answer": 2}, {"id": "TA_024", "source": "Test 12 - Q2", "topic": "1. Phonics & Vocabulary (Units 1–10)", "level": "Mức 1", "passage_id": "", "image": "", "stem": "What is 'bàn tay' in English?", "options": ["Head", "Mouth", "Hair", "Hand"], "answer": 3}, {"id": "TA_025", "source": "Test 01 - Q3", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 1", "passage_id": "P1", "image": "", "stem": "How old is Mai?", "options": ["Nine years old", "Seven years old", "Ten years old", "Eight years old"], "answer": 3}, {"id": "TA_026", "source": "Test 02 - Q3", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 1", "passage_id": "P1", "image": "", "stem": "What class are Mai and Nam in?", "options": ["Class 3A", "Class 3B", "Class 3C", "Class 4A"], "answer": 0}, {"id": "TA_027", "source": "Test 03 - Q3", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 1", "passage_id": "P2", "image": "", "stem": "What colour is Linh's hair?", "options": ["Red", "Brown", "Blonde", "Black"], "answer": 3}, {"id": "TA_028", "source": "Test 04 - Q3", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 1", "passage_id": "P2", "image": "", "stem": "Where is Mary from?", "options": ["America", "Japan", "Britain", "Viet Nam"], "answer": 2}, {"id": "TA_029", "source": "Test 05 - Q3", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 1", "passage_id": "P3", "image": "", "stem": "What is Quan's sister's name?", "options": ["Linh", "Hoa", "Mai", "Lan"], "answer": 1}, {"id": "TA_030", "source": "Test 06 - Q3", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 1", "passage_id": "P3", "image": "", "stem": "What does Quan like doing in the afternoon?", "options": ["Reading and writing", "Cooking and cleaning", "Singing and dancing", "Swimming and running"], "answer": 3}, {"id": "TA_031", "source": "Test 07 - Q3", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 1", "passage_id": "P4", "image": "", "stem": "Where do the pupils read books?", "options": ["In the music room", "In the computer room", "In the library", "In the playground"], "answer": 2}, {"id": "TA_032", "source": "Test 08 - Q3", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 1", "passage_id": "P4", "image": "", "stem": "How is the school in the passage?", "options": ["Short and narrow", "Small and old", "Quiet and dark", "Big and beautiful"], "answer": 3}, {"id": "TA_033", "source": "Test 09 - Q3", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 1", "passage_id": "P5", "image": "", "stem": "What colour is the new school bag?", "options": ["Blue", "Yellow", "Red", "Green"], "answer": 0}, {"id": "TA_034", "source": "Test 10 - Q3", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 1", "passage_id": "P5", "image": "", "stem": "How many pens are there in the pencil case?", "options": ["Two pens", "Five pens", "Four pens", "Three pens"], "answer": 3}, {"id": "TA_035", "source": "Test 11 - Q3", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 1", "passage_id": "P6", "image": "", "stem": "Where are the pupils at break time?", "options": ["In the art room", "In the school playground", "In the library", "At home"], "answer": 1}, {"id": "TA_036", "source": "Test 12 - Q3", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 1", "passage_id": "P6", "image": "", "stem": "What is Quan doing at break time?", "options": ["Playing badminton", "Playing chess", "Playing football", "Skipping rope"], "answer": 1}, {"id": "TA_037", "source": "Test 01 - Q4", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'Hello. I _____ Ben.'", "options": ["be", "are", "is", "am"], "answer": 3}, {"id": "TA_038", "source": "Test 02 - Q4", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'How _____ you? – I'm fine, thank you.'", "options": ["am", "are", "old", "is"], "answer": 1}, {"id": "TA_039", "source": "Test 03 - Q4", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'What's _____ name? – My name is Lucy.'", "options": ["I", "your", "you", "he"], "answer": 1}, {"id": "TA_040", "source": "Test 04 - Q4", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'How old _____ you? – I'm eight years old.'", "options": ["am", "are", "is", "do"], "answer": 1}, {"id": "TA_041", "source": "Test 05 - Q4", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'Is that Linh? – Yes, _____ is.'", "options": ["they", "I", "it", "you"], "answer": 2}, {"id": "TA_042", "source": "Test 06 - Q4", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: '_____ is that? – That's Mr Long.'", "options": ["Where", "How", "Who", "What"], "answer": 2}, {"id": "TA_043", "source": "Test 07 - Q4", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'Touch _____ nose!'", "options": ["you", "your", "I", "she"], "answer": 1}, {"id": "TA_044", "source": "Test 08 - Q4", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'Open your _____!'", "options": ["eyes", "chair", "bag", "desk"], "answer": 0}, {"id": "TA_045", "source": "Test 09 - Q4", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'What's your _____? – I like singing.'", "options": ["colour", "name", "hobby", "school"], "answer": 2}, {"id": "TA_046", "source": "Test 10 - Q4", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'I like _____.'", "options": ["dance", "dances", "dancing", "to dancing"], "answer": 2}, {"id": "TA_047", "source": "Test 11 - Q4", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'Is this our library? – Yes, it _____.'", "options": ["is", "isn't", "are", "am"], "answer": 0}, {"id": "TA_048", "source": "Test 12 - Q4", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'Let's _____ to the music room.'", "options": ["to go", "go", "going", "goes"], "answer": 1}, {"id": "TA_049", "source": "Test 01 - Q5", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'May I _____ in, Miss Hien? – Yes, you can.'", "options": ["come", "to come", "coming", "comes"], "answer": 0}, {"id": "TA_050", "source": "Test 02 - Q5", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'May I go _____? – No, you can't.'", "options": ["out", "down", "up", "in"], "answer": 0}, {"id": "TA_051", "source": "Test 03 - Q5", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'I _____ a new ruler.'", "options": ["has", "am", "have", "is"], "answer": 2}, {"id": "TA_052", "source": "Test 04 - Q5", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'Do you have an eraser? – Yes, I _____.'", "options": ["do", "don't", "am", "have"], "answer": 0}, {"id": "TA_053", "source": "Test 05 - Q5", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'Do you have a pencil? – No, I _____.'", "options": ["isn't", "don't", "do", "aren't"], "answer": 1}, {"id": "TA_054", "source": "Test 06 - Q5", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'What _____ is it? – It's green.'", "options": ["name", "colour", "class", "hobby"], "answer": 1}, {"id": "TA_055", "source": "Test 07 - Q5", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'What colour _____ your pens? – They're black.'", "options": ["are", "do", "is", "am"], "answer": 0}, {"id": "TA_056", "source": "Test 08 - Q5", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'What do you do _____ break time?'", "options": ["at", "to", "in", "on"], "answer": 0}, {"id": "TA_057", "source": "Test 09 - Q5", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct word: 'I play _____ at break time.'", "options": ["badminton", "pencil", "library", "yellow"], "answer": 0}, {"id": "TA_058", "source": "Test 10 - Q5", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Find the odd one out: 'red, blue, green, ruler'", "options": ["red", "ruler", "green", "blue"], "answer": 1}, {"id": "TA_059", "source": "Test 11 - Q5", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Find the odd one out: 'eye, ear, nose, book'", "options": ["eye", "ear", "nose", "book"], "answer": 3}, {"id": "TA_060", "source": "Test 12 - Q5", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Find the odd one out: 'swimming, running, painting, school'", "options": ["swimming", "painting", "running", "school"], "answer": 3}, {"id": "TA_061", "source": "Test 01 - Q6", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Find the odd one out: 'library, classroom, gym, football'", "options": ["classroom", "library", "football", "gym"], "answer": 2}, {"id": "TA_062", "source": "Test 02 - Q6", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Find the odd one out: 'pen, pencil, eraser, chess'", "options": ["pen", "pencil", "eraser", "chess"], "answer": 3}, {"id": "TA_063", "source": "Test 03 - Q6", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct plural form: 'one notebook -> two _____'", "options": ["notebooks", "notebookes", "notebook", "a notebook"], "answer": 0}, {"id": "TA_064", "source": "Test 04 - Q6", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose 'a' or 'an': 'I have _____ orange school bag.'", "options": ["an", "are", "a", "two"], "answer": 0}, {"id": "TA_065", "source": "Test 05 - Q6", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose 'a' or 'an': 'This is _____ blue pencil case.'", "options": ["an", "a", "are", "am"], "answer": 1}, {"id": "TA_066", "source": "Test 06 - Q6", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Complete the word: 'cl_ssr_om'", "options": ["o – a", "e – o", "a – e", "a – o"], "answer": 3}, {"id": "TA_067", "source": "Test 07 - Q6", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Complete the word: 'pl_ygr_und'", "options": ["e – o", "a – u", "o – a", "a – o"], "answer": 3}, {"id": "TA_068", "source": "Test 08 - Q6", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Complete the word: 'b_dm_nton'", "options": ["a – e", "e – i", "i – a", "a – i"], "answer": 3}, {"id": "TA_069", "source": "Test 09 - Q6", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Complete the word: 'n_teb_ok'", "options": ["o – a", "e – o", "o – o", "a – o"], "answer": 2}, {"id": "TA_070", "source": "Test 10 - Q6", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct sentence:", "options": ["She are my friend.", "She is my friend.", "She am my friend.", "She be my friend."], "answer": 1}, {"id": "TA_071", "source": "Test 11 - Q6", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct sentence: (Test 11 - Q6)", "options": ["They am brown.", "They are brown.", "They is brown.", "It are brown."], "answer": 1}, {"id": "TA_072", "source": "Test 12 - Q6", "topic": "2. Grammar & Sentence Patterns", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Choose the correct question for the answer: 'It's orange.'", "options": ["What's your name?", "Who's that?", "What colour is it?", "How old are you?"], "answer": 2}, {"id": "TA_073", "source": "Test 01 - Q7", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "A: 'Hi, I'm Minh.' – B: '_____'", "options": ["Goodbye, Minh.", "Hello, Minh. I'm Mai.", "Yes, it is.", "I'm eight years old."], "answer": 1}, {"id": "TA_074", "source": "Test 02 - Q7", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "A: 'How are you, Nam?' – B: '_____'", "options": ["Nice to meet you.", "Fine, thank you.", "It's red.", "My name is Nam."], "answer": 1}, {"id": "TA_075", "source": "Test 03 - Q7", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "A: 'How old are you?' – B: '_____'", "options": ["I like swimming.", "I'm fine, thanks.", "I'm eight years old.", "It's a pen."], "answer": 2}, {"id": "TA_076", "source": "Test 04 - Q7", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "A: 'Is that Bill?' – B: '_____'", "options": ["Yes, I do.", "No, it isn't. It's Ben.", "It's blue.", "I'm fine, thank you."], "answer": 1}, {"id": "TA_077", "source": "Test 05 - Q7", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "A: 'What's your hobby?' – B: '_____'", "options": ["I have two pens.", "It's a library.", "My name is Hoa.", "I like painting."], "answer": 3}, {"id": "TA_078", "source": "Test 06 - Q7", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "A: 'Let's go to the art room!' – B: '_____'", "options": ["Yes, I am.", "It's white.", "No, I don't.", "OK, let's go!"], "answer": 3}, {"id": "TA_079", "source": "Test 07 - Q7", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "A: 'May I sit down, teacher?' – B: '_____'", "options": ["Thank you.", "Yes, you can.", "No, I don't.", "Yes, it is."], "answer": 1}, {"id": "TA_080", "source": "Test 08 - Q7", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "A: 'Do you have a notebook?' – B: '_____'", "options": ["Yes, it is.", "Yes, I do.", "Yes, you can.", "Yes, I am."], "answer": 1}, {"id": "TA_081", "source": "Test 09 - Q7", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "A: 'What colour are your rulers?' – B: '_____'", "options": ["I'm yellow.", "Yes, they are.", "They're yellow.", "It's yellow."], "answer": 2}, {"id": "TA_082", "source": "Test 10 - Q7", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "A: 'What do you do at break time?' – B: '_____'", "options": ["Touch your ears.", "I'm in Class 3B.", "I play table tennis.", "It's a music room."], "answer": 2}, {"id": "TA_083", "source": "Test 11 - Q7", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Put the words in order: 'name / is / My / Lan / .'", "options": ["My name is Lan.", "Name my is Lan.", "Is my name Lan.", "Lan is name My."], "answer": 0}, {"id": "TA_084", "source": "Test 12 - Q7", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Put the words in order: 'old / are / How / you / ?'", "options": ["How old are you?", "How you are old?", "You are how old?", "Are you how old?"], "answer": 0}, {"id": "TA_085", "source": "Test 01 - Q8", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Put the words in order: 'is / friend / This / my / .'", "options": ["This is my friend.", "Friend my is this.", "My friend this is.", "Is this my friend."], "answer": 0}, {"id": "TA_086", "source": "Test 02 - Q8", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Put the words in order: 'like / I / walking / .'", "options": ["I like walking.", "Like I walking.", "I walking like.", "Walking I like."], "answer": 0}, {"id": "TA_087", "source": "Test 03 - Q8", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Put the words in order: 'our / is / That / playground / .'", "options": ["That is our playground.", "Playground is that our.", "Is that our playground.", "Our playground that is."], "answer": 0}, {"id": "TA_088", "source": "Test 04 - Q8", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Put the words in order: 'have / a / I / pencil / .'", "options": ["I have a pencil.", "A pencil I have.", "I a pencil have.", "Have I a pencil."], "answer": 0}, {"id": "TA_089", "source": "Test 05 - Q8", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Put the words in order: 'colour / What / it / is / ?'", "options": ["What colour is it?", "Is it what colour?", "What is colour it?", "Colour what is it?"], "answer": 0}, {"id": "TA_090", "source": "Test 06 - Q8", "topic": "3. Dialogue & Sentence Ordering", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Put the words in order: 'chess / I / play / .'", "options": ["Play I chess.", "Chess I play.", "I chess play.", "I play chess."], "answer": 3}, {"id": "TA_091", "source": "Test 07 - Q8", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P1", "image": "", "stem": "What is the name of Mai's school?", "options": ["Kim Dong Primary School", "Chu Van An Primary School", "Le Loi Primary School", "Nguyen Du Primary School"], "answer": 1}, {"id": "TA_092", "source": "Test 08 - Q8", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P1", "image": "", "stem": "Who is Mai's friend?", "options": ["Quan", "Phong", "Nam", "Minh"], "answer": 2}, {"id": "TA_093", "source": "Test 09 - Q8", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P1", "image": "", "stem": "How old is Nam?", "options": ["Nine years old", "Six years old", "Seven years old", "Eight years old"], "answer": 3}, {"id": "TA_094", "source": "Test 10 - Q8", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P2", "image": "", "stem": "What does Minh look like?", "options": ["He has long black hair", "He is from Britain", "He is short and quiet", "He is tall and friendly"], "answer": 3}, {"id": "TA_095", "source": "Test 11 - Q8", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P2", "image": "", "stem": "Where are the friends in the photo?", "options": ["In the park", "At home", "In the zoo", "At school"], "answer": 3}, {"id": "TA_096", "source": "Test 12 - Q8", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P2", "image": "", "stem": "What do the friends love doing at break time?", "options": ["Playing together", "Sleeping in class", "Cooking lunch", "Cleaning the board"], "answer": 0}, {"id": "TA_097", "source": "Test 01 - Q9", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P3", "image": "", "stem": "What are Hoa's hobbies?", "options": ["Swimming and running", "Skipping and skating", "Singing and dancing", "Playing football and chess"], "answer": 2}, {"id": "TA_098", "source": "Test 02 - Q9", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P3", "image": "", "stem": "When do Quan and Hoa like drawing and painting?", "options": ["At break time", "At noon", "In the evening", "In the morning"], "answer": 2}, {"id": "TA_099", "source": "Test 03 - Q9", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P3", "image": "", "stem": "Where do they draw pictures together?", "options": ["In the living room", "In the library", "In the garden", "In the classroom"], "answer": 0}, {"id": "TA_100", "source": "Test 04 - Q9", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P4", "image": "", "stem": "What is the classroom like?", "options": ["Old and dirty", "Clean and bright", "Small and dark", "Big and noisy"], "answer": 1}, {"id": "TA_101", "source": "Test 05 - Q9", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P4", "image": "", "stem": "Which rooms are next to the library?", "options": ["The playground and the garden", "The computer room and the music room", "The art room and the gym", "The classroom and the gate"], "answer": 1}, {"id": "TA_102", "source": "Test 06 - Q9", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P4", "image": "", "stem": "Which room is NOT mentioned in Reading 4?", "options": ["Library", "Computer room", "Art room", "Music room"], "answer": 2}, {"id": "TA_103", "source": "Test 07 - Q9", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P5", "image": "", "stem": "How many notebooks are inside the school bag?", "options": ["Three notebooks", "One notebook", "Four notebooks", "Two notebooks"], "answer": 3}, {"id": "TA_104", "source": "Test 08 - Q9", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P5", "image": "", "stem": "What colour is the pencil case?", "options": ["Orange", "Blue", "Black", "Yellow"], "answer": 3}, {"id": "TA_105", "source": "Test 09 - Q9", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P5", "image": "", "stem": "What is inside the pencil case besides three pens?", "options": ["A ruler", "Two notebooks", "An eraser", "A school bag"], "answer": 2}, {"id": "TA_106", "source": "Test 10 - Q9", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P6", "image": "", "stem": "What are Nam and Phong doing?", "options": ["Reading books", "Playing badminton", "Playing football", "Playing chess"], "answer": 2}, {"id": "TA_107", "source": "Test 11 - Q9", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P6", "image": "", "stem": "Who is playing badminton?", "options": ["Mai and Linh", "Nam and Phong", "Linh and Phong", "Quan and Nam"], "answer": 0}, {"id": "TA_108", "source": "Test 12 - Q9", "topic": "4. Reading Comprehension (Units 1–10)", "level": "Mức 2", "passage_id": "P6", "image": "", "stem": "Where is Quan sitting to play chess?", "options": ["Near the school gate", "In the library", "In the classroom", "Under a big tree"], "answer": 3}, {"id": "TA_109", "source": "Test 01 - Q10", "topic": "5. Advanced English & Synthesis", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Read and choose the best answer: 'I use it to draw straight lines. It is long and plastic. What is it?'", "options": ["A notebook", "A school bag", "A ruler", "An eraser"], "answer": 2}, {"id": "TA_110", "source": "Test 02 - Q10", "topic": "5. Advanced English & Synthesis", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Read and choose the best answer: 'You have two of these on your head. You use them to listen to music. What are they?'", "options": ["Ears", "Hands", "Eyes", "Noses"], "answer": 0}, {"id": "TA_111", "source": "Test 03 - Q10", "topic": "5. Advanced English & Synthesis", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Read and choose the best answer: 'It is a big room at school. There are many computers on the desks. Pupils learn IT here. What room is it?'", "options": ["Music room", "Art room", "Computer room", "Playground"], "answer": 2}, {"id": "TA_112", "source": "Test 04 - Q10", "topic": "5. Advanced English & Synthesis", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Choose the correct sentence to describe two red pens:", "options": ["I have a red pens.", "My pens is red.", "My pens are red.", "My pen is red."], "answer": 2}, {"id": "TA_113", "source": "Test 05 - Q10", "topic": "5. Advanced English & Synthesis", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Choose the best response when your teacher says: 'Open your books and look at page ten, please!'", "options": ["Yes, teacher!", "I'm eight years old.", "Goodbye, teacher!", "It's a green book."], "answer": 0}, {"id": "TA_114", "source": "Test 06 - Q10", "topic": "5. Advanced English & Synthesis", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Look at the clue: 'Mix red and yellow together. What colour do you get?'", "options": ["Blue", "Orange", "Black", "Green"], "answer": 1}, {"id": "TA_115", "source": "Test 07 - Q10", "topic": "5. Advanced English & Synthesis", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Look at the clue: 'Mix blue and yellow together. What colour do you get?'", "options": ["Orange", "Purple", "Brown", "Green"], "answer": 3}, {"id": "TA_116", "source": "Test 08 - Q10", "topic": "5. Advanced English & Synthesis", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Complete the dialogue: A: '_____' – B: 'No, I don't. I have two pencils.'", "options": ["Are they your pens?", "What colour is your pen?", "Do you have a pen?", "Is this your pen?"], "answer": 2}, {"id": "TA_117", "source": "Test 09 - Q10", "topic": "5. Advanced English & Synthesis", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Put the words in order to make a meaningful question: 'you / May / ask / a / I / question / ?'", "options": ["May you ask I a question?", "Ask I may you a question?", "I may ask you a question?", "May I ask you a question?"], "answer": 3}, {"id": "TA_118", "source": "Test 10 - Q10", "topic": "5. Advanced English & Synthesis", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Read and solve: 'Nam has three blue pens. Mai has four red pens. How many pens do they have altogether?'", "options": ["Six pens", "Eight pens", "Five pens", "Seven pens"], "answer": 3}, {"id": "TA_119", "source": "Test 11 - Q10", "topic": "5. Advanced English & Synthesis", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Which sentence has a grammar mistake?", "options": ["She have a new yellow school bag.", "Do you have an orange ruler?", "They are my good friends.", "I have a new blue school bag."], "answer": 0}, {"id": "TA_120", "source": "Test 12 - Q10", "topic": "5. Advanced English & Synthesis", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Read the riddle: 'You do this activity in a swimming pool. You move your arms and legs in the water. What hobby is it?'", "options": ["Skipping", "Swimming", "Running", "Cycling"], "answer": 1}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let appMode = 'tv';
+let levelFilter = 'ALL';
+let currentList = [];
+let currentTitle = '';
+let idx = 0;
+let userAnswers = {};
+let revealed = {};
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('btnTheme').textContent =
+    document.body.classList.contains('light') ? '🌙 Giao diện Tối' : '☀️ Giao diện Sáng';
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function setMode(m) {
+  appMode = m;
+  document.getElementById('modeTV').classList.toggle('active', m === 'tv');
+  document.getElementById('modeStudent').classList.toggle('active', m === 'student');
+  document.body.classList.toggle('tv-mode', m === 'tv');
+}
+
+function setLevelFilter(lv, btn) {
+  levelFilter = lv;
+  document.querySelectorAll('.filter-bar .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTopics();
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  const topics = [...new Set(QUESTIONS.map(q => q.topic))].sort();
+  grid.innerHTML = '';
+  topics.forEach(t => {
+    const items = QUESTIONS.filter(q => q.topic === t && (levelFilter === 'ALL' || q.level === levelFilter));
+    if (items.length === 0) return;
+    const m1 = items.filter(q => q.level === 'Mức 1').length;
+    const m2 = items.filter(q => q.level === 'Mức 2').length;
+    const m3 = items.filter(q => q.level === 'Mức 3').length;
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.onclick = () => startQuiz(t, items);
+    card.innerHTML = `
+      <div class="topic-title">${t}</div>
+      <div class="topic-meta">
+        <span><b>${items.length}</b> câu trắc nghiệm</span>
+        <div style="display:flex;gap:5px">
+          ${m1 ? `<span class="badge b-m1">M1: ${m1}</span>` : ''}
+          ${m2 ? `<span class="badge b-m2">M2: ${m2}</span>` : ''}
+          ${m3 ? `<span class="badge b-m3">M3: ${m3}</span>` : ''}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function startRandomQuiz(n) {
+  let pool = QUESTIONS.filter(q => levelFilter === 'ALL' || q.level === levelFilter);
+  pool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(n, pool.length));
+  startQuiz(`Đề ôn tập ngẫu nhiên (${pool.length} câu)`, pool);
+}
+
+function startQuiz(title, list) {
+  currentTitle = title;
+  currentList = list;
+  idx = 0;
+  userAnswers = {};
+  revealed = {};
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('quizView').classList.remove('hidden');
+  document.body.classList.toggle('tv-mode', appMode === 'tv');
+  renderQuestion();
+}
+
+function restartCurrent() { startQuiz(currentTitle, currentList); }
+
+function goHome() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+}
+
+function togglePassage() {
+  const box = document.getElementById('passageBox');
+  if (!currentList[idx] || !currentList[idx].passage_id) return;
+  box.classList.toggle('hidden');
+}
+
+function renderQuestion() {
+  const q = currentList[idx];
+  document.getElementById('quizTitle').textContent = currentTitle;
+  document.getElementById('quizCounter').textContent = `Câu ${idx + 1} / ${currentList.length}`;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / currentList.length) * 100}%`;
+
+  const lvClass = q.level === 'Mức 1' ? 'b-m1' : (q.level === 'Mức 2' ? 'b-m2' : 'b-m3');
+  document.getElementById('qMeta').innerHTML = `
+    <span class="badge ${lvClass}">${q.level}</span>
+    <span>Nguồn: <b>${q.source}</b></span>
+  `;
+  document.getElementById('qStem').textContent = q.stem;
+  const imgEl = document.getElementById('qImg');
+  if (q.image) { imgEl.src = q.image; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
+
+  const pBox = document.getElementById('passageBox');
+  const pBtn = document.getElementById('btnPassage');
+  if (q.passage_id && PASSAGES[q.passage_id]) {
+    const p = PASSAGES[q.passage_id];
+    pBox.innerHTML = `<h3>📖 ${p.title}</h3>${p.content}`;
+    pBox.classList.remove('hidden');
+    pBtn.classList.remove('hidden');
+  } else {
+    pBox.classList.add('hidden');
+    pBtn.classList.add('hidden');
+  }
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const isRevealed = !!revealed[idx];
+  const chosen = userAnswers[idx];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (isRevealed) {
+      if (i === q.answer) btn.classList.add('correct');
+      else if (chosen === i) btn.classList.add('wrong');
+    }
+    btn.onclick = () => selectOption(i);
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('btnReveal').classList.toggle('hidden', appMode === 'student' && isRevealed);
+  document.getElementById('btnNext').textContent =
+    idx === currentList.length - 1 ? (appMode === 'student' ? 'Nộp bài & Xem điểm ✓' : 'Kết thúc ✓') : 'Câu tiếp theo →';
+}
+
+function selectOption(i) {
+  if (appMode === 'student' && revealed[idx]) return;
+  userAnswers[idx] = i;
+  revealed[idx] = true;
+  renderQuestion();
+}
+
+function revealAnswer() {
+  revealed[idx] = !revealed[idx];
+  renderQuestion();
+}
+
+function prevQ() { if (idx > 0) { idx--; renderQuestion(); } }
+function nextQ() {
+  if (idx < currentList.length - 1) { idx++; renderQuestion(); }
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+  let correct = 0;
+  const wrongItems = [];
+  currentList.forEach((q, i) => {
+    if (userAnswers[i] === q.answer) correct++;
+    else if (appMode === 'student') wrongItems.push({ q, chosen: userAnswers[i], num: i + 1 });
+  });
+  document.getElementById('scoreBig').textContent =
+    appMode === 'student' ? `${correct} / ${currentList.length}` : `Đã chiếu ${currentList.length} câu`;
+  document.getElementById('scoreMsg').textContent =
+    appMode === 'student'
+      ? `Tỉ lệ chính xác: ${Math.round((correct / currentList.length) * 100)}%`
+      : `Hoàn thành phần chữa bài chủ đề: ${currentTitle}`;
+
+  const rev = document.getElementById('reviewList');
+  if (wrongItems.length === 0) {
+    rev.innerHTML = appMode === 'student' ? '<p style="text-align:center;color:var(--green);font-weight:700">Xuất sắc! Không có câu nào sai.</p>' : '';
+  } else {
+    rev.innerHTML = '<h3 style="color:var(--red)">Các câu cần xem lại:</h3>' + wrongItems.map(w => `
+      <div class="review-item">
+        <div><b>Câu ${w.num} (${w.q.source}):</b> ${w.q.stem}</div>
+        <div style="margin-top:6px;font-size:0.95rem">
+          Bạn chọn: <b style="color:var(--red)">${w.chosen !== undefined ? LETTERS[w.chosen] + '. ' + w.q.options[w.chosen] : 'Chưa chọn'}</b>
+          &nbsp;|&nbsp; Đáp án đúng: <b style="color:var(--green)">${LETTERS[w.q.answer]}. ${w.q.options[w.q.answer]}</b>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') nextQ();
+  else if (e.key === 'ArrowLeft') prevQ();
+  else if (e.key === ' ') { e.preventDefault(); revealAnswer(); }
+  else if (e.key.toLowerCase() === 'p') togglePassage();
+  else if (e.key.toLowerCase() === 'f') toggleFullScreen();
+});
+
+setMode('tv');
+renderTopics();
+</script>
+</body>
+</html>

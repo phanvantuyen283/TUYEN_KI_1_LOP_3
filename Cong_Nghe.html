@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Cuối HK1 Lớp 3 – Công nghệ</title>
+<style>
+  :root {
+    --bg: #001d2e;
+    --card: #062a3f;
+    --card-hover: #0a3854;
+    --text: #eceff4;
+    --muted: #9bb4c7;
+    --accent: #00cece;
+    --gold: #d4af37;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: #124361;
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --gold: #b45309;
+    --green: #16a34a;
+    --red: #dc2626;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 24px;
+    background: rgba(0,0,0,0.22); border-bottom: 1px solid var(--border);
+  }
+  body.light header { background: #ffffff; }
+  .brand { font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+  .brand span { color: var(--accent); }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.95rem;
+    font-weight: 600; transition: all 0.15s;
+  }
+  button:hover { background: var(--card-hover); border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #001d2e; border-color: var(--accent); }
+  button.gold { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+
+  .mode-bar {
+    display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap;
+    background: var(--card); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .mode-btn { flex: 1; min-width: 220px; padding: 12px 16px; text-align: left; }
+  .mode-btn.active { border: 2px solid var(--accent); background: rgba(0,206,206,0.12); }
+  .mode-btn .m-title { font-size: 1.05rem; color: var(--accent); margin-bottom: 4px; }
+  .mode-btn .m-desc { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 7px 14px; border-radius: 20px; font-size: 0.9rem; }
+  .pill.active { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .topic-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .topic-title { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+  .topic-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--muted); }
+  .badge { padding: 3px 9px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+  .b-m1 { background: rgba(34,197,94,0.18); color: var(--green); }
+  .b-m2 { background: rgba(212,175,55,0.2); color: var(--gold); }
+  .b-m3 { background: rgba(239,68,68,0.2); color: var(--red); }
+
+  .hidden { display: none !important; }
+  .quiz-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .progress-wrap { width: 100%; height: 8px; background: var(--card); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+  .passage-box {
+    background: rgba(0,206,206,0.08); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 18px; max-height: 300px; overflow-y: auto;
+    line-height: 1.65; font-size: 1.05rem; white-space: pre-line;
+  }
+  .passage-box h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2rem; }
+
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .q-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+  .q-stem { font-size: 1.45rem; line-height: 1.5; font-weight: 600; margin-bottom: 20px; white-space: pre-line; }
+  body.tv-mode .q-stem { font-size: 1.9rem; }
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 750px) { .options-grid { grid-template-columns: 1fr; } .q-stem { font-size: 1.2rem; } }
+  .opt-btn {
+    text-align: left; padding: 15px 18px; border-radius: 12px; font-size: 1.12rem;
+    display: flex; align-items: center; gap: 14px; border: 2px solid var(--border);
+    background: rgba(255,255,255,0.03); line-height: 1.4;
+  }
+  body.tv-mode .opt-btn { font-size: 1.42rem; padding: 18px 22px; }
+  .opt-letter {
+    min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 800; background: var(--border); color: var(--text);
+  }
+  .opt-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.18); }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.18); }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+  .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .kbd-hint { font-size: 0.85rem; color: var(--muted); }
+  .result-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; }
+  .score-big { font-size: 3.5rem; font-weight: 800; color: var(--gold); margin: 12px 0; }
+  .review-list { text-align: left; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .review-item { padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.15); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Ôn tập Lớp 3 – Công nghệ <span>| Cuối Học kì 1 (KNTT)</span></div>
+  <div class="header-actions">
+    <a href="index.html" style="text-decoration:none"><button type="button">🏠 Trang chủ</button></a>
+    <button id="btnTheme" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
+    <button onclick="toggleFullScreen()">⛶ Toàn màn hình (F)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="homeView">
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeTV" onclick="setMode('tv')">
+        <div class="m-title">📺 Chế độ Chiếu Tivi (Giáo viên)</div>
+        <div class="m-desc">Chữ lớn, bấm Space hiện đáp án, bấm P mở/đóng bài đọc, mũi tên ← → chuyển câu.</div>
+      </button>
+      <button class="mode-btn" id="modeStudent" onclick="setMode('student')">
+        <div class="m-title">🎓 Chế độ Tự luyện (Học sinh)</div>
+        <div class="m-desc">100% câu tự luận đã chuyển thành trắc nghiệm A/B/C/D, chấm điểm & xem lại câu sai.</div>
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <span style="font-weight:700;color:var(--muted)">Lọc mức độ:</span>
+      <button class="pill active" onclick="setLevelFilter('ALL', this)">Tất cả (96 câu)</button>
+      <button class="pill" onclick="setLevelFilter('Mức 1', this)">Mức 1 - Nhận biết</button>
+      <button class="pill" onclick="setLevelFilter('Mức 2', this)">Mức 2 - Kết nối</button>
+      <button class="pill" onclick="setLevelFilter('Mức 3', this)">Mức 3 - Vận dụng</button>
+      <button class="pill gold" onclick="startRandomQuiz(15)">🎲 Đề ngẫu nhiên (15 câu)</button>
+    </div>
+
+    <div class="topic-grid" id="topicGrid"></div>
+  </div>
+
+  <div id="quizView" class="hidden">
+    <div class="quiz-topbar">
+      <button onclick="goHome()">← Chọn chủ đề khác</button>
+      <div id="quizTitle" style="font-weight:700;color:var(--gold)"></div>
+      <div id="quizCounter" style="font-weight:700;color:var(--accent)"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="passageBox" class="passage-box hidden"></div>
+
+    <div class="q-card">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-stem" id="qStem"></div>
+      <img id="qImg" style="display:none;max-width:100%;max-height:260px;margin:0 auto 20px;background:#fff;padding:10px;border-radius:10px" alt="Hình minh họa">
+      <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevQ()">← Câu trước</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btnPassage" class="hidden" onclick="togglePassage()">📖 Xem / Ẩn bài đọc (P)</button>
+        <button class="gold" id="btnReveal" onclick="revealAnswer()">👁️ Hiện đáp án (Space)</button>
+        <button class="primary" id="btnNext" onclick="nextQ()">Câu tiếp theo →</button>
+      </div>
+    </div>
+    <div class="kbd-hint" style="margin-top:12px;text-align:center">
+      Phím tắt chiếu Tivi: <b>← / →</b> chuyển câu • <b>Space</b> hiện đáp án • <b>P</b> mở bài đọc • <b>F</b> toàn màn hình
+    </div>
+  </div>
+
+  <div id="resultView" class="hidden">
+    <div class="result-box">
+      <h2>🎉 Hoàn thành bài ôn tập!</h2>
+      <div class="score-big" id="scoreBig">0 / 0</div>
+      <p id="scoreMsg" style="color:var(--muted);margin-bottom:20px"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="primary" onclick="restartCurrent()">🔄 Làm lại bộ này</button>
+        <button onclick="goHome()">🏠 Về trang chủ</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {};
+const QUESTIONS = [{"id": "CN_001", "source": "Đề 01 - Câu 1", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Đối tượng nào dưới đây thuộc thế giới tự nhiên (không do con người tạo ra)?", "options": ["Mặt Trời, dòng sông, cây cổ thụ", "Chiếc đèn học, quạt điện, tivi", "Xe đạp, ô tô, máy bay", "Ngôi nhà, cây cầu, con đường nhựa"], "answer": 0}, {"id": "CN_002", "source": "Đề 02 - Câu 1", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Sản phẩm nào dưới đây là sản phẩm công nghệ?", "options": ["Máy thu hình (tivi)", "Đám mây trên trời", "Hòn đá ven suối", "Con chim sẻ"], "answer": 0}, {"id": "CN_003", "source": "Đề 03 - Câu 1", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Sản phẩm công nghệ được tạo ra nhằm mục đích chính là gì?", "options": ["Phục vụ và nâng cao chất lượng cuộc sống của con người", "Thay thế hoàn toàn thiên nhiên trên Trái Đất", "Trang trí cho các khu rừng tự nhiên", "Làm tăng lượng rác thải trong gia đình"], "answer": 0}, {"id": "CN_004", "source": "Đề 04 - Câu 1", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trong các vật sau, vật nào thuộc tự nhiên?", "options": ["Con cá chép", "Bể cá kính", "Máy sục khí oxy", "Vợt vớt cá"], "answer": 0}, {"id": "CN_005", "source": "Đề 05 - Câu 1", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Sản phẩm công nghệ nào giúp con người di chuyển nhanh trên đường bộ?", "options": ["Xe máy, ô tô", "Thuyền buồm", "Máy bay phản lực", "Tàu ngầm"], "answer": 0}, {"id": "CN_006", "source": "Đề 06 - Câu 1", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Sản phẩm công nghệ nào giúp bảo quản thực phẩm tươi lâu trong gia đình?", "options": ["Tủ lạnh", "Bếp từ", "Nồi cơm điện", "Ấm siêu tốc"], "answer": 0}, {"id": "CN_007", "source": "Đề 07 - Câu 1", "topic": "2. Sử dụng đèn học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Tác dụng chính của đèn học là gì?", "options": ["Cung cấp ánh sáng tập trung, bảo vệ mắt khi học tập và làm việc", "Làm mát không khí trong phòng học", "Phát ra âm thanh để nghe tin tức", "Sưởi ấm căn phòng vào mùa đông"], "answer": 0}, {"id": "CN_008", "source": "Đề 08 - Câu 1", "topic": "2. Sử dụng đèn học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào của đèn học có tác dụng bảo vệ bóng đèn và tập trung ánh sáng xuống bàn học?", "options": ["Chụp đèn (chao đèn)", "Đế đèn", "Dây nguồn", "Công tắc"], "answer": 0}, {"id": "CN_009", "source": "Đề 09 - Câu 1", "topic": "2. Sử dụng đèn học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào giúp đèn học đứng vững trên mặt bàn?", "options": ["Đế đèn", "Thân đèn", "Bóng đèn", "Chụp đèn"], "answer": 0}, {"id": "CN_010", "source": "Đề 10 - Câu 1", "topic": "2. Sử dụng đèn học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào của đèn học dùng để điều chỉnh độ cao và hướng chiếu sáng?", "options": ["Thân đèn", "Đế đèn", "Phích cắm", "Bóng đèn"], "answer": 0}, {"id": "CN_011", "source": "Đề 11 - Câu 1", "topic": "2. Sử dụng đèn học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Để bật hoặc tắt đèn học, ta thao tác vào bộ phận nào?", "options": ["Công tắc", "Bóng đèn", "Chụp đèn", "Đế đèn"], "answer": 0}, {"id": "CN_012", "source": "Đề 12 - Câu 1", "topic": "2. Sử dụng đèn học", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi học bài, nên đặt đèn học ở phía nào đối với người thuận tay phải?", "options": ["Phía bên trái", "Phía bên phải", "Ngay chính giữa trước mặt", "Ở phía sau lưng"], "answer": 0}, {"id": "CN_013", "source": "Đề 01 - Câu 2", "topic": "3. Sử dụng quạt điện", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Tác dụng chính của quạt điện là gì?", "options": ["Tạo ra luồng gió làm mát và lưu thông không khí", "Chiếu sáng góc học tập", "Thu sóng phát thanh", "Hiển thị hình ảnh và âm thanh"], "answer": 0}, {"id": "CN_014", "source": "Đề 02 - Câu 2", "topic": "3. Sử dụng quạt điện", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào của quạt điện có tác dụng bảo vệ người dùng không chạm vào cánh quạt đang quay?", "options": ["Lồng quạt", "Đế quạt", "Thân quạt", "Dây nguồn"], "answer": 0}, {"id": "CN_015", "source": "Đề 03 - Câu 2", "topic": "3. Sử dụng quạt điện", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào của quạt điện quay để tạo ra gió?", "options": ["Cánh quạt", "Đế quạt", "Hộp động cơ", "Nút điều chỉnh tốc độ"], "answer": 0}, {"id": "CN_016", "source": "Đề 04 - Câu 2", "topic": "3. Sử dụng quạt điện", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào chứa động cơ điện giúp cánh quạt quay?", "options": ["Hộp động cơ (bầu quạt)", "Lồng quạt", "Đế quạt", "Dây nguồn"], "answer": 0}, {"id": "CN_017", "source": "Đề 05 - Câu 2", "topic": "3. Sử dụng quạt điện", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trên quạt điện, nút số 0 thường có chức năng gì?", "options": ["Tắt quạt", "Bật gió mạnh nhất", "Bật chế độ quay trái phải", "Bật đèn ngủ trên quạt"], "answer": 0}, {"id": "CN_018", "source": "Đề 06 - Câu 2", "topic": "3. Sử dụng quạt điện", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Loại quạt điện nào thường được gắn cố định trên trần nhà?", "options": ["Quạt trần", "Quạt bàn", "Quạt cây", "Quạt cầm tay"], "answer": 0}, {"id": "CN_019", "source": "Đề 07 - Câu 2", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Máy thu thanh (ra-đi-ô) cung cấp thông tin cho người nghe bằng hình thức nào?", "options": ["Âm thanh", "Hình ảnh chuyển động", "Văn bản in trên giấy", "Mùi hương"], "answer": 0}, {"id": "CN_020", "source": "Đề 08 - Câu 2", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Đài phát thanh truyền tín hiệu đến máy thu thanh thông qua môi trường nào?", "options": ["Sóng vô tuyến (sóng phát thanh)", "Đường ống dẫn nước", "Dây cáp quang dưới biển", "Đường ray tàu hỏa"], "answer": 0}, {"id": "CN_021", "source": "Đề 09 - Câu 2", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào của máy thu thanh giúp thu nhận tín hiệu sóng từ đài phát thanh?", "options": ["Ăng-ten", "Loa", "Nút nguồn", "Ngăn chứa pin"], "answer": 0}, {"id": "CN_022", "source": "Đề 10 - Câu 2", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào của máy thu thanh phát ra âm thanh để tai người nghe được?", "options": ["Loa", "Ăng-ten", "Nút dò kênh", "Vỏ máy"], "answer": 0}, {"id": "CN_023", "source": "Đề 11 - Câu 2", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Nút điều chỉnh âm lượng (Volume) trên máy thu thanh dùng để làm gì?", "options": ["Tăng hoặc giảm độ to, nhỏ của âm thanh", "Thay đổi kênh phát thanh", "Tắt nguồn hoàn toàn", "Kéo dài ăng-ten"], "answer": 0}, {"id": "CN_024", "source": "Đề 12 - Câu 2", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Chương trình nào dưới đây thường được phát trên máy thu thanh?", "options": ["Bản tin thời sự, ca nhạc, kể chuyện thiếu nhi", "Phim hoạt hình có hình ảnh màu sắc", "Trò chơi điện tử tương tác", "Bài kiểm tra trắc nghiệm trên giấy"], "answer": 0}, {"id": "CN_025", "source": "Đề 01 - Câu 3", "topic": "5. Sử dụng máy thu hình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Máy thu hình (tivi) cung cấp thông tin cho người xem bằng hình thức nào?", "options": ["Cả hình ảnh và âm thanh", "Chỉ có âm thanh", "Chỉ có hình ảnh tĩnh", "Chỉ có chữ viết"], "answer": 0}, {"id": "CN_026", "source": "Đề 02 - Câu 3", "topic": "5. Sử dụng máy thu hình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Thiết bị nào giúp người dùng bật, tắt và chuyển kênh tivi từ xa?", "options": ["Điều khiển từ xa (Remote)", "Ăng-ten ngoài trời", "Ổ cắm điện", "Khăn lau màn hình"], "answer": 0}, {"id": "CN_027", "source": "Đề 03 - Câu 3", "topic": "5. Sử dụng máy thu hình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào của tivi hiển thị hình ảnh cho người xem?", "options": ["Màn hình", "Loa", "Chân đế", "Dây nguồn"], "answer": 0}, {"id": "CN_028", "source": "Đề 04 - Câu 3", "topic": "5. Sử dụng máy thu hình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trên điều khiển từ xa của tivi, nút màu đỏ có biểu tượng vòng tròn hở với vạch đứng dùng để làm gì?", "options": ["Bật hoặc tắt tivi", "Tăng âm lượng", "Chuyển sang kênh tiếp theo", "Tắt tiếng tạm thời"], "answer": 0}, {"id": "CN_029", "source": "Đề 05 - Câu 3", "topic": "5. Sử dụng máy thu hình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Nút có kí hiệu CH+ / CH- trên điều khiển tivi dùng để làm gì?", "options": ["Chuyển đổi các kênh truyền hình", "Tăng giảm độ sáng màn hình", "Tăng giảm âm lượng", "Hẹn giờ tắt tivi"], "answer": 0}, {"id": "CN_030", "source": "Đề 06 - Câu 3", "topic": "5. Sử dụng máy thu hình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Nút có kí hiệu VOL+ / VOL- trên điều khiển tivi dùng để làm gì?", "options": ["Tăng hoặc giảm âm lượng của tivi", "Chuyển kênh truyền hình", "Mở danh sách ứng dụng", "Tắt nguồn tivi"], "answer": 0}, {"id": "CN_031", "source": "Đề 07 - Câu 3", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Tình huống nào dưới đây có thể gây mất an toàn khi sử dụng đồ dùng điện trong gia đình?", "options": ["Dùng tay ướt chạm vào ổ cắm điện hoặc phích cắm", "Rút phích cắm bằng cách cầm vào phần nhựa cách điện", "Tắt thiết bị điện khi không sử dụng", "Báo cho người lớn khi thấy dây điện bị hở"], "answer": 0}, {"id": "CN_032", "source": "Đề 08 - Câu 3", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi sử dụng dao, kéo sắc nhọn trong gia đình, em cần lưu ý điều gì?", "options": ["Cầm vào phần cán, không đùa nghịch hay chĩa mũi nhọn vào người khác", "Cầm vào lưỡi dao để đưa cho người khác", "Vừa cầm kéo chạy nhảy vừa cười đùa", "Để dao kéo bừa bãi trên ghế ngồi"], "answer": 0}, {"id": "CN_033", "source": "Đề 09 - Câu 3", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Đồ vật nào dưới đây dễ gây bỏng nhiệt nếu chạm tay trực tiếp khi đang hoạt động?", "options": ["Bàn là (bàn ủi) đang cắm điện và ấm nước vừa đun sôi", "Chiếc quạt bàn đang tắt", "Cuốn sách giáo khoa trên bàn", "Chiếc gối bông trên giường"], "answer": 0}, {"id": "CN_034", "source": "Đề 10 - Câu 3", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi thấy dây dẫn điện của quạt điện bị chuột cắn hở lõi đồng, em nên làm gì?", "options": ["Không chạm vào dây điện và báo ngay cho bố mẹ sửa chữa", "Dùng tay không cuốn băng dính lại", "Cắm điện thử xem quạt còn chạy không", "Lấy kéo cắt đứt đoạn dây đó"], "answer": 0}, {"id": "CN_035", "source": "Đề 11 - Câu 3", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khoảng cách ngồi xem tivi an toàn để bảo vệ thị lực cho học sinh lớp 3 là:", "options": ["Cách màn hình tivi từ 2 m đến 3 m (tùy kích thước màn hình)", "Ngồi sát màn hình cách 30 cm", "Nằm ngửa ngay dưới chân kệ tivi", "Ngồi lệch hẳn sang một bên sát tường"], "answer": 0}, {"id": "CN_036", "source": "Đề 12 - Câu 3", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Vì sao không nên nhìn trực tiếp vào bóng đèn học đang bật sáng ở khoảng cách quá gần?", "options": ["Ánh sáng mạnh chiếu thẳng vào mắt sẽ gây chói và hại thị lực", "Làm bóng đèn nhanh bị cháy hỏng", "Làm tốn nhiều điện năng hơn", "Khiến đèn học bị đổ xuống bàn"], "answer": 0}, {"id": "CN_037", "source": "Đề 01 - Câu 4", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Con người đã sáng tạo ra sản phẩm công nghệ nào dựa trên việc quan sát loài chim bay trên bầu trời?", "options": ["Máy bay", "Tàu thủy", "Xe đạp", "Tủ lạnh"], "answer": 0}, {"id": "CN_038", "source": "Đề 02 - Câu 4", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Mối quan hệ giữa tự nhiên và công nghệ được thể hiện như thế nào?", "options": ["Con người sử dụng vật liệu từ tự nhiên và học hỏi tự nhiên để tạo ra sản phẩm công nghệ", "Tự nhiên được tạo ra từ các sản phẩm công nghệ trong nhà máy", "Tự nhiên và công nghệ không có bất kì mối liên hệ nào", "Công nghệ luôn phá hủy hoàn toàn thế giới tự nhiên"], "answer": 0}, {"id": "CN_039", "source": "Đề 03 - Câu 4", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Cặp đối tượng nào sau đây gồm một đối tượng tự nhiên và một sản phẩm công nghệ có chức năng tương tự?", "options": ["Ánh sáng Mặt Trời – Đèn điện", "Cái bàn – Cái ghế", "Dòng sông – Ngọn núi", "Quạt điện – Máy điều hòa"], "answer": 0}, {"id": "CN_040", "source": "Đề 04 - Câu 4", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao chúng ta cần sử dụng tiết kiệm và giữ gìn các sản phẩm công nghệ trong gia đình?", "options": ["Giúp kéo dài tuổi thọ đồ dùng, tiết kiệm chi phí và bảo vệ tài nguyên thiên nhiên", "Để không bao giờ phải mua đồ dùng mới", "Vì sản phẩm công nghệ không thể sửa chữa được", "Để nhà cửa luôn trống trải"], "answer": 0}, {"id": "CN_041", "source": "Đề 05 - Câu 4", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Sản phẩm công nghệ nào dưới đây giúp con người kết nối, trò chuyện với người thân ở xa?", "options": ["Điện thoại thông minh", "Nồi cơm điện", "Bàn là điện", "Máy hút bụi"], "answer": 0}, {"id": "CN_042", "source": "Đề 06 - Câu 4", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong sân trường có cây phượng, ghế đá, cột cờ và vòi nước. Đối tượng nào thuộc thế giới tự nhiên?", "options": ["Cây phượng", "Ghế đá", "Cột cờ", "Vòi nước"], "answer": 0}, {"id": "CN_043", "source": "Đề 07 - Câu 4", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Công nghệ giúp ích gì cho hoạt động học tập của học sinh lớp 3?", "options": ["Cung cấp đèn học chiếu sáng, máy tính và tivi hỗ trợ học trực quan sinh động", "Giúp học sinh không cần phải đọc sách và làm bài tập", "Tự động viết thay bài tập về nhà cho học sinh", "Thay thế hoàn toàn vai trò giảng dạy của thầy cô giáo"], "answer": 0}, {"id": "CN_044", "source": "Đề 08 - Câu 4", "topic": "1. Tự nhiên và công nghệ", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi sử dụng các sản phẩm công nghệ trong gia đình, thái độ nào là đúng đắn?", "options": ["Sử dụng đúng cách, an toàn, tiết kiệm và giữ gìn vệ sinh", "Bật tất cả các thiết bị điện cùng lúc suốt cả ngày", "Tháo rời các bộ phận bên trong thiết bị để nghịch", "Vừa ăn uống vừa làm đổ nước lên thiết bị điện"], "answer": 0}, {"id": "CN_045", "source": "Đề 09 - Câu 4", "topic": "2. Sử dụng đèn học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao người thuận tay phải nên đặt đèn học ở phía bên trái khi viết bài?", "options": ["Để tay phải khi viết không tạo bóng râm che khuất trang vở", "Để đèn học không chiếm diện tích mặt bàn", "Để công tắc đèn luôn nằm gần tay trái", "Để ánh sáng chiếu thẳng vào mắt người ngồi"], "answer": 0}, {"id": "CN_046", "source": "Đề 10 - Câu 4", "topic": "2. Sử dụng đèn học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Thứ tự các bước đúng khi bật đèn học để sử dụng là:", "options": ["Đặt đèn đúng vị trí -> Cắm phích điện -> Bật công tắc -> Điều chỉnh độ cao, hướng chiếu sáng", "Bật công tắc -> Cắm phích điện -> Điều chỉnh bóng đèn -> Đặt đèn lên bàn", "Tháo chụp đèn -> Cắm phích điện -> Bật công tắc -> Nhìn vào bóng đèn", "Cắm phích điện -> Dùng tay chạm vào bóng đèn -> Bật công tắc"], "answer": 0}, {"id": "CN_047", "source": "Đề 11 - Câu 4", "topic": "2. Sử dụng đèn học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi không sử dụng đèn học nữa, em cần thực hiện thao tác nào để đảm bảo an toàn và tiết kiệm điện?", "options": ["Tắt công tắc đèn và rút phích cắm điện ra khỏi ổ cắm", "Chỉ cần xoay chụp đèn úp xuống mặt bàn", "Lấy khăn vải phủ kín lên bóng đèn đang sáng", "Để đèn sáng suốt đêm cho đến sáng hôm sau"], "answer": 0}, {"id": "CN_048", "source": "Đề 12 - Câu 4", "topic": "2. Sử dụng đèn học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Điều chỉnh độ sáng của đèn học như thế nào là hợp lí nhất?", "options": ["Độ sáng vừa phải, dịu mắt, không quá tối cũng không quá chói", "Chỉnh độ sáng tối đa trong mọi điều kiện", "Chỉnh độ sáng mờ nhất để tiết kiệm điện", "Bật tắt đèn liên tục khi đang đọc sách"], "answer": 0}, {"id": "CN_049", "source": "Đề 01 - Câu 5", "topic": "2. Sử dụng đèn học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi thấy bóng đèn học nhấp nháy liên tục hoặc không sáng, em nên làm gì?", "options": ["Tắt công tắc, rút phích cắm và nhờ người lớn kiểm tra, thay thế", "Tự ý dùng tay vặn tháo bóng đèn khi đang cắm điện", "Dùng bút chì gõ mạnh vào bóng đèn", "Tiếp tục cố gắng đọc sách dưới ánh đèn nhấp nháy"], "answer": 0}, {"id": "CN_050", "source": "Đề 02 - Câu 5", "topic": "2. Sử dụng đèn học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Bóng đèn LED hiện nay thường được dùng cho đèn học vì ưu điểm nào?", "options": ["Ánh sáng ổn định, ít tỏa nhiệt, tiết kiệm điện và bền", "Tỏa ra rất nhiều nhiệt giúp sưởi ấm tay", "Phát ra nhiều tia sáng nhấp nháy liên tục", "Rất dễ vỡ khi chạm nhẹ"], "answer": 0}, {"id": "CN_051", "source": "Đề 03 - Câu 5", "topic": "2. Sử dụng đèn học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi vệ sinh lau bụi cho đèn học, cần lưu ý nguyên tắc an toàn nào?", "options": ["Ngắt nguồn điện (rút phích cắm), đợi bóng đèn nguội hẳn rồi dùng khăn khô mềm lau nhẹ", "Dùng khăn ướt lau ngay khi đèn đang bật sáng", "Nhúng cả chiếc đèn học vào chậu nước xà phòng", "Xịt nước trực tiếp vào công tắc và đui đèn"], "answer": 0}, {"id": "CN_052", "source": "Đề 04 - Câu 5", "topic": "2. Sử dụng đèn học", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu người học thuận tay trái thì nên đặt đèn học ở phía nào của bàn học?", "options": ["Phía bên phải", "Phía bên trái", "Ngay phía sau lưng", "Dưới gầm bàn học"], "answer": 0}, {"id": "CN_053", "source": "Đề 05 - Câu 5", "topic": "3. Sử dụng quạt điện", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Thứ tự các bước đúng khi sử dụng quạt điện là:", "options": ["Đặt quạt trên mặt phẳng vững chắc -> Cắm phích điện -> Bật nút chọn tốc độ gió -> Điều chỉnh hướng gió", "Bật nút tốc độ gió -> Cắm phích điện -> Di chuyển quạt khắp phòng", "Tháo lồng quạt -> Cắm phích điện -> Bấm nút quay", "Cắm phích điện -> Chạm tay kiểm tra cánh quạt -> Bấm nút tắt"], "answer": 0}, {"id": "CN_054", "source": "Đề 06 - Câu 5", "topic": "3. Sử dụng quạt điện", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao phải đặt quạt bàn hoặc quạt cây trên bề mặt bằng phẳng, vững chắc?", "options": ["Để quạt không bị rung lắc, nghiêng đổ gây hỏng quạt và mất an toàn", "Để quạt quay nhanh gấp đôi bình thường", "Để dây điện không chạm xuống sàn nhà", "Để cánh quạt không phát ra tiếng gió"], "answer": 0}, {"id": "CN_055", "source": "Đề 07 - Câu 5", "topic": "3. Sử dụng quạt điện", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi đang đi ngoài trời nắng nóng về và ra nhiều mồ hôi, em nên sử dụng quạt điện như thế nào?", "options": ["Lau khô mồ hôi, bật quạt ở mức gió nhẹ và không để quạt thổi thẳng trực tiếp vào mặt", "Bật quạt ở mức gió mạnh nhất và ngồi sát ngay trước lồng quạt", "Tạt nước lạnh lên người rồi bật quạt số lớn nhất", "Đứng sát phía sau hộp động cơ của quạt"], "answer": 0}, {"id": "CN_056", "source": "Đề 08 - Câu 5", "topic": "3. Sử dụng quạt điện", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nút tuốc-năng (hoặc nút Oscillation / Swing) trên quạt điện có chức năng gì?", "options": ["Điều khiển quạt quay sang hai bên để làm mát đều không gian rộng", "Tăng tốc độ quay của cánh quạt lên mức cao nhất", "Bật đèn báo hiệu trên thân quạt", "Hẹn giờ tự động tắt quạt sau 1 tiếng"], "answer": 0}, {"id": "CN_057", "source": "Đề 09 - Câu 5", "topic": "3. Sử dụng quạt điện", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hành động nào sau đây rất nguy hiểm khi quạt điện đang hoạt động?", "options": ["Đưa ngón tay, que hoặc bút chì vào khe lồng quạt", "Bấm nút thay đổi tốc độ gió từ số 1 sang số 2", "Ngồi cách quạt một khoảng hợp lí để học bài", "Nhấn nút cho quạt đứng yên một hướng"], "answer": 0}, {"id": "CN_058", "source": "Đề 10 - Câu 5", "topic": "3. Sử dụng quạt điện", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi ngủ ban đêm, nên sử dụng quạt điện như thế nào để bảo vệ sức khỏe?", "options": ["Bật chế độ gió nhẹ, cho quạt quay đều và hẹn giờ tắt nếu trời gần sáng se lạnh", "Chĩa thẳng luồng gió mạnh nhất vào đầu và ngực suốt cả đêm", "Đặt quạt ngay trên giường ngủ bên cạnh gối", "Đắp chăn kín đầu và bật quạt số lớn nhất"], "answer": 0}, {"id": "CN_059", "source": "Đề 11 - Câu 5", "topic": "3. Sử dụng quạt điện", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Muốn di chuyển quạt điện sang vị trí khác trong phòng, em cần làm gì trước tiên?", "options": ["Tắt quạt và rút phích cắm điện ra khỏi ổ cắm", "Cầm lồng quạt kéo lê khi cánh quạt vẫn đang quay", "Giật mạnh dây nguồn để rút phích cắm từ xa", "Nhờ bạn giữ chặt cánh quạt rồi mới bê đi"], "answer": 0}, {"id": "CN_060", "source": "Đề 12 - Câu 5", "topic": "3. Sử dụng quạt điện", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Sau một thời gian sử dụng, cánh quạt và lồng quạt bám nhiều bụi bẩn. Việc vệ sinh quạt sạch sẽ có tác dụng gì?", "options": ["Giúp luồng gió thổi ra sạch sẽ, bảo vệ đường hô hấp và giúp quạt hoạt động bền hơn", "Làm cánh quạt quay chậm lại để tiết kiệm điện", "Làm đổi màu sơn của lồng quạt", "Giúp quạt tự động chuyển thành máy sưởi"], "answer": 0}, {"id": "CN_061", "source": "Đề 01 - Câu 6", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Máy thu thanh hoạt động được nhờ nguồn năng lượng nào?", "options": ["Pin hoặc điện lưới (tùy loại máy)", "Năng lượng gió từ quạt điện", "Nước nóng đổ vào bình chứa", "Than củi đốt nóng"], "answer": 0}, {"id": "CN_062", "source": "Đề 02 - Câu 6", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Để nghe rõ chương trình yêu thích trên máy thu thanh, người dùng cần thực hiện thao tác nào?", "options": ["Bật nguồn, chọn băng tần (AM/FM), dò đúng tần số đài và điều chỉnh âm lượng vừa nghe", "Vặn âm lượng lên mức to nhất rồi tắt nguồn", "Đóng kín ăng-ten và đặt máy trong tủ sắt", "Tháo hết pin ra rồi bấm nút dò kênh"], "answer": 0}, {"id": "CN_063", "source": "Đề 03 - Câu 6", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi nghe máy thu thanh ở nơi công cộng hoặc khi trong nhà có người đang nghỉ ngơi, em nên làm gì?", "options": ["Điều chỉnh âm lượng vừa đủ nghe hoặc sử dụng tai nghe", "Mở loa hết cỡ để mọi người xung quanh cùng nghe", "Đặt máy thu thanh ngay sát cửa phòng người đang ngủ", "Vừa mở loa to vừa hát theo thật lớn"], "answer": 0}, {"id": "CN_064", "source": "Đề 04 - Câu 6", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao khi sử dụng máy thu thanh dùng sóng FM, người ta thường kéo dài ăng-ten và đặt máy ở nơi thoáng?", "options": ["Để thu sóng phát thanh ổn định, âm thanh rõ nét không bị rè nhiễu", "Để trang trí cho chiếc máy trông đẹp mắt hơn", "Để làm tay cầm khi xách máy đi dạo", "Để tiết kiệm pin cho máy"], "answer": 0}, {"id": "CN_065", "source": "Đề 05 - Câu 6", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nội dung nào dưới đây là lợi ích thiết thực của máy thu thanh đối với người dân?", "options": ["Cập nhật nhanh thông tin thời tiết, phòng chống thiên tai, tin tức và giải trí", "Giúp nấu chín thức ăn nhanh chóng", "Chiếu sáng đường đi vào ban đêm", "In ấn sách giáo khoa cho học sinh"], "answer": 0}, {"id": "CN_066", "source": "Đề 06 - Câu 6", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu máy thu thanh dùng pin lâu ngày không sử dụng, ta nên làm gì để bảo quản máy?", "options": ["Tháo pin ra khỏi máy và cất máy ở nơi khô ráo, thoáng mát", "Ngâm máy trong nước để làm sạch bụi bẩn", "Để nguyên pin cũ bên trong máy suốt nhiều năm", "Đặt máy ở nơi ẩm ướt hoặc dưới ánh nắng trực tiếp"], "answer": 0}, {"id": "CN_067", "source": "Đề 07 - Câu 6", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trên máy thu thanh, hai băng tần phổ biến thường gặp là gì?", "options": ["FM và AM", "HD và 4K", "LED và LCD", "AC và DC"], "answer": 0}, {"id": "CN_068", "source": "Đề 08 - Câu 6", "topic": "4. Sử dụng máy thu thanh", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi nghe bản tin dự báo thời tiết trên máy thu thanh báo sắp có bão lớn, gia đình em cần làm gì?", "options": ["Chủ động chằng chống nhà cửa, dự trữ nhu yếu phẩm và theo dõi hướng dẫn phòng tránh bão", "Rủ nhau ra bờ biển ngắm sóng lớn", "Tắt hết các phương tiện thông tin liên lạc", "Đi câu cá ở sông suối vắng người"], "answer": 0}, {"id": "CN_069", "source": "Đề 09 - Câu 6", "topic": "5. Sử dụng máy thu hình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hành động nào sau đây thể hiện cách xem tivi khoa học, bảo vệ sức khỏe của học sinh?", "options": ["Xem các chương trình phù hợp lứa tuổi, ngồi đúng khoảng cách và không xem quá 30–45 phút mỗi lần", "Xem tivi liên tục 4–5 tiếng đồng hồ vào buổi tối trước khi đi ngủ", "Tắt hết đèn trong phòng tối om rồi ngồi sát tivi xem phim", "Vừa ăn cơm vừa chăm chú xem tivi không nhai kĩ"], "answer": 0}, {"id": "CN_070", "source": "Đề 10 - Câu 6", "topic": "5. Sử dụng máy thu hình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nút có biểu tượng chiếc loa gạch chéo (Mute) trên điều khiển tivi có chức năng gì?", "options": ["Tắt tiếng tạm thời mà vẫn giữ hình ảnh trên màn hình", "Tắt hoàn toàn nguồn điện của tivi", "Chuyển sang kênh thiếu nhi", "Tăng âm lượng lên mức cao nhất"], "answer": 0}, {"id": "CN_071", "source": "Đề 11 - Câu 6", "topic": "5. Sử dụng máy thu hình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi điều khiển từ xa của tivi bấm không có tác dụng, nguyên nhân thường gặp nhất là gì?", "options": ["Điều khiển hết pin hoặc lắp pin sai cực", "Màn hình tivi bị bẩn", "Âm lượng tivi đang để ở mức nhỏ", "Kênh truyền hình đang quảng cáo"], "answer": 0}, {"id": "CN_072", "source": "Đề 12 - Câu 6", "topic": "5. Sử dụng máy thu hình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Chương trình truyền hình nào phù hợp nhất với học sinh lớp 3?", "options": ["Chương trình khoa học vui, thế giới động vật, phim hoạt hình thiếu nhi", "Phim kinh dị dành cho người lớn lúc nửa đêm", "Bản tin phân tích thị trường chứng khoán chuyên sâu", "Các chương trình có nội dung bạo lực"], "answer": 0}, {"id": "CN_073", "source": "Đề 01 - Câu 7", "topic": "5. Sử dụng máy thu hình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi vệ sinh màn hình tivi, em nên sử dụng vật dụng nào để không làm trầy xước màn hình?", "options": ["Khăn vải mềm, khô hoặc dung dịch chuyên dụng lau màn hình", "Bùi nhùi sắt cọ nồi và bột giặt", "Giấy nhám mịn", "Khăn ướt đẫm nước xà phòng"], "answer": 0}, {"id": "CN_074", "source": "Đề 02 - Câu 7", "topic": "5. Sử dụng máy thu hình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Đài Truyền hình Việt Nam có tên viết tắt là gì?", "options": ["VTV", "VOV", "TTXVN", "VFF"], "answer": 0}, {"id": "CN_075", "source": "Đề 03 - Câu 7", "topic": "5. Sử dụng máy thu hình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Để hướng điều khiển từ xa hoạt động tốt khi bấm chuyển kênh, em cần thực hiện thế nào?", "options": ["Hướng đầu phát tín hiệu của điều khiển thẳng về phía mắt nhận tín hiệu trên tivi và không có vật cản", "Quay ngược đầu điều khiển về phía tường sau lưng", "Che kín đầu điều khiển bằng bàn tay khi bấm", "Đứng ở phòng khác đóng kín cửa rồi bấm"], "answer": 0}, {"id": "CN_076", "source": "Đề 04 - Câu 7", "topic": "5. Sử dụng máy thu hình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Việc xem tivi quá khuya ảnh hưởng như thế nào đến học sinh lớp 3?", "options": ["Gây mỏi mắt, thiếu ngủ, mệt mỏi và giảm tập trung học tập vào ngày hôm sau", "Giúp học sinh cao lớn nhanh hơn", "Giúp mắt nhìn rõ hơn trong bóng tối", "Giúp nhớ bài học lâu hơn"], "answer": 0}, {"id": "CN_077", "source": "Đề 05 - Câu 7", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Biểu hiện nào dưới đây cảnh báo nguy cơ mất an toàn điện trong gia đình?", "options": ["Ổ cắm điện phát ra tia lửa, có mùi khét hoặc bị nứt vỡ vỏ nhựa", "Phích cắm được cắm chắc chắn vào ổ điện", "Dây dẫn điện có vỏ bọc cách điện nguyên vẹn", "Các thiết bị điện được tắt sau khi dùng"], "answer": 0}, {"id": "CN_078", "source": "Đề 06 - Câu 7", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao không nên cắm quá nhiều thiết bị điện công suất lớn vào cùng một ổ cắm điện?", "options": ["Dễ gây quá tải, nóng chảy dây dẫn và chập cháy điện", "Làm các thiết bị chạy chậm hơn bình thường", "Làm giảm độ sáng của bóng đèn đường", "Khiến ổ cắm tự động ngắt tiếng tivi"], "answer": 0}, {"id": "CN_079", "source": "Đề 07 - Câu 7", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi muốn rút phích cắm điện ra khỏi ổ cắm, thao tác đúng và an toàn là:", "options": ["Một tay giữ nhẹ ổ cắm, tay kia cầm chắc phần vỏ nhựa của phích cắm rút thẳng ra", "Cầm vào phần dây dẫn điện giật mạnh từ xa", "Dùng hai ngón tay chạm vào hai chân kim loại của phích cắm khi rút", "Dùng que sắt bẩy phích cắm ra"], "answer": 0}, {"id": "CN_080", "source": "Đề 08 - Câu 7", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong nhà bếp, để phòng tránh bỏng, các vật dụng chứa nước nóng như phích nước sôi, nồi canh nóng cần đặt ở đâu?", "options": ["Đặt ở nơi chắc chắn, cao ráo, xa tầm với của trẻ nhỏ", "Đặt ngay dưới nền nhà giữa lối đi lại", "Đặt trên mép bàn chênh vênh", "Đặt cạnh khu vực vui chơi của em bé"], "answer": 0}, {"id": "CN_081", "source": "Đề 09 - Câu 7", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu không may bị bỏng nhẹ do chạm vào vật nóng, cách sơ cứu ban đầu đúng nhất là:", "options": ["Ngâm hoặc xả vùng da bị bỏng dưới vòi nước mát sạch khoảng 15–20 phút rồi báo người lớn", "Bôi kem đánh răng hoặc nước mắm lên vết bỏng", "Chọc vỡ ngay các nốt phồng rộp trên da", "Chườm đá lạnh trực tiếp thật lâu lên vết bỏng"], "answer": 0}, {"id": "CN_082", "source": "Đề 10 - Câu 7", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi sử dụng điện thoại thông minh hoặc máy tính bảng đang cắm sạc pin, hành động nào là cực kì nguy hiểm?", "options": ["Vừa cắm sạc pin vừa chơi game hoặc gọi điện thoại", "Đợi pin sạc đầy, rút sạc rồi mới sử dụng", "Sử dụng bộ sạc chính hãng đảm bảo an toàn", "Đặt thiết bị ở nơi thoáng mát khi đang sạc"], "answer": 0}, {"id": "CN_083", "source": "Đề 11 - Câu 7", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao trẻ em không nên tự ý mở nắp sau của các thiết bị điện như tivi, quạt điện, đèn học?", "options": ["Vì bên trong chứa các mạch điện có thể gây điện giật nguy hiểm và làm hỏng thiết bị", "Vì bên trong có nhiều bụi bẩn làm bẩn quần áo", "Vì mở nắp sau sẽ làm mất sóng truyền hình", "Vì nắp sau được gắn bằng keo không thể mở"], "answer": 0}, {"id": "CN_084", "source": "Đề 12 - Câu 7", "topic": "6. An toàn với môi trường công nghệ trong gia đình", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi phát hiện người thân trong nhà bị điện giật, việc đầu tiên cần làm là gì?", "options": ["Nhanh chóng ngắt cầu dao/áp-tô-mát tổng hoặc dùng gậy gỗ khô gạt dây điện ra, tuyệt đối không chạm tay trực tiếp vào nạn nhân", "Chạy lại ôm chặt lấy nạn nhân kéo ra ngay lập tức", "Dùng thanh sắt để gạt dây điện ra khỏi người nạn nhân", "Đổ nước vào người nạn nhân để làm mát"], "answer": 0}, {"id": "CN_085", "source": "Đề 01 - Câu 8", "topic": "7. Vận dụng tổng hợp Công nghệ", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Buổi tối, bạn Minh ngồi học bài ở bàn học đặt sát tường bên phải. Minh thuận tay phải nhưng lại đặt đèn học ở góc phải phía trước mặt. Minh thấy bóng bàn tay luôn che mờ chữ khi viết. Minh nên điều chỉnh thế nào cho đúng?", "options": ["Chuyển đèn học sang phía bên trái bàn học và điều chỉnh chụp đèn hướng ánh sáng xuống trang vở", "Tăng độ sáng bóng đèn lên gấp đôi và cúi sát mặt xuống vở", "Chuyển sang viết bằng tay trái để không bị che bóng", "Tắt đèn học và chỉ dùng ánh sáng từ màn hình tivi"], "answer": 0}, {"id": "CN_086", "source": "Đề 02 - Câu 8", "topic": "7. Vận dụng tổng hợp Công nghệ", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Trong một ngày hè nóng bức, nhiệt độ ngoài trời lên tới 39 °C. Bạn Lan đi đá bóng về mồ hôi ướt đẫm áo, liền chạy vào nhà bật quạt cây ở mức số 3 (mạnh nhất) và ngồi sát cách quạt 30 cm. Cách làm của Lan có hại gì và nên sửa thế nào?", "options": ["Dễ gây cảm lạnh, sốc nhiệt và khô họng; Lan nên lau khô mồ hôi, nghỉ ngơi vài phút rồi bật quạt số nhỏ và để quạt quay đều ở khoảng cách hợp lí", "Làm quạt điện bị cháy động cơ ngay lập tức; Lan nên bật cùng lúc 3 chiếc quạt", "Làm tốn nhiều điện năng; Lan nên ngồi sát phía sau quạt", "Không có hại gì nhưng Lan nên uống ngay một cốc nước đá thật lạnh"], "answer": 0}, {"id": "CN_087", "source": "Đề 03 - Câu 8", "topic": "7. Vận dụng tổng hợp Công nghệ", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Nhà ông nội ở quê có một chiếc máy thu thanh dùng pin. Khi ông bật máy để nghe bản tin thời sự buổi sáng thì tiếng phát ra rất nhỏ và bị rè, ngắt quãng. Em hãy giúp ông kiểm tra theo thứ tự hợp lí nào?", "options": ["Kiểm tra nút âm lượng, kéo dài ăng-ten, dò lại đúng tần số đài và kiểm tra pin nếu máy vẫn yếu tiếng", "Đập nhẹ vào vỏ máy rồi đổ nước vào ngăn chứa pin", "Cắm dây ăng-ten trực tiếp vào ổ cắm điện 220V", "Tháo rời chiếc loa bên trong máy ra lau bằng khăn ướt"], "answer": 0}, {"id": "CN_088", "source": "Đề 04 - Câu 8", "topic": "7. Vận dụng tổng hợp Công nghệ", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Bạn Hoa đang xem chương trình thế giới động vật trên tivi thì thấy bố đi làm về mệt. Hoa bấm nút Mute (loa gạch chéo) trên điều khiển. Lúc này hiện tượng gì xảy ra trên tivi?", "options": ["Tivi vẫn hiển thị hình ảnh các loài động vật nhưng không còn phát ra âm thanh", "Tivi tắt tối đen cả màn hình lẫn âm thanh", "Tivi tự động chuyển sang kênh thời sự", "Tivi phát âm thanh to gấp đôi bình thường"], "answer": 0}, {"id": "CN_089", "source": "Đề 05 - Câu 8", "topic": "7. Vận dụng tổng hợp Công nghệ", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Một gia đình có em nhỏ 3 tuổi rất hiếu động. Bố mẹ nên sắp xếp đồ dùng công nghệ và vật dụng trong nhà như thế nào để đảm bảo an toàn nhất cho bé?", "options": ["Dùng nắp bịt an toàn cho các ổ cắm điện thấp, cất dao kéo và phích nước nóng lên cao, cố định chắc chắn kệ tivi và quạt cây", "Để quạt bàn và ấm siêu tốc ngay trên sàn phòng khách cho tiện sử dụng", "Cắm sẵn bàn là điện ở góc phòng ngủ để khi cần là dùng ngay", "Cho bé tự ý cầm điều khiển tivi và dây sạc điện thoại làm đồ chơi"], "answer": 0}, {"id": "CN_090", "source": "Đề 06 - Câu 8", "topic": "7. Vận dụng tổng hợp Công nghệ", "level": "Mức 3", "passage_id": "", "image": "", "stem": "So sánh sự khác nhau cơ bản giữa máy thu thanh (ra-đi-ô) và máy thu hình (tivi) về cách truyền tải thông tin:", "options": ["Máy thu thanh chỉ truyền tải thông tin bằng âm thanh; máy thu hình truyền tải đồng thời cả hình ảnh và âm thanh", "Máy thu thanh truyền tải hình ảnh động; máy thu hình chỉ truyền tải âm thanh", "Cả hai thiết bị đều chỉ phát ra âm thanh qua loa", "Máy thu thanh cần kết nối Internet còn máy thu hình không cần nguồn điện"], "answer": 0}, {"id": "CN_091", "source": "Đề 07 - Câu 8", "topic": "7. Vận dụng tổng hợp Công nghệ", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Khi lau dọn bàn học, bạn Nam dùng khăn ướt lau cả đèn học đang cắm điện và ổ cắm điện gắn trên tường. Hành động này tiềm ẩn nguy cơ gì?", "options": ["Nước dẫn điện có thể gây điện giật nguy hiểm cho Nam và làm chập cháy ổ cắm", "Làm đèn học sáng hơn bình thường", "Làm ổ cắm điện bị gỉ sét sau một năm", "Làm phích cắm điện bị lỏng ra khỏi ổ"], "answer": 0}, {"id": "CN_092", "source": "Đề 08 - Câu 8", "topic": "7. Vận dụng tổng hợp Công nghệ", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Con người chế tạo ra máy hút bụi, máy giặt, nồi cơm điện tự động thuộc nhóm sản phẩm công nghệ phục vụ lĩnh vực nào trong gia đình?", "options": ["Hỗ trợ công việc nội trợ, tiết kiệm thời gian và sức lao động cho con người", "Phục vụ giao thông vận tải đường thủy", "Phục vụ khám chữa bệnh tại bệnh viện", "Phục vụ sản xuất nông nghiệp ngoài đồng ruộng"], "answer": 0}, {"id": "CN_093", "source": "Đề 09 - Câu 8", "topic": "7. Vận dụng tổng hợp Công nghệ", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Khi trời có giông bão kèm sấm sét dữ dội, biện pháp bảo vệ an toàn cho người và thiết bị điện trong gia đình là:", "options": ["Tắt các thiết bị điện không cần thiết, rút phích cắm tivi và rút giắc ăng-ten ngoài trời", "Mở tivi thật to để át tiếng sấm sét", "Đứng cạnh cửa sổ ngắm sét và gọi điện thoại đang cắm sạc", "Chạm tay vào các thiết bị vỏ kim loại trong nhà"], "answer": 0}, {"id": "CN_094", "source": "Đề 10 - Câu 8", "topic": "7. Vận dụng tổng hợp Công nghệ", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Nếu không có các sản phẩm công nghệ như đèn điện, quạt điện, tivi, cuộc sống sinh hoạt buổi tối của gia đình sẽ thay đổi như thế nào?", "options": ["Thiếu ánh sáng để học tập làm việc, khó làm mát khi trời nóng và hạn chế tiếp nhận thông tin, giải trí", "Cuộc sống trở nên thuận tiện và hiện đại hơn", "Mọi người sẽ có nhiều điện năng dư thừa hơn", "Không có bất kì sự thay đổi nào trong sinh hoạt"], "answer": 0}, {"id": "CN_095", "source": "Đề 11 - Câu 8", "topic": "7. Vận dụng tổng hợp Công nghệ", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Bạn Tuấn muốn cắt một hình tròn bằng bìa cứng để làm đồ dùng học tập. Lựa chọn dụng cụ và cách thực hiện nào dưới đây là an toàn, đúng kĩ thuật?", "options": ["Dùng kéo học sinh đầu tròn, ngồi ngay ngắn trên ghế, cầm chắc tay cầm kéo và cắt cẩn thận trên bàn", "Dùng dao rọc giấy sắc nhọn của người lớn để cắt khi đang ngồi trên giường", "Vừa đi lại trong lớp vừa dùng kéo nhọn cắt giấy", "Dùng răng cắn đứt bìa cứng rồi dùng tay xé"], "answer": 0}, {"id": "CN_096", "source": "Đề 12 - Câu 8", "topic": "7. Vận dụng tổng hợp Công nghệ", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Trong một phòng học có 4 quạt trần và 6 bóng đèn tuýp. Giờ ra chơi, cả lớp ra sân tập thể dục trong 20 phút. Hành động nào thể hiện ý thức sử dụng công nghệ tiết kiệm và văn minh?", "options": ["Tổ trực nhật tắt hết quạt trần và đèn điện trước khi ra sân và bật lại khi vào lớp", "Để nguyên tất cả quạt và đèn chạy để phòng luôn mát và sáng", "Chỉ tắt 1 bóng đèn và giữ nguyên 4 quạt trần chạy số lớn nhất", "Bật thêm đèn hành lang để chiếu sáng sân trường"], "answer": 0}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let appMode = 'tv';
+let levelFilter = 'ALL';
+let currentList = [];
+let currentTitle = '';
+let idx = 0;
+let userAnswers = {};
+let revealed = {};
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('btnTheme').textContent =
+    document.body.classList.contains('light') ? '🌙 Giao diện Tối' : '☀️ Giao diện Sáng';
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function setMode(m) {
+  appMode = m;
+  document.getElementById('modeTV').classList.toggle('active', m === 'tv');
+  document.getElementById('modeStudent').classList.toggle('active', m === 'student');
+  document.body.classList.toggle('tv-mode', m === 'tv');
+}
+
+function setLevelFilter(lv, btn) {
+  levelFilter = lv;
+  document.querySelectorAll('.filter-bar .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTopics();
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  const topics = [...new Set(QUESTIONS.map(q => q.topic))].sort();
+  grid.innerHTML = '';
+  topics.forEach(t => {
+    const items = QUESTIONS.filter(q => q.topic === t && (levelFilter === 'ALL' || q.level === levelFilter));
+    if (items.length === 0) return;
+    const m1 = items.filter(q => q.level === 'Mức 1').length;
+    const m2 = items.filter(q => q.level === 'Mức 2').length;
+    const m3 = items.filter(q => q.level === 'Mức 3').length;
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.onclick = () => startQuiz(t, items);
+    card.innerHTML = `
+      <div class="topic-title">${t}</div>
+      <div class="topic-meta">
+        <span><b>${items.length}</b> câu trắc nghiệm</span>
+        <div style="display:flex;gap:5px">
+          ${m1 ? `<span class="badge b-m1">M1: ${m1}</span>` : ''}
+          ${m2 ? `<span class="badge b-m2">M2: ${m2}</span>` : ''}
+          ${m3 ? `<span class="badge b-m3">M3: ${m3}</span>` : ''}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function startRandomQuiz(n) {
+  let pool = QUESTIONS.filter(q => levelFilter === 'ALL' || q.level === levelFilter);
+  pool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(n, pool.length));
+  startQuiz(`Đề ôn tập ngẫu nhiên (${pool.length} câu)`, pool);
+}
+
+function startQuiz(title, list) {
+  currentTitle = title;
+  currentList = list;
+  idx = 0;
+  userAnswers = {};
+  revealed = {};
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('quizView').classList.remove('hidden');
+  document.body.classList.toggle('tv-mode', appMode === 'tv');
+  renderQuestion();
+}
+
+function restartCurrent() { startQuiz(currentTitle, currentList); }
+
+function goHome() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+}
+
+function togglePassage() {
+  const box = document.getElementById('passageBox');
+  if (!currentList[idx] || !currentList[idx].passage_id) return;
+  box.classList.toggle('hidden');
+}
+
+function renderQuestion() {
+  const q = currentList[idx];
+  document.getElementById('quizTitle').textContent = currentTitle;
+  document.getElementById('quizCounter').textContent = `Câu ${idx + 1} / ${currentList.length}`;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / currentList.length) * 100}%`;
+
+  const lvClass = q.level === 'Mức 1' ? 'b-m1' : (q.level === 'Mức 2' ? 'b-m2' : 'b-m3');
+  document.getElementById('qMeta').innerHTML = `
+    <span class="badge ${lvClass}">${q.level}</span>
+    <span>Nguồn: <b>${q.source}</b></span>
+  `;
+  document.getElementById('qStem').textContent = q.stem;
+  const imgEl = document.getElementById('qImg');
+  if (q.image) { imgEl.src = q.image; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
+
+  const pBox = document.getElementById('passageBox');
+  const pBtn = document.getElementById('btnPassage');
+  if (q.passage_id && PASSAGES[q.passage_id]) {
+    const p = PASSAGES[q.passage_id];
+    pBox.innerHTML = `<h3>📖 ${p.title}</h3>${p.content}`;
+    pBox.classList.remove('hidden');
+    pBtn.classList.remove('hidden');
+  } else {
+    pBox.classList.add('hidden');
+    pBtn.classList.add('hidden');
+  }
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const isRevealed = !!revealed[idx];
+  const chosen = userAnswers[idx];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (isRevealed) {
+      if (i === q.answer) btn.classList.add('correct');
+      else if (chosen === i) btn.classList.add('wrong');
+    }
+    btn.onclick = () => selectOption(i);
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('btnReveal').classList.toggle('hidden', appMode === 'student' && isRevealed);
+  document.getElementById('btnNext').textContent =
+    idx === currentList.length - 1 ? (appMode === 'student' ? 'Nộp bài & Xem điểm ✓' : 'Kết thúc ✓') : 'Câu tiếp theo →';
+}
+
+function selectOption(i) {
+  if (appMode === 'student' && revealed[idx]) return;
+  userAnswers[idx] = i;
+  revealed[idx] = true;
+  renderQuestion();
+}
+
+function revealAnswer() {
+  revealed[idx] = !revealed[idx];
+  renderQuestion();
+}
+
+function prevQ() { if (idx > 0) { idx--; renderQuestion(); } }
+function nextQ() {
+  if (idx < currentList.length - 1) { idx++; renderQuestion(); }
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+  let correct = 0;
+  const wrongItems = [];
+  currentList.forEach((q, i) => {
+    if (userAnswers[i] === q.answer) correct++;
+    else if (appMode === 'student') wrongItems.push({ q, chosen: userAnswers[i], num: i + 1 });
+  });
+  document.getElementById('scoreBig').textContent =
+    appMode === 'student' ? `${correct} / ${currentList.length}` : `Đã chiếu ${currentList.length} câu`;
+  document.getElementById('scoreMsg').textContent =
+    appMode === 'student'
+      ? `Tỉ lệ chính xác: ${Math.round((correct / currentList.length) * 100)}%`
+      : `Hoàn thành phần chữa bài chủ đề: ${currentTitle}`;
+
+  const rev = document.getElementById('reviewList');
+  if (wrongItems.length === 0) {
+    rev.innerHTML = appMode === 'student' ? '<p style="text-align:center;color:var(--green);font-weight:700">Xuất sắc! Không có câu nào sai.</p>' : '';
+  } else {
+    rev.innerHTML = '<h3 style="color:var(--red)">Các câu cần xem lại:</h3>' + wrongItems.map(w => `
+      <div class="review-item">
+        <div><b>Câu ${w.num} (${w.q.source}):</b> ${w.q.stem}</div>
+        <div style="margin-top:6px;font-size:0.95rem">
+          Bạn chọn: <b style="color:var(--red)">${w.chosen !== undefined ? LETTERS[w.chosen] + '. ' + w.q.options[w.chosen] : 'Chưa chọn'}</b>
+          &nbsp;|&nbsp; Đáp án đúng: <b style="color:var(--green)">${LETTERS[w.q.answer]}. ${w.q.options[w.q.answer]}</b>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') nextQ();
+  else if (e.key === 'ArrowLeft') prevQ();
+  else if (e.key === ' ') { e.preventDefault(); revealAnswer(); }
+  else if (e.key.toLowerCase() === 'p') togglePassage();
+  else if (e.key.toLowerCase() === 'f') toggleFullScreen();
+});
+
+setMode('tv');
+renderTopics();
+</script>
+</body>
+</html>

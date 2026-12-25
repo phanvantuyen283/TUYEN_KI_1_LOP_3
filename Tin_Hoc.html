@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Cuối HK1 Lớp 3 – Tin học</title>
+<style>
+  :root {
+    --bg: #001d2e;
+    --card: #062a3f;
+    --card-hover: #0a3854;
+    --text: #eceff4;
+    --muted: #9bb4c7;
+    --accent: #00cece;
+    --gold: #d4af37;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: #124361;
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --gold: #b45309;
+    --green: #16a34a;
+    --red: #dc2626;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 24px;
+    background: rgba(0,0,0,0.22); border-bottom: 1px solid var(--border);
+  }
+  body.light header { background: #ffffff; }
+  .brand { font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+  .brand span { color: var(--accent); }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.95rem;
+    font-weight: 600; transition: all 0.15s;
+  }
+  button:hover { background: var(--card-hover); border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #001d2e; border-color: var(--accent); }
+  button.gold { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+
+  .mode-bar {
+    display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap;
+    background: var(--card); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .mode-btn { flex: 1; min-width: 220px; padding: 12px 16px; text-align: left; }
+  .mode-btn.active { border: 2px solid var(--accent); background: rgba(0,206,206,0.12); }
+  .mode-btn .m-title { font-size: 1.05rem; color: var(--accent); margin-bottom: 4px; }
+  .mode-btn .m-desc { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 7px 14px; border-radius: 20px; font-size: 0.9rem; }
+  .pill.active { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .topic-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .topic-title { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+  .topic-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--muted); }
+  .badge { padding: 3px 9px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+  .b-m1 { background: rgba(34,197,94,0.18); color: var(--green); }
+  .b-m2 { background: rgba(212,175,55,0.2); color: var(--gold); }
+  .b-m3 { background: rgba(239,68,68,0.2); color: var(--red); }
+
+  .hidden { display: none !important; }
+  .quiz-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .progress-wrap { width: 100%; height: 8px; background: var(--card); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+  .passage-box {
+    background: rgba(0,206,206,0.08); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 18px; max-height: 300px; overflow-y: auto;
+    line-height: 1.65; font-size: 1.05rem; white-space: pre-line;
+  }
+  .passage-box h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2rem; }
+
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .q-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+  .q-stem { font-size: 1.45rem; line-height: 1.5; font-weight: 600; margin-bottom: 20px; white-space: pre-line; }
+  body.tv-mode .q-stem { font-size: 1.9rem; }
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 750px) { .options-grid { grid-template-columns: 1fr; } .q-stem { font-size: 1.2rem; } }
+  .opt-btn {
+    text-align: left; padding: 15px 18px; border-radius: 12px; font-size: 1.12rem;
+    display: flex; align-items: center; gap: 14px; border: 2px solid var(--border);
+    background: rgba(255,255,255,0.03); line-height: 1.4;
+  }
+  body.tv-mode .opt-btn { font-size: 1.42rem; padding: 18px 22px; }
+  .opt-letter {
+    min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 800; background: var(--border); color: var(--text);
+  }
+  .opt-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.18); }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.18); }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+  .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .kbd-hint { font-size: 0.85rem; color: var(--muted); }
+  .result-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; }
+  .score-big { font-size: 3.5rem; font-weight: 800; color: var(--gold); margin: 12px 0; }
+  .review-list { text-align: left; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .review-item { padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.15); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Ôn tập Lớp 3 – Tin học <span>| Cuối Học kì 1 (KNTT)</span></div>
+  <div class="header-actions">
+    <a href="index.html" style="text-decoration:none"><button type="button">🏠 Trang chủ</button></a>
+    <button id="btnTheme" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
+    <button onclick="toggleFullScreen()">⛶ Toàn màn hình (F)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="homeView">
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeTV" onclick="setMode('tv')">
+        <div class="m-title">📺 Chế độ Chiếu Tivi (Giáo viên)</div>
+        <div class="m-desc">Chữ lớn, bấm Space hiện đáp án, bấm P mở/đóng bài đọc, mũi tên ← → chuyển câu.</div>
+      </button>
+      <button class="mode-btn" id="modeStudent" onclick="setMode('student')">
+        <div class="m-title">🎓 Chế độ Tự luyện (Học sinh)</div>
+        <div class="m-desc">100% câu tự luận đã chuyển thành trắc nghiệm A/B/C/D, chấm điểm & xem lại câu sai.</div>
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <span style="font-weight:700;color:var(--muted)">Lọc mức độ:</span>
+      <button class="pill active" onclick="setLevelFilter('ALL', this)">Tất cả (84 câu)</button>
+      <button class="pill" onclick="setLevelFilter('Mức 1', this)">Mức 1 - Nhận biết</button>
+      <button class="pill" onclick="setLevelFilter('Mức 2', this)">Mức 2 - Kết nối</button>
+      <button class="pill" onclick="setLevelFilter('Mức 3', this)">Mức 3 - Vận dụng</button>
+      <button class="pill gold" onclick="startRandomQuiz(15)">🎲 Đề ngẫu nhiên (15 câu)</button>
+    </div>
+
+    <div class="topic-grid" id="topicGrid"></div>
+  </div>
+
+  <div id="quizView" class="hidden">
+    <div class="quiz-topbar">
+      <button onclick="goHome()">← Chọn chủ đề khác</button>
+      <div id="quizTitle" style="font-weight:700;color:var(--gold)"></div>
+      <div id="quizCounter" style="font-weight:700;color:var(--accent)"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="passageBox" class="passage-box hidden"></div>
+
+    <div class="q-card">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-stem" id="qStem"></div>
+      <img id="qImg" style="display:none;max-width:100%;max-height:260px;margin:0 auto 20px;background:#fff;padding:10px;border-radius:10px" alt="Hình minh họa">
+      <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevQ()">← Câu trước</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btnPassage" class="hidden" onclick="togglePassage()">📖 Xem / Ẩn bài đọc (P)</button>
+        <button class="gold" id="btnReveal" onclick="revealAnswer()">👁️ Hiện đáp án (Space)</button>
+        <button class="primary" id="btnNext" onclick="nextQ()">Câu tiếp theo →</button>
+      </div>
+    </div>
+    <div class="kbd-hint" style="margin-top:12px;text-align:center">
+      Phím tắt chiếu Tivi: <b>← / →</b> chuyển câu • <b>Space</b> hiện đáp án • <b>P</b> mở bài đọc • <b>F</b> toàn màn hình
+    </div>
+  </div>
+
+  <div id="resultView" class="hidden">
+    <div class="result-box">
+      <h2>🎉 Hoàn thành bài ôn tập!</h2>
+      <div class="score-big" id="scoreBig">0 / 0</div>
+      <p id="scoreMsg" style="color:var(--muted);margin-bottom:20px"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="primary" onclick="restartCurrent()">🔄 Làm lại bộ này</button>
+        <button onclick="goHome()">🏠 Về trang chủ</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {};
+const QUESTIONS = [{"id": "TH_001", "source": "Đề 01 - Câu 1", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Có mấy dạng thông tin thường gặp trong cuộc sống?", "options": ["3 dạng (Văn bản, Hình ảnh, Âm thanh)", "2 dạng (Số và Chữ)", "4 dạng (Nóng, Lạnh, Cứng, Mềm)", "1 dạng duy nhất là Hình ảnh"], "answer": 0}, {"id": "TH_002", "source": "Đề 02 - Câu 1", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Tiếng trống trường báo hiệu giờ ra chơi thuộc dạng thông tin nào?", "options": ["Âm thanh", "Hình ảnh", "Văn bản", "Cảm giác"], "answer": 0}, {"id": "TH_003", "source": "Đề 03 - Câu 1", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Biển báo giao thông chỉ dẫn đường đi thuộc dạng thông tin nào?", "options": ["Hình ảnh", "Âm thanh", "Văn bản", "Mùi vị"], "answer": 0}, {"id": "TH_004", "source": "Đề 04 - Câu 1", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trang sách giáo khoa có nhiều dòng chữ in thuộc dạng thông tin nào?", "options": ["Văn bản", "Âm thanh", "Hình ảnh động", "Nhiệt độ"], "answer": 0}, {"id": "TH_005", "source": "Đề 05 - Câu 1", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Cơ quan nào của con người thực hiện việc xử lí thông tin và đưa ra quyết định?", "options": ["Bộ não", "Đôi mắt", "Đôi tai", "Bàn tay"], "answer": 0}, {"id": "TH_006", "source": "Đề 06 - Câu 1", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Con người thu nhận thông tin âm thanh chủ yếu bằng giác quan nào?", "options": ["Thính giác (Tai)", "Thị giác (Mắt)", "Khứu giác (Mũi)", "Vị giác (Lưỡi)"], "answer": 0}, {"id": "TH_007", "source": "Đề 07 - Câu 1", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Con người thu nhận thông tin hình ảnh và chữ viết chủ yếu bằng giác quan nào?", "options": ["Thị giác (Mắt)", "Thính giác (Tai)", "Xúc giác (Da)", "Khứu giác (Mũi)"], "answer": 0}, {"id": "TH_008", "source": "Đề 08 - Câu 1", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khi thấy đèn giao thông chuyển sang màu đỏ, người đi đường quyết định dừng lại. Thông tin tiếp nhận là gì?", "options": ["Màu đỏ của đèn giao thông", "Hành động dừng xe lại", "Tiếng còi xe phía sau", "Vạch kẻ đường cho người đi bộ"], "answer": 0}, {"id": "TH_009", "source": "Đề 09 - Câu 1", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Thiết bị nào dưới đây có khả năng tiếp nhận thông tin, xử lí và quyết định hành động?", "options": ["Máy tính, điện thoại thông minh", "Cái ghế gỗ", "Quyển vở viết", "Cục tẩy chì"], "answer": 0}, {"id": "TH_010", "source": "Đề 10 - Câu 1", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Một bộ máy tính để bàn thông thường gồm mấy bộ phận cơ bản?", "options": ["4 bộ phận (Thân máy, Màn hình, Bàn phím, Chuột)", "2 bộ phận (Màn hình và Loa)", "3 bộ phận (Chuột, Máy in, Loa)", "5 bộ phận (Thân máy, Bàn là, Quạt, Chuột, Màn hình)"], "answer": 0}, {"id": "TH_011", "source": "Đề 11 - Câu 1", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào của máy tính chứa bộ xử lí (được ví như bộ não của máy tính)?", "options": ["Thân máy", "Màn hình", "Bàn phím", "Chuột máy tính"], "answer": 0}, {"id": "TH_012", "source": "Đề 12 - Câu 1", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào của máy tính hiển thị kết quả làm việc của máy tính cho người dùng xem?", "options": ["Màn hình", "Thân máy", "Bàn phím", "Chuột"], "answer": 0}, {"id": "TH_013", "source": "Đề 01 - Câu 2", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào dùng để gõ chữ, số và các kí hiệu đưa vào máy tính?", "options": ["Bàn phím", "Chuột máy tính", "Màn hình", "Loa"], "answer": 0}, {"id": "TH_014", "source": "Đề 02 - Câu 2", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Bộ phận nào giúp điều khiển máy tính thuận tiện bằng cách di chuyển con trỏ trên màn hình?", "options": ["Chuột máy tính", "Bàn phím", "Thân máy", "Máy in"], "answer": 0}, {"id": "TH_015", "source": "Đề 03 - Câu 2", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Loại máy tính nào có màn hình cảm ứng, nhỏ gọn, không có bàn phím và chuột rời?", "options": ["Máy tính bảng (Tablet) và Điện thoại thông minh", "Máy tính để bàn", "Máy chủ siêu lớn", "Máy chiếu"], "answer": 0}, {"id": "TH_016", "source": "Đề 04 - Câu 2", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trên bàn phím máy tính, hàng phím nào là hàng phím cơ sở?", "options": ["Hàng phím có chứa các phím A, S, D, F, J, K, L, ;", "Hàng phím số 1, 2, 3, 4, 5, 6, 7, 8, 9, 0", "Hàng phím trên cùng Q, W, E, R, T, Y", "Hàng phím dưới cùng Z, X, C, V, B, N, M"], "answer": 0}, {"id": "TH_017", "source": "Đề 05 - Câu 2", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Hai phím nào trên hàng phím cơ sở có gai nhỏ để đặt hai ngón tay trỏ?", "options": ["Phím F và phím J", "Phím A và phím L", "Phím G và phím H", "Phím D và phím K"], "answer": 0}, {"id": "TH_018", "source": "Đề 06 - Câu 2", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Phím dài nhất trên bàn phím máy tính được gọi là phím gì?", "options": ["Phím cách (Spacebar)", "Phím Enter", "Phím Shift", "Phím Backspace"], "answer": 0}, {"id": "TH_019", "source": "Đề 07 - Câu 2", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Khoảng cách hợp lí từ mắt người ngồi đến màn hình máy tính là:", "options": ["Từ 50 cm đến 80 cm", "Từ 10 cm đến 20 cm", "Từ 2 m đến 3 m", "Sát ngay mặt vào màn hình"], "answer": 0}, {"id": "TH_020", "source": "Đề 08 - Câu 2", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Tư thế ngồi đúng khi làm việc với máy tính là:", "options": ["Lưng thẳng, vai thả lỏng, mắt ngang tầm hoặc hơi hướng xuống màn hình", "Nằm gục đầu lên bàn phím", "Ngồi vẹo sang một bên, cúi sát mắt vào màn hình", "Ngồi bắt chéo chân trên ghế xoay"], "answer": 0}, {"id": "TH_021", "source": "Đề 09 - Câu 2", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trên chuột máy tính tiêu chuẩn thường có các nút nào?", "options": ["Nút trái, nút phải và nút cuộn (con lăn)", "Chỉ có duy nhất một nút bấm ở giữa", "Có 10 nút bấm đánh số từ 0 đến 9", "Không có nút bấm nào"], "answer": 0}, {"id": "TH_022", "source": "Đề 10 - Câu 2", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Phím nào dùng để xuống dòng hoặc thực hiện lệnh đã chọn?", "options": ["Phím Enter", "Phím Spacebar", "Phím Caps Lock", "Phím Esc"], "answer": 0}, {"id": "TH_023", "source": "Đề 11 - Câu 2", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trên màn hình nền Windows, các hình vẽ nhỏ biểu diễn chương trình hoặc tệp được gọi là gì?", "options": ["Biểu tượng (Icon)", "Thanh công việc (Taskbar)", "Nút nguồn (Power)", "Con trỏ soạn thảo"], "answer": 0}, {"id": "TH_024", "source": "Đề 12 - Câu 2", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Để khởi động máy tính để bàn, ta nhấn nút nào trên thân máy và màn hình?", "options": ["Nút nguồn (Power)", "Nút điều chỉnh âm lượng", "Phím Spacebar", "Nút phải chuột"], "answer": 0}, {"id": "TH_025", "source": "Đề 01 - Câu 3", "topic": "3. Mạng máy tính và Internet", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Internet là gì?", "options": ["Mạng máy tính khổng lồ kết nối hàng triệu máy tính trên khắp thế giới", "Một phần mềm vẽ tranh trên máy tính", "Tên của một loại bàn phím không dây", "Một thiết bị lưu trữ dữ liệu cá nhân"], "answer": 0}, {"id": "TH_026", "source": "Đề 02 - Câu 3", "topic": "3. Mạng máy tính và Internet", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Phần mềm nào dưới đây là trình duyệt web dùng để xem thông tin trên Internet?", "options": ["Google Chrome, Microsoft Edge", "Paint", "Calculator (Máy tính bỏ túi)", "Notepad"], "answer": 0}, {"id": "TH_027", "source": "Đề 03 - Câu 3", "topic": "3. Mạng máy tính và Internet", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trang web nào dưới đây cung cấp nội dung học tập và giải trí phù hợp cho thiếu nhi?", "options": ["Trang web của Báo Thiếu niên Tiền phong và Nhi đồng, trang học trực tuyến của nhà trường", "Các trang web có nội dung bạo lực, lừa đảo", "Các trang web đánh bạc trực tuyến", "Các trang web yêu cầu nhập mật khẩu ngân hàng của bố mẹ"], "answer": 0}, {"id": "TH_028", "source": "Đề 04 - Câu 3", "topic": "3. Mạng máy tính và Internet", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Thông tin trên Internet được trình bày dưới những dạng nào?", "options": ["Văn bản, hình ảnh, âm thanh và video", "Chỉ có duy nhất chữ viết đen trắng", "Chỉ có âm thanh phát qua loa", "Chỉ có các bảng số liệu"], "answer": 0}, {"id": "TH_029", "source": "Đề 05 - Câu 3", "topic": "4. Tổ chức lưu trữ và tìm kiếm thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Việc sắp xếp đồ vật hoặc thông tin theo một quy tắc hợp lí mang lại lợi ích gì?", "options": ["Giúp tìm kiếm nhanh chóng, dễ dàng và tiết kiệm thời gian", "Làm cho đồ vật chiếm nhiều diện tích hơn", "Làm cho thông tin bị xáo trộn khó nhớ", "Khiến người khác không thể sử dụng được"], "answer": 0}, {"id": "TH_030", "source": "Đề 06 - Câu 3", "topic": "4. Tổ chức lưu trữ và tìm kiếm thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trong siêu thị hoặc thư viện, sách và hàng hóa thường được sắp xếp theo cách nào?", "options": ["Phân loại theo từng chủ đề, nhóm hàng hoặc thứ tự bảng chữ cái", "Xếp lẫn lộn tất cả mọi thứ vào một kệ duy nhất", "Đổ thành đống lớn ở giữa lối đi", "Cất giấu trong các thùng kín không ghi nhãn"], "answer": 0}, {"id": "TH_031", "source": "Đề 07 - Câu 3", "topic": "4. Tổ chức lưu trữ và tìm kiếm thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Sơ đồ hình cây giúp con người làm gì?", "options": ["Phân loại và tổ chức thông tin một cách khoa học, trực quan, dễ tìm kiếm", "Vẽ tranh phong cảnh khu rừng tự nhiên", "Tính toán các phép nhân chia số lớn", "Gõ văn bản tiếng Việt có dấu"], "answer": 0}, {"id": "TH_032", "source": "Đề 08 - Câu 3", "topic": "4. Tổ chức lưu trữ và tìm kiếm thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trên máy tính, nơi dùng để chứa các tệp tin và các thư mục con khác được gọi là gì?", "options": ["Thư mục (Folder)", "Thùng rác (Recycle Bin)", "Thanh cuộn (Scrollbar)", "Bàn phím ảo"], "answer": 0}, {"id": "TH_033", "source": "Đề 09 - Câu 3", "topic": "4. Tổ chức lưu trữ và tìm kiếm thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Biểu tượng mặc định của một thư mục (Folder) trên hệ điều hành Windows thường có hình gì?", "options": ["Chiếc cặp tài liệu màu vàng", "Quả địa cầu màu xanh", "Cái kéo màu đỏ", "Chiếc đồng hồ báo thức"], "answer": 0}, {"id": "TH_034", "source": "Đề 10 - Câu 3", "topic": "4. Tổ chức lưu trữ và tìm kiếm thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Mỗi trang web trên Internet đều có một địa chỉ riêng, ví dụ: `thieunien.vn`. Địa chỉ đó được gọi là:", "options": ["Địa chỉ trang web (URL)", "Tên người dùng", "Mật khẩu đăng nhập", "Tên thư mục gốc"], "answer": 0}, {"id": "TH_035", "source": "Đề 11 - Câu 3", "topic": "4. Tổ chức lưu trữ và tìm kiếm thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Trên trình duyệt web, nút có biểu tượng mũi tên quay sang trái (Back) dùng để làm gì?", "options": ["Quay lại trang web vừa xem trước đó", "Tải lại trang web hiện tại", "Đóng hoàn toàn trình duyệt web", "Mở một cửa sổ mới"], "answer": 0}, {"id": "TH_036", "source": "Đề 12 - Câu 3", "topic": "4. Tổ chức lưu trữ và tìm kiếm thông tin", "level": "Mức 1", "passage_id": "", "image": "", "stem": "Để bảo vệ sức khỏe mắt, học sinh lớp 3 chỉ nên sử dụng máy tính liên tục trong khoảng bao lâu rồi nghỉ ngơi?", "options": ["Khoảng 30 phút rồi đứng dậy vận động, nhìn ra xa thư giãn mắt", "Liên tục 4 tiếng đồng hồ không nghỉ", "Suốt cả buổi tối từ 7 giờ đến 11 giờ đêm", "Chỉ nghỉ khi máy tính hết pin sập nguồn"], "answer": 0}, {"id": "TH_037", "source": "Đề 01 - Câu 4", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong tình huống: 'Nghe tiếng mẹ gọi ăn cơm, Nam dừng chơi đồ chơi và chạy xuống bếp'. Thông tin Nam tiếp nhận và quyết định của Nam lần lượt là:", "options": ["Thông tin: tiếng mẹ gọi ăn cơm; Quyết định: dừng chơi và chạy xuống bếp", "Thông tin: chạy xuống bếp; Quyết định: tiếng mẹ gọi ăn cơm", "Thông tin: bộ đồ chơi; Quyết định: nghe tiếng mẹ gọi", "Thông tin: bữa cơm ngon; Quyết định: tiếp tục chơi đồ chơi"], "answer": 0}, {"id": "TH_038", "source": "Đề 02 - Câu 4", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi bạn An đọc một quyển truyện tranh có cả lời thoại và tranh vẽ minh họa, An đã tiếp nhận thông tin ở những dạng nào?", "options": ["Dạng văn bản và dạng hình ảnh", "Dạng âm thanh và dạng văn bản", "Chỉ có dạng âm thanh", "Chỉ có dạng hình ảnh"], "answer": 0}, {"id": "TH_039", "source": "Đề 03 - Câu 4", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Chiếc máy giặt tự động khi người dùng bấm nút 'Giặt' sẽ tự cấp nước, giặt và vắt khô quần áo. Bộ phận nào của máy giặt thực hiện việc xử lí thông tin nút bấm để điều khiển hoạt động?", "options": ["Bộ xử lí (vi mạch điều khiển) bên trong máy giặt", "Lồng giặt bằng kim loại", "Ống thoát nước phía sau máy", "Nắp đậy bằng kính của máy giặt"], "answer": 0}, {"id": "TH_040", "source": "Đề 04 - Câu 4", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi em sờ tay vào cốc nước nóng và rụt tay lại ngay, thông tin nào đã được truyền tới bộ não?", "options": ["Cảm giác nóng từ da tay (xúc giác)", "Hình ảnh chiếc cốc từ đôi mắt", "Âm thanh nước sôi từ đôi tai", "Mùi thơm của nước từ mũi"], "answer": 0}, {"id": "TH_041", "source": "Đề 05 - Câu 4", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao nói máy tính là công cụ hỗ trợ con người xử lí thông tin rất hiệu quả?", "options": ["Vì máy tính có thể tiếp nhận, lưu trữ, tính toán và xử lí thông tin nhanh chóng, chính xác", "Vì máy tính có thể tự suy nghĩ tình cảm như con người", "Vì máy tính không cần điện vẫn hoạt động mãi mãi", "Vì máy tính biết tự nấu cơm và quét nhà"], "answer": 0}, {"id": "TH_042", "source": "Đề 06 - Câu 4", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Tình huống nào sau đây cho thấy bộ não xử lí thông tin để đưa ra quyết định phù hợp?", "options": ["Thấy trời đổ mưa rào, Lan lấy áo mưa mặc vào trước khi đạp xe về nhà", "Nghe tiếng chuông báo thức kêu nhưng vẫn nằm ngủ quên giờ học", "Nhìn thấy biển báo 'Cấm vào' nhưng vẫn cố tình trèo rào đi vào", "Thấy nước sôi trào ra bếp nhưng đứng nhìn không gọi người lớn"], "answer": 0}, {"id": "TH_043", "source": "Đề 07 - Câu 4", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi xem một bản tin dự báo thời tiết trên tivi có phát thanh viên đọc tin, hình ảnh bản đồ mây và dòng chữ chạy phía dưới, người xem nhận được mấy dạng thông tin?", "options": ["Cả 3 dạng: âm thanh, hình ảnh và văn bản", "Chỉ 1 dạng là âm thanh", "Chỉ 2 dạng là âm thanh và hình ảnh", "Chỉ 1 dạng là văn bản"], "answer": 0}, {"id": "TH_044", "source": "Đề 08 - Câu 4", "topic": "1. Thông tin và xử lí thông tin", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Em bấm số '10' trên điều khiển điều hòa, điều hòa tự điều chỉnh nhiệt độ phòng xuống 25 °C. Hành động bấm nút của em đóng vai trò gì?", "options": ["Cung cấp thông tin đầu vào cho điều hòa xử lí", "Là kết quả xử lí của điều hòa", "Là hành động tắt nguồn điều hòa", "Là lỗi hỏng hóc của thiết bị"], "answer": 0}, {"id": "TH_045", "source": "Đề 09 - Câu 4", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trên máy tính xách tay (Laptop), bộ phận nào thực hiện chức năng thay thế cho chuột máy tính rời?", "options": ["Vùng cảm ứng chuột (Touchpad)", "Màn hình hiển thị", "Cổng cắm sạc pin", "Loa ngoài"], "answer": 0}, {"id": "TH_046", "source": "Đề 10 - Câu 4", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Thao tác 'Nháy đúp chuột' được thực hiện như thế nào?", "options": ["Nhấn nhanh nút trái chuột hai lần liên tiếp rồi thả ngón tay ra", "Nhấn nút phải chuột hai lần liên tiếp", "Nhấn giữ nút trái chuột rồi kéo đi", "Nhấn một lần vào nút cuộn ở giữa"], "answer": 0}, {"id": "TH_047", "source": "Đề 11 - Câu 4", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Thao tác 'Kéo thả chuột' được thực hiện như thế nào?", "options": ["Nhấn và giữ nút trái chuột, di chuyển chuột đến vị trí mới rồi thả ngón tay ra", "Nháy nhanh nút phải chuột một lần", "Xoay nút cuộn lên xuống liên tục", "Nhấn đồng thời cả nút trái và nút phải chuột"], "answer": 0}, {"id": "TH_048", "source": "Đề 12 - Câu 4", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi đặt tay lên hàng phím cơ sở để luyện gõ bằng mười ngón, ngón trỏ tay trái và ngón trỏ tay phải lần lượt đặt lên hai phím nào?", "options": ["Ngón trỏ trái đặt lên phím F, ngón trỏ phải đặt lên phím J", "Ngón trỏ trái đặt lên phím J, ngón trỏ phải đặt lên phím F", "Ngón trỏ trái đặt lên phím D, ngón trỏ phải đặt lên phím K", "Ngón trỏ trái đặt lên phím A, ngón trỏ phải đặt lên phím ;"], "answer": 0}, {"id": "TH_049", "source": "Đề 01 - Câu 5", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi gõ bàn phím bằng mười ngón, hai ngón tay cái có nhiệm vụ phụ trách phím nào?", "options": ["Phím cách (Spacebar)", "Phím Enter", "Phím Shift", "Phím Backspace"], "answer": 0}, {"id": "TH_050", "source": "Đề 02 - Câu 5", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Để tắt máy tính đúng cách sau khi làm việc xong, em thực hiện trình tự nào?", "options": ["Đóng các chương trình đang mở -> Nháy chọn nút Start -> Chọn Power -> Chọn Shut down", "Rút trực tiếp phích cắm điện ra khỏi ổ cắm", "Nhấn giữ nút nguồn trên thân máy cho đến khi màn hình tắt phụt", "Tắt công tắc màn hình rồi bỏ đi"], "answer": 0}, {"id": "TH_051", "source": "Đề 03 - Câu 5", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Vì sao không nên tắt máy tính bằng cách rút phích cắm điện đột ngột?", "options": ["Dễ làm mất dữ liệu đang làm việc và gây hư hỏng ổ cứng, phần mềm máy tính", "Làm bàn phím bị kẹt các phím chữ", "Làm chuột máy tính không di chuyển được nữa", "Làm màn hình đổi sang màu đen trắng"], "answer": 0}, {"id": "TH_052", "source": "Đề 04 - Câu 5", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Hành vi nào sau đây giữ gìn vệ sinh và an toàn trong phòng thực hành Tin học?", "options": ["Giữ tay sạch khô, không mang đồ ăn thức uống vào phòng máy, không tự ý rút dây cáp", "Vừa uống nước ngọt vừa gõ bàn phím", "Xoay ghế mạnh và đùa nghịch chạy nhảy quanh các bàn máy tính", "Dùng bút bi chọc vào màn hình máy tính để chỉ bài"], "answer": 0}, {"id": "TH_053", "source": "Đề 05 - Câu 5", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong phần mềm luyện gõ bàn phím (như RapidTyping), khi gõ sai một kí tự, phần mềm thường báo hiệu như thế nào?", "options": ["Hiển thị màu đỏ tại kí tự gõ sai để người học nhận biết và sửa lại", "Tự động tắt máy tính ngay lập tức", "Xóa toàn bộ bài luyện tập từ đầu", "Khóa bàn phím không cho gõ tiếp"], "answer": 0}, {"id": "TH_054", "source": "Đề 06 - Câu 5", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Thiết bị nào dưới đây là thiết bị ra (xuất thông tin) của máy tính?", "options": ["Màn hình, loa, máy in", "Bàn phím, chuột, micro", "Thân máy, dây nguồn", "Ổ cắm điện, bàn di chuột"], "answer": 0}, {"id": "TH_055", "source": "Đề 07 - Câu 5", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Thiết bị nào dưới đây là thiết bị vào (nhập thông tin) của máy tính?", "options": ["Bàn phím, chuột, micro", "Màn hình, máy in", "Loa ngoài, tai nghe", "Máy chiếu"], "answer": 0}, {"id": "TH_056", "source": "Đề 08 - Câu 5", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nếu không tuân thủ tư thế ngồi đúng khi sử dụng máy tính trong thời gian dài, học sinh dễ mắc các bệnh nào?", "options": ["Cận thị, cong vẹo cột sống và đau mỏi cổ vai gáy", "Cảm cúm và viêm họng", "Đau răng và sâu răng", "Dị ứng da tay"], "answer": 0}, {"id": "TH_057", "source": "Đề 09 - Câu 5", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Phím Backspace trên bàn phím có chức năng gì khi soạn thảo văn bản?", "options": ["Xóa một kí tự ngay phía trước (bên trái) con trỏ soạn thảo", "Tạo một khoảng trắng giữa hai từ", "Viết hoa toàn bộ các chữ cái", "Lưu văn bản vào thư mục"], "answer": 0}, {"id": "TH_058", "source": "Đề 10 - Câu 5", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Phím Caps Lock trên bàn phím có chức năng gì?", "options": ["Bật hoặc tắt chế độ gõ chữ in hoa", "Xóa toàn bộ dòng văn bản", "Di chuyển con trỏ chuột về đầu trang", "Tăng độ sáng màn hình"], "answer": 0}, {"id": "TH_059", "source": "Đề 11 - Câu 5", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi cầm chuột máy tính bằng tay phải đúng cách, ngón trỏ và ngón giữa lần lượt đặt lên vị trí nào?", "options": ["Ngón trỏ đặt lên nút trái chuột, ngón giữa đặt lên nút phải chuột", "Ngón trỏ đặt lên nút phải chuột, ngón giữa đặt lên nút trái chuột", "Cả hai ngón đều đặt lên nút cuộn", "Ngón cái đặt lên nút trái chuột"], "answer": 0}, {"id": "TH_060", "source": "Đề 12 - Câu 5", "topic": "2. Máy tính và làm việc với máy tính", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Điểm khác biệt giữa máy tính bảng và máy tính để bàn là gì?", "options": ["Máy tính bảng tích hợp màn hình cảm ứng, thân máy và bàn phím ảo thành một khối nhỏ gọn, dùng pin", "Máy tính bảng có thùng thân máy rất to và nặng", "Máy tính để bàn có thể gấp gọn bỏ vào túi áo", "Máy tính bảng không thể kết nối Internet"], "answer": 0}, {"id": "TH_061", "source": "Đề 01 - Câu 6", "topic": "3. Mạng máy tính và Internet", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi truy cập một trang web đọc truyện thiếu nhi, em thấy xuất hiện một cửa sổ quảng cáo nhấp nháy nói rằng 'Chúc mừng bạn đã trúng thưởng điện thoại iPhone, hãy bấm vào đây!'. Em nên làm gì?", "options": ["Không bấm vào quảng cáo đó, đóng cửa sổ lại hoặc báo cho bố mẹ, thầy cô", "Bấm ngay vào quảng cáo và nhập địa chỉ nhà, số điện thoại của bố mẹ", "Chuyển tiếp đường link đó cho tất cả các bạn trong lớp", "Tải ngay tệp lạ từ quảng cáo về máy tính"], "answer": 0}, {"id": "TH_062", "source": "Đề 02 - Câu 6", "topic": "3. Mạng máy tính và Internet", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Để mở một trang web khi đã biết địa chỉ của nó (ví dụ `vnexpress.net` hoặc `vio.edu.vn`), em gõ địa chỉ đó vào vị trí nào trên trình duyệt?", "options": ["Thanh địa chỉ (Address bar) ở phía trên trình duyệt rồi nhấn phím Enter", "Thanh công việc (Taskbar) ở đáy màn hình", "Ô tìm kiếm tệp trong thùng rác", "Phần chân trang của một văn bản Word"], "answer": 0}, {"id": "TH_063", "source": "Đề 03 - Câu 6", "topic": "3. Mạng máy tính và Internet", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Nút có biểu tượng mũi tên cong thành vòng tròn (Reload / Refresh) trên trình duyệt web dùng để làm gì?", "options": ["Tải lại trang web hiện tại", "Quay lại trang web trước đó", "Xóa lịch sử duyệt web", "In trang web ra giấy"], "answer": 0}, {"id": "TH_064", "source": "Đề 04 - Câu 6", "topic": "3. Mạng máy tính và Internet", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Những thông tin nào sau đây trên Internet là thông tin không phù hợp và không nên xem đối với học sinh tiểu học?", "options": ["Thông tin bạo lực, lừa đảo, nội dung xấu độc hoặc không rõ nguồn gốc", "Video hướng dẫn làm đồ thủ công, gấp giấy origami", "Bài giảng ôn tập Toán và Tiếng Việt lớp 3", "Bản tin khoa học khám phá thế giới tự nhiên"], "answer": 0}, {"id": "TH_065", "source": "Đề 05 - Câu 6", "topic": "3. Mạng máy tính và Internet", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trên trang web, khi di chuyển con trỏ chuột vào một dòng chữ hoặc hình ảnh và con trỏ biến thành hình bàn tay chỉ ngón, điều đó có nghĩa là gì?", "options": ["Đó là một siêu liên kết (Hyperlink), nháy chuột vào sẽ mở ra trang hoặc nội dung liên quan", "Trang web đó đang bị lỗi không hoạt động", "Máy tính sắp hết pin cần sạc ngay", "Người dùng không được phép bấm vào vị trí đó"], "answer": 0}, {"id": "TH_066", "source": "Đề 06 - Câu 6", "topic": "3. Mạng máy tính và Internet", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Lợi ích tích cực của Internet đối với việc học tập của học sinh là:", "options": ["Tìm kiếm kiến thức bổ ích, học ngoại ngữ, tham gia các sân chơi trí tuệ trực tuyến", "Chơi trò chơi điện tử suốt ngày đêm quên ăn ngủ", "Sao chép bài văn mẫu của người khác để nộp cho cô giáo", "Chia sẻ thông tin cá nhân của gia đình cho người lạ trên mạng"], "answer": 0}, {"id": "TH_067", "source": "Đề 07 - Câu 6", "topic": "3. Mạng máy tính và Internet", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Khi sử dụng Internet tại nhà hoặc ở trường, nguyên tắc an toàn quan trọng nhất là:", "options": ["Luôn có sự hướng dẫn, giám sát của người lớn và không tự ý chia sẻ thông tin cá nhân", "Tự do truy cập mọi đường link lạ mà không cần hỏi ai", "Ghi mật khẩu tài khoản lên bảng tin công cộng", "Kết bạn và hẹn gặp trực tiếp với người lạ quen qua mạng"], "answer": 0}, {"id": "TH_068", "source": "Đề 08 - Câu 6", "topic": "3. Mạng máy tính và Internet", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Để mở một thẻ (Tab) mới trên trình duyệt web Google Chrome, em nháy chuột vào biểu tượng nào?", "options": ["Dấu cộng (+) nằm bên cạnh thẻ đang mở", "Dấu nhân (X) ở góc trên cùng bên phải", "Dấu trừ (-) thu nhỏ cửa sổ", "Biểu tượng thùng rác"], "answer": 0}, {"id": "TH_069", "source": "Đề 09 - Câu 6", "topic": "4. Tổ chức lưu trữ và tìm kiếm thông tin", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Quan sát sơ đồ hình cây phân loại sách trong thư viện: Gốc là 'Thư viện trường', chia thành 3 nhánh 'Sách giáo khoa', 'Truyện thiếu nhi', 'Sách tham khảo'. Cuốn 'Dế Mèn phiêu lưu ký' nên được xếp vào nhánh nào?", "options": ["Truyện thiếu nhi", "Sách giáo khoa", "Sách tham khảo", "Không thuộc nhánh nào"], "answer": 0}, {"id": "TH_070", "source": "Đề 10 - Câu 6", "topic": "4. Tổ chức lưu trữ và tìm kiếm thông tin", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong máy tính, bạn Minh tạo thư mục `Lop_3A`, bên trong `Lop_3A` tạo hai thư mục con là `Toan` và `Tieng_Viet`. Cách tổ chức này giúp ích gì cho Minh?", "options": ["Dễ dàng lưu trữ, phân loại bài tập theo từng môn và tìm lại nhanh chóng khi cần", "Làm dung lượng ổ cứng tăng lên gấp đôi", "Tự động giải hộ bài tập Toán cho Minh", "Giúp máy tính khởi động nhanh hơn"], "answer": 0}, {"id": "TH_071", "source": "Đề 11 - Câu 6", "topic": "4. Tổ chức lưu trữ và tìm kiếm thông tin", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Để tìm thông tin trên Internet bằng máy tìm kiếm (như Google), bước quan trọng nhất là gì?", "options": ["Nhập từ khóa ngắn gọn, chính xác liên quan đến nội dung cần tìm vào ô tìm kiếm rồi nhấn Enter", "Gõ một đoạn văn thật dài kể lể câu chuyện của bản thân", "Tắt kết nối mạng Wi-Fi trước khi tìm kiếm", "Chỉ gõ một chữ cái duy nhất rồi chờ đợi"], "answer": 0}, {"id": "TH_072", "source": "Đề 12 - Câu 6", "topic": "4. Tổ chức lưu trữ và tìm kiếm thông tin", "level": "Mức 2", "passage_id": "", "image": "", "stem": "Trong các từ khóa sau, từ khóa nào giúp tìm kiếm thông tin về cách chăm sóc hoa hồng nhanh và chính xác nhất?", "options": ["Cách chăm sóc hoa hồng", "Bông hoa đẹp quá", "Tôi thích trồng cây trong vườn nhà", "Mùa xuân hoa nở"], "answer": 0}, {"id": "TH_073", "source": "Đề 01 - Câu 7", "topic": "5. Vận dụng tổng hợp Tin học", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Bạn Hùng muốn tìm thông tin trên Internet về 'Vòng đời của loài bướm' để chuẩn bị cho bài thuyết trình môn Tự nhiên và Xã hội. Quy trình thực hiện nào sau đây là đầy đủ và an toàn nhất?", "options": ["Mở trình duyệt web -> Truy cập trang tìm kiếm an toàn -> Nhập từ khóa 'vòng đời của loài bướm' -> Chọn trang web giáo dục uy tín để đọc và ghi chép", "Mở phần mềm Paint -> Vẽ hình con bướm -> Nhấn phím Enter để tự hiện thông tin", "Bấm vào mọi quảng cáo có hình con bướm xuất hiện trên màn hình", "Tải về các tệp tin không rõ nguồn gốc có đuôi .exe để xem"], "answer": 0}, {"id": "TH_074", "source": "Đề 02 - Câu 7", "topic": "5. Vận dụng tổng hợp Tin học", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Trong máy tính của cô giáo có thư mục `Nam_hoc_2025_2026`. Bên trong có các thư mục con `Hoc_ki_1` và `Hoc_ki_2`. Trong `Hoc_ki_1` lại có `De_on_tap` và `Bai_giang`. Theo cấu trúc cây thư mục này, thư mục mẹ trực tiếp của `De_on_tap` là thư mục nào?", "options": ["Hoc_ki_1", "Nam_hoc_2025_2026", "Hoc_ki_2", "Bai_giang"], "answer": 0}, {"id": "TH_075", "source": "Đề 03 - Câu 7", "topic": "5. Vận dụng tổng hợp Tin học", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Khi đang luyện gõ bàn phím bằng mười ngón, bạn Lan nhận thấy mình gõ rất chậm vì cứ gõ một chữ lại phải cúi xuống nhìn bàn phím rồi mới ngẩng lên nhìn màn hình. Cách khắc phục hiệu quả nhất cho Lan là gì?", "options": ["Đặt hai ngón trỏ đúng vị trí có gai F và J làm chuẩn, ghi nhớ vị trí các phím theo từng ngón tay và tập nhìn thẳng vào màn hình", "Dán giấy che kín toàn bộ màn hình để chỉ nhìn vào bàn phím", "Chỉ dùng hai ngón tay trỏ để mổ cò cho nhanh", "Đổi sang sử dụng bàn phím khác có chữ to hơn"], "answer": 0}, {"id": "TH_076", "source": "Đề 04 - Câu 7", "topic": "5. Vận dụng tổng hợp Tin học", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Một lớp học có 35 học sinh được xếp hàng chào cờ. Cô giáo yêu cầu xếp theo 4 tổ, mỗi tổ xếp từ thấp đến cao. Cách sắp xếp này giúp ích gì trong thực tế?", "options": ["Giúp đội hình ngay ngắn, đẹp mắt, dễ điểm danh sĩ số và dễ quan sát toàn bộ học sinh", "Giúp các bạn đứng sau không nhìn thấy sân khấu", "Làm mất thêm nhiều thời gian xếp hàng mỗi tuần", "Giúp các bạn cao hơn được đứng lên hàng đầu"], "answer": 0}, {"id": "TH_077", "source": "Đề 05 - Câu 7", "topic": "5. Vận dụng tổng hợp Tin học", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Bạn Nam nhận được một tin nhắn trên mạng từ một tài khoản lạ tự xưng là nhân viên game, yêu cầu Nam cung cấp họ tên, địa chỉ trường học và mật khẩu tài khoản của bố để nhận quà. Hành động xử lí đúng đắn của Nam là:", "options": ["Tuyệt đối không cung cấp bất kì thông tin nào, chặn liên hệ và báo ngay cho bố mẹ hoặc thầy cô biết", "Chỉ cung cấp tên trường và lớp học để nhận thử một phần quà", "Hỏi xem phần quà có giá trị bao nhiêu rồi mới gửi mật khẩu", "Gửi thông tin của bạn cùng lớp thay cho thông tin của mình"], "answer": 0}, {"id": "TH_078", "source": "Đề 06 - Câu 7", "topic": "5. Vận dụng tổng hợp Tin học", "level": "Mức 3", "passage_id": "", "image": "", "stem": "So sánh sự khác biệt giữa việc tìm kiếm thông tin trong một cuốn sách mục lục và tìm kiếm trên Internet:", "options": ["Sách mục lục giới hạn trong nội dung cuốn sách và tra cứu thủ công; Internet kết nối kho thông tin khổng lồ toàn cầu và tra cứu tức thì qua từ khóa", "Sách mục lục luôn cập nhật tin tức thời sự nhanh hơn Internet", "Internet không cần thiết bị điện tử vẫn tra cứu được", "Tìm kiếm trên Internet không bao giờ gặp thông tin sai lệch"], "answer": 0}, {"id": "TH_079", "source": "Đề 07 - Câu 7", "topic": "5. Vận dụng tổng hợp Tin học", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Trong một bài thực hành Tin học, máy tính của em bỗng nhiên không di chuyển được con trỏ chuột trên màn hình dù em đã đẩy chuột trên bàn di. Bước kiểm tra cơ bản và an toàn đầu tiên em có thể tự làm là gì?", "options": ["Kiểm tra xem dây cắm chuột có bị lỏng khỏi cổng kết nối không hoặc kiểm tra mặt dưới chuột quang có bị vật gì che mất đèn cảm biến không", "Cầm chuột đập mạnh xuống mặt bàn cho hoạt động lại", "Tự ý tháo tung vỏ chuột bằng tua-vít", "Rút phích cắm nguồn điện tổng của cả phòng máy"], "answer": 0}, {"id": "TH_080", "source": "Đề 08 - Câu 7", "topic": "5. Vận dụng tổng hợp Tin học", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Khi thiết kế sơ đồ hình cây để phân loại các phương tiện giao thông gồm: 'Ô tô, Xe máy, Tàu thủy, Ca nô, Máy bay, Trực thăng', cách phân nhánh hợp lí nhất là:", "options": ["Chia thành 3 nhánh: Đường bộ (Ô tô, Xe máy), Đường thủy (Tàu thủy, Ca nô), Đường hàng không (Máy bay, Trực thăng)", "Chia thành 2 nhánh: Có bánh xe và Không có màu sơn", "Xếp cả 6 phương tiện thành một hàng ngang không phân nhóm", "Chia theo tên chữ cái đầu tiên của người lái xe"], "answer": 0}, {"id": "TH_081", "source": "Đề 09 - Câu 7", "topic": "5. Vận dụng tổng hợp Tin học", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Bạn Mai gõ dòng chữ 'CHÚC MỪNG NĂM MỚI' nhưng trên màn hình lại hiện ra chữ 'chúc mừng năm mới' dù Mai đã nhấn phím Caps Lock. Nguyên nhân có thể là gì?", "options": ["Mai đã nhấn phím Caps Lock thêm một lần nữa làm tắt chế độ viết hoa (đèn báo Caps Lock trên bàn phím đã tắt)", "Bàn phím của Mai bị hỏng hoàn toàn các phím chữ", "Màn hình máy tính không hỗ trợ hiển thị chữ in hoa", "Chuột máy tính đang bị khóa nút trái"], "answer": 0}, {"id": "TH_082", "source": "Đề 10 - Câu 7", "topic": "5. Vận dụng tổng hợp Tin học", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Để lưu trữ ảnh kỉ niệm của gia đình qua các năm 2024, 2025, 2026 trên máy tính một cách khoa học nhất, em nên tạo cấu trúc thư mục như thế nào?", "options": ["Tạo thư mục mẹ 'Anh_Gia_Dinh', bên trong tạo 3 thư mục con 'Nam_2024', 'Nam_2025', 'Nam_2026'", "Lưu tất cả hàng nghìn bức ảnh lẫn lộn ngoài màn hình nền Desktop", "Đặt tên tất cả các bức ảnh giống hệt nhau trong cùng một chỗ", "Lưu mỗi bức ảnh vào một ổ đĩa khác nhau"], "answer": 0}, {"id": "TH_083", "source": "Đề 11 - Câu 7", "topic": "5. Vận dụng tổng hợp Tin học", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Trong tiết học, thầy giáo chiếu một đoạn video về sự phát triển của cây đậu. Đoạn video này đã kết hợp những dạng thông tin nào để giúp học sinh dễ hiểu bài?", "options": ["Kết hợp đồng thời hình ảnh chuyển động, âm thanh lời giảng và các dòng chữ chú thích (văn bản)", "Chỉ sử dụng duy nhất dạng văn bản tĩnh", "Chỉ sử dụng âm thanh tiếng gió thổi", "Không cung cấp bất kì dạng thông tin nào"], "answer": 0}, {"id": "TH_084", "source": "Đề 12 - Câu 7", "topic": "5. Vận dụng tổng hợp Tin học", "level": "Mức 3", "passage_id": "", "image": "", "stem": "Vì sao khi sử dụng máy tính ở nơi thiếu ánh sáng hoặc để màn hình quá sáng trong phòng tối lại gây hại cho mắt?", "options": ["Sự chênh lệch ánh sáng quá lớn khiến mắt phải điều tiết liên tục, nhanh gây mỏi mắt và suy giảm thị lực", "Ánh sáng màn hình làm bụi bay vào mắt nhiều hơn", "Phòng tối làm bàn phím khó bấm hơn", "Màn hình sáng trong phòng tối làm máy tính nóng lên"], "answer": 0}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let appMode = 'tv';
+let levelFilter = 'ALL';
+let currentList = [];
+let currentTitle = '';
+let idx = 0;
+let userAnswers = {};
+let revealed = {};
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('btnTheme').textContent =
+    document.body.classList.contains('light') ? '🌙 Giao diện Tối' : '☀️ Giao diện Sáng';
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function setMode(m) {
+  appMode = m;
+  document.getElementById('modeTV').classList.toggle('active', m === 'tv');
+  document.getElementById('modeStudent').classList.toggle('active', m === 'student');
+  document.body.classList.toggle('tv-mode', m === 'tv');
+}
+
+function setLevelFilter(lv, btn) {
+  levelFilter = lv;
+  document.querySelectorAll('.filter-bar .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTopics();
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  const topics = [...new Set(QUESTIONS.map(q => q.topic))].sort();
+  grid.innerHTML = '';
+  topics.forEach(t => {
+    const items = QUESTIONS.filter(q => q.topic === t && (levelFilter === 'ALL' || q.level === levelFilter));
+    if (items.length === 0) return;
+    const m1 = items.filter(q => q.level === 'Mức 1').length;
+    const m2 = items.filter(q => q.level === 'Mức 2').length;
+    const m3 = items.filter(q => q.level === 'Mức 3').length;
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.onclick = () => startQuiz(t, items);
+    card.innerHTML = `
+      <div class="topic-title">${t}</div>
+      <div class="topic-meta">
+        <span><b>${items.length}</b> câu trắc nghiệm</span>
+        <div style="display:flex;gap:5px">
+          ${m1 ? `<span class="badge b-m1">M1: ${m1}</span>` : ''}
+          ${m2 ? `<span class="badge b-m2">M2: ${m2}</span>` : ''}
+          ${m3 ? `<span class="badge b-m3">M3: ${m3}</span>` : ''}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function startRandomQuiz(n) {
+  let pool = QUESTIONS.filter(q => levelFilter === 'ALL' || q.level === levelFilter);
+  pool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(n, pool.length));
+  startQuiz(`Đề ôn tập ngẫu nhiên (${pool.length} câu)`, pool);
+}
+
+function startQuiz(title, list) {
+  currentTitle = title;
+  currentList = list;
+  idx = 0;
+  userAnswers = {};
+  revealed = {};
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('quizView').classList.remove('hidden');
+  document.body.classList.toggle('tv-mode', appMode === 'tv');
+  renderQuestion();
+}
+
+function restartCurrent() { startQuiz(currentTitle, currentList); }
+
+function goHome() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+}
+
+function togglePassage() {
+  const box = document.getElementById('passageBox');
+  if (!currentList[idx] || !currentList[idx].passage_id) return;
+  box.classList.toggle('hidden');
+}
+
+function renderQuestion() {
+  const q = currentList[idx];
+  document.getElementById('quizTitle').textContent = currentTitle;
+  document.getElementById('quizCounter').textContent = `Câu ${idx + 1} / ${currentList.length}`;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / currentList.length) * 100}%`;
+
+  const lvClass = q.level === 'Mức 1' ? 'b-m1' : (q.level === 'Mức 2' ? 'b-m2' : 'b-m3');
+  document.getElementById('qMeta').innerHTML = `
+    <span class="badge ${lvClass}">${q.level}</span>
+    <span>Nguồn: <b>${q.source}</b></span>
+  `;
+  document.getElementById('qStem').textContent = q.stem;
+  const imgEl = document.getElementById('qImg');
+  if (q.image) { imgEl.src = q.image; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
+
+  const pBox = document.getElementById('passageBox');
+  const pBtn = document.getElementById('btnPassage');
+  if (q.passage_id && PASSAGES[q.passage_id]) {
+    const p = PASSAGES[q.passage_id];
+    pBox.innerHTML = `<h3>📖 ${p.title}</h3>${p.content}`;
+    pBox.classList.remove('hidden');
+    pBtn.classList.remove('hidden');
+  } else {
+    pBox.classList.add('hidden');
+    pBtn.classList.add('hidden');
+  }
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const isRevealed = !!revealed[idx];
+  const chosen = userAnswers[idx];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (isRevealed) {
+      if (i === q.answer) btn.classList.add('correct');
+      else if (chosen === i) btn.classList.add('wrong');
+    }
+    btn.onclick = () => selectOption(i);
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('btnReveal').classList.toggle('hidden', appMode === 'student' && isRevealed);
+  document.getElementById('btnNext').textContent =
+    idx === currentList.length - 1 ? (appMode === 'student' ? 'Nộp bài & Xem điểm ✓' : 'Kết thúc ✓') : 'Câu tiếp theo →';
+}
+
+function selectOption(i) {
+  if (appMode === 'student' && revealed[idx]) return;
+  userAnswers[idx] = i;
+  revealed[idx] = true;
+  renderQuestion();
+}
+
+function revealAnswer() {
+  revealed[idx] = !revealed[idx];
+  renderQuestion();
+}
+
+function prevQ() { if (idx > 0) { idx--; renderQuestion(); } }
+function nextQ() {
+  if (idx < currentList.length - 1) { idx++; renderQuestion(); }
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+  let correct = 0;
+  const wrongItems = [];
+  currentList.forEach((q, i) => {
+    if (userAnswers[i] === q.answer) correct++;
+    else if (appMode === 'student') wrongItems.push({ q, chosen: userAnswers[i], num: i + 1 });
+  });
+  document.getElementById('scoreBig').textContent =
+    appMode === 'student' ? `${correct} / ${currentList.length}` : `Đã chiếu ${currentList.length} câu`;
+  document.getElementById('scoreMsg').textContent =
+    appMode === 'student'
+      ? `Tỉ lệ chính xác: ${Math.round((correct / currentList.length) * 100)}%`
+      : `Hoàn thành phần chữa bài chủ đề: ${currentTitle}`;
+
+  const rev = document.getElementById('reviewList');
+  if (wrongItems.length === 0) {
+    rev.innerHTML = appMode === 'student' ? '<p style="text-align:center;color:var(--green);font-weight:700">Xuất sắc! Không có câu nào sai.</p>' : '';
+  } else {
+    rev.innerHTML = '<h3 style="color:var(--red)">Các câu cần xem lại:</h3>' + wrongItems.map(w => `
+      <div class="review-item">
+        <div><b>Câu ${w.num} (${w.q.source}):</b> ${w.q.stem}</div>
+        <div style="margin-top:6px;font-size:0.95rem">
+          Bạn chọn: <b style="color:var(--red)">${w.chosen !== undefined ? LETTERS[w.chosen] + '. ' + w.q.options[w.chosen] : 'Chưa chọn'}</b>
+          &nbsp;|&nbsp; Đáp án đúng: <b style="color:var(--green)">${LETTERS[w.q.answer]}. ${w.q.options[w.q.answer]}</b>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') nextQ();
+  else if (e.key === 'ArrowLeft') prevQ();
+  else if (e.key === ' ') { e.preventDefault(); revealAnswer(); }
+  else if (e.key.toLowerCase() === 'p') togglePassage();
+  else if (e.key.toLowerCase() === 'f') toggleFullScreen();
+});
+
+setMode('tv');
+renderTopics();
+</script>
+</body>
+</html>
